@@ -81,7 +81,6 @@ input[type='search']::-webkit-search-results-decoration {
   border-width: 2;
   border-color: var(--color-black);
   border-style: solid;
-  transition: all 0.1s;
 }
 
 .button:hover,
