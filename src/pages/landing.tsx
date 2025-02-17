@@ -98,9 +98,20 @@ const Landing: NextPageWithLayout = () => {
         <div
           style={{
             gridArea: 'footer',
+            display: 'flex',
+            placeItems: 'end',
+            justifyContent: 'center',
             backgroundColor: 'var(--color-black)',
           }}
-        ></div>
+        >
+          <div
+            style={{
+              color: 'var(--color-white)',
+            }}
+          >
+            &#169; Riley Abrahamson {new Date().getFullYear()}
+          </div>
+        </div>
       </div>
     </>
   )
