@@ -1,3 +1,4 @@
+import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { AppProviders } from '@/context'
 import { NextPage } from 'next'
@@ -22,6 +23,9 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
         ) : (
           <div
             style={{
+              display: 'flex',
+              flexDirection: 'column',
+              flexWrap: 'nowrap',
               width: '100vw',
               maxWidth: '100vw',
               height: '100dvh',
@@ -29,9 +33,15 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
           >
             <Header />
 
-            <main>
+            <main
+              style={{
+                flex: 1,
+              }}
+            >
               <Component {...pageProps} />
             </main>
+
+            <Footer />
           </div>
         )}
       </AppProviders>
