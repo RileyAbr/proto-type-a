@@ -44,6 +44,7 @@ const Landing: NextPageWithLayout = () => {
                 marginInline: 'auto',
                 maxWidth: '100%',
                 height: 'auto',
+                aspectRatio: '2/1',
                 paddingInline: '1rem',
               }}
               alt={"Riley Abrahamson's logo"} // Alt text for a logo should contain the name of the company and the word "logo"
@@ -64,6 +65,11 @@ const Landing: NextPageWithLayout = () => {
                 id="disableSound"
                 name="disableSound"
                 type="checkbox"
+                onChange={e => {
+                  e.target.checked
+                    ? localStorage.setItem('soundVolume', '0')
+                    : localStorage.setItem('soundVolume', '100')
+                }}
               />
               Disable Sound
             </label>

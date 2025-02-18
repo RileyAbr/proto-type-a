@@ -70,6 +70,7 @@ input[type='search']::-webkit-search-results-decoration {
   flex-wrap: nowrap;
   align-items: center;
   gap: 0.2rem;
+  cursor: pointer;
 }
 
 .button {
@@ -90,6 +91,28 @@ input[type='search']::-webkit-search-results-decoration {
 }
 
 .button:active {
+  transform: translateY(2px);
+  filter: brightness(0.8);
+}
+
+.option-button {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--color-black);
+}
+
+.option-button:hover {
+  cursor: pointer;
+}
+
+.option-button:active {
   transform: translateY(2px);
   filter: brightness(0.8);
 }

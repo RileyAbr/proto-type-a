@@ -3,12 +3,13 @@ import Head from 'next/head'
 
 const Home: NextPage = () => {
   return (
-    <div>
+    <>
       <Head>
         <title>Riley Abrahamson</title>
       </Head>
-      Home works!
-    </div>
+
+      <div>Home works!</div>
+    </>
   )
 }
 
