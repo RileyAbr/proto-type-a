@@ -1,3 +1,4 @@
+import BackButton from '@/components/BackButton'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { AppProviders } from '@/context'
@@ -6,12 +7,13 @@ import type { AppProps } from 'next/app'
 import { ReactElement, ReactNode } from 'react'
 import '../styles/globals.css'
 
-export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
+export type NextPageExtended<P = {}, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode
+  hideBackButton?: boolean
 }
 
 type AppPropsWithLayout = AppProps & {
-  Component: NextPageWithLayout
+  Component: NextPageExtended
 }
 
 function MyApp({ Component, pageProps }: AppPropsWithLayout) {
@@ -38,7 +40,32 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
                 flex: 1,
               }}
             >
-              <Component {...pageProps} />
+              <div
+                style={{
+                  height: '100%',
+                  paddingBlock: '4vh',
+                  paddingInline: '6vw',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    width: '100%',
+                    maxWidth: 1600,
+                    height: '100%',
+                    padding: '1%',
+                    borderWidth: 6,
+                    borderColor: 'var(--color-black)',
+                    borderStyle: 'solid',
+                    borderRadius: 25,
+                  }}
+                >
+                  {!Component.hideBackButton && <BackButton />}
+
+                  <Component {...pageProps} />
+                </div>
+              </div>
             </main>
 
             <Footer />

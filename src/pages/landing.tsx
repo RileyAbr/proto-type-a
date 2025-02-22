@@ -1,10 +1,10 @@
 import { seenLandingPageMaxAgeSeconds } from '@/lib/time'
-import { NextPageWithLayout } from '@/pages/_app'
+import { NextPageExtended } from '@/pages/_app'
 import Head from 'next/head'
 import Image from 'next/image'
 import Link from 'next/link'
 
-const Landing: NextPageWithLayout = () => {
+const Landing: NextPageExtended = () => {
   return (
     <>
       <Head>
