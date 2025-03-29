@@ -1,11 +1,12 @@
-import type { InferGetStaticPropsType, NextPage } from 'next'
+import { StyledSection } from '@/components/Layout'
+import type { BlogPost } from '@/lib/blogPosts'
+import { getAllPostsData } from '@/lib/blogPosts'
+import { NextPageExtended } from '@/pages/_app'
+import type { InferGetStaticPropsType } from 'next'
 import { GetStaticProps } from 'next'
 import Head from 'next/head'
 import Image from 'next/legacy/image'
 import Link from 'next/link'
-import { StyledSection } from '../components/Layout'
-import type { BlogPost } from '../lib/blogPosts'
-import { getAllPostsData } from '../lib/blogPosts'
 
 type BlogPageProps = {
   data: {
@@ -29,9 +30,9 @@ export const getStaticProps: GetStaticProps<BlogPageProps> = async context => {
   }
 }
 
-const Blog: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
-  data,
-}) => {
+const Blog: NextPageExtended<
+  InferGetStaticPropsType<typeof getStaticProps>
+> = ({ data }) => {
   const { blogPosts } = data
 
   return (
@@ -70,5 +71,7 @@ const Blog: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
     </StyledSection>
   )
 }
+
+Blog.backButtonLink = '/'
 
 export default Blog

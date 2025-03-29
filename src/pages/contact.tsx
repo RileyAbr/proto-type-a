@@ -1,7 +1,9 @@
-import type { NextPage } from 'next'
+import { NextPageExtended } from '@/pages/_app'
 
-const Contact: NextPage = () => {
+const Contact: NextPageExtended = () => {
   return <div>contact works!</div>
 }
+
+Contact.backButtonLink = '/'
 
 export default Contact

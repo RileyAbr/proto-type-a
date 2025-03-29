@@ -1,6 +1,11 @@
+import {
+  NavPreviewItems,
+  NavPreviewLayout,
+  NavPreviewMedia,
+} from '@/components/Layout'
+import { NavItem } from '@/components/Nav'
 import { NextPageExtended } from '@/pages/_app'
 import Head from 'next/head'
-import Link from 'next/link'
 
 const Home: NextPageExtended = () => {
   return (
@@ -9,27 +14,21 @@ const Home: NextPageExtended = () => {
         <title>Riley Abrahamson</title>
       </Head>
 
-      <div>
-        <div>
-          <Link href="/about">About</Link>
-        </div>
-        <div>
-          <Link href="/resume">Resume</Link>
-        </div>
-        <div>
-          <Link href="/portfolio">Portfolio</Link>
-        </div>
-        <div>
-          <Link href="/blog">Blog</Link>
-        </div>
-        <div>
-          <Link href="/contact">Contact</Link>
-        </div>
-      </div>
+      <NavPreviewLayout>
+        <NavPreviewItems>
+          <NavItem text="About" href="/about" />
+          <NavItem text="Resume" href="/resume" />
+          <NavItem text="Portfolio" href="/portfolio" />
+          <NavItem text="Blog" href="/blog" />
+          <NavItem text="Contact" href="/contact" />
+        </NavPreviewItems>
+
+        <NavPreviewMedia>
+          <div></div>
+        </NavPreviewMedia>
+      </NavPreviewLayout>
     </>
   )
 }
-
-Home.hideBackButton = true
 
 export default Home

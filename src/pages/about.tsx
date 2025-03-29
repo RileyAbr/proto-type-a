@@ -1,4 +1,5 @@
-import type { GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
+import { NextPageExtended } from '@/pages/_app'
+import type { GetStaticProps, InferGetStaticPropsType } from 'next'
 import ReactMarkdown from 'react-markdown'
 import { StyledSection } from '../components/Layout'
 import { getAboutData } from '../lib/aboutDescription'
@@ -48,11 +49,9 @@ export const getStaticProps: GetStaticProps<AboutPageProps> = async () => {
   }
 }
 
-const About: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
-  data,
-}) => {
-  //   const theme = useTheme()
-
+const About: NextPageExtended<
+  InferGetStaticPropsType<typeof getStaticProps>
+> = ({ data }) => {
   const { description } = data
 
   return (
@@ -75,5 +74,7 @@ const About: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
     </StyledSection>
   )
 }
+
+About.backButtonLink = '/'
 
 export default About

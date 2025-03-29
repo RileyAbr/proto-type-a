@@ -9,7 +9,7 @@ import '../styles/globals.css'
 
 export type NextPageExtended<P = {}, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode
-  hideBackButton?: boolean
+  backButtonLink?: string
 }
 
 type AppPropsWithLayout = AppProps & {
@@ -28,43 +28,46 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
               display: 'flex',
               flexDirection: 'column',
               flexWrap: 'nowrap',
-              width: '100vw',
+              width: '100%',
               maxWidth: '100vw',
               height: '100dvh',
+              maxHeight: '100dvh',
             }}
           >
             <Header />
 
             <main
               style={{
+                height: '100%',
                 flex: 1,
               }}
             >
               <div
                 style={{
                   height: '100%',
-                  paddingBlock: '4vh',
-                  paddingInline: '6vw',
+                  paddingBlock: '2vh',
+                  paddingInline: '4vw',
                   display: 'grid',
                   placeItems: 'center',
                 }}
               >
-                <div
-                  style={{
-                    width: '100%',
-                    maxWidth: 1600,
-                    height: '100%',
-                    padding: '1%',
-                    borderWidth: 6,
-                    borderColor: 'var(--color-black)',
-                    borderStyle: 'solid',
-                    borderRadius: 25,
-                  }}
-                >
-                  {!Component.hideBackButton && <BackButton />}
+                <section className="main-menu-layout">
+                  <div className="main-menu-top-bar">
+                    <div className="main-menu-top-bar-left-half">
+                      {Component.backButtonLink && (
+                        <BackButton href={Component.backButtonLink} />
+                      )}
+                    </div>
+                    <div className="main-menu-top-bar-angle"></div>
+                    <div className="main-menu-top-bar-right-half"></div>
+                  </div>
 
-                  <Component {...pageProps} />
-                </div>
+                  <section className="main-menu-content">
+                    <div style={{ height: '100%' }}>
+                      <Component {...pageProps} />
+                    </div>
+                  </section>
+                </section>
               </div>
             </main>
 

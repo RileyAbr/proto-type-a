@@ -1,4 +1,5 @@
-import type { GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
+import { NextPageExtended } from '@/pages/_app'
+import type { GetStaticProps, InferGetStaticPropsType } from 'next'
 import { StyledSection } from '../components/Layout'
 import { Position, getAllPositionsData } from '../lib/resumePositions'
 import { typography } from '../styles/typography'
@@ -187,9 +188,9 @@ export const getStaticProps: GetStaticProps<ResumePageProps> = async () => {
   }
 }
 
-const Resume: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
-  data,
-}) => {
+const Resume: NextPageExtended<
+  InferGetStaticPropsType<typeof getStaticProps>
+> = ({ data }) => {
   const { positions } = data
 
   return (
@@ -202,5 +203,7 @@ const Resume: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
     </StyledSection>
   )
 }
+
+Resume.backButtonLink = '/'
 
 export default Resume

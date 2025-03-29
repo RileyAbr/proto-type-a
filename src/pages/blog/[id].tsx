@@ -1,4 +1,5 @@
-import type { InferGetStaticPropsType, NextPage } from 'next'
+import { NextPageExtended } from '@/pages/_app'
+import type { InferGetStaticPropsType } from 'next'
 import { GetStaticPaths, GetStaticProps } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
@@ -37,9 +38,9 @@ export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const allBlogPostsData: BlogPost[] = await getAllPostsData()
+  const allBlogPostsData = await getAllPostsData()
 
-  const paths = allBlogPostsData.map((blog: BlogPost) => ({
+  const paths = allBlogPostsData.map(blog => ({
     params: {
       id: blog.id,
     },
@@ -71,9 +72,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
 //     },
 //   })
 
-const Post: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
-  data,
-}) => {
+const Post: NextPageExtended<
+  InferGetStaticPropsType<typeof getStaticProps>
+> = ({ data }) => {
   //   const theme = useTheme()
 
   const { blogPost } = data
@@ -118,5 +119,7 @@ const Post: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
     </div>
   )
 }
+
+Post.backButtonLink = '/blog'
 
 export default Post

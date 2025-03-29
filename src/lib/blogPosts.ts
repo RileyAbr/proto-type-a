@@ -1,6 +1,6 @@
 import { cosmic } from './cosmic-js/cosmic-client'
 
-type BaseCosmicBlogPostType = {
+type BaseCosmicBlogPost = {
   slug: string
   title: string
   content: string
@@ -17,11 +17,11 @@ type BaseCosmicBlogPostType = {
 }
 
 export type CosmicBlogPost = {
-  object: BaseCosmicBlogPostType
+  object: BaseCosmicBlogPost
 }
 
 export type CosmicBlogPostList = {
-  objects: BaseCosmicBlogPostType[]
+  objects: BaseCosmicBlogPost[]
   total: number
 }
 
