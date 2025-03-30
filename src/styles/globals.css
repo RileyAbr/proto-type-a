@@ -2,6 +2,9 @@
   --color-black: #080808;
   --color-white: #fffdff;
   --color-purple: #b539d8;
+  --color-primary: var(--color-black);
+  --color-secondary: var(--color-white);
+  --hover-text-blend-mode: multiply;
 
   --layout-main-menu-border-width: 4px;
   --layout-main-menu-border-radius: 50px;
@@ -19,6 +22,7 @@ body {
   margin: 0;
 
   font-family: sans-serif;
+  color: var(--color-primary);
 }
 
 /* clears the 'X' from Internet Explorer */
@@ -55,7 +59,7 @@ input[type='search']::-webkit-search-results-decoration {
   display: inline-block;
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid #333;
+  border: 2px solid var(--color-primary);
   border-radius: 0.25rem;
   position: relative;
   cursor: pointer;
@@ -69,7 +73,7 @@ input[type='search']::-webkit-search-results-decoration {
   transform: translate(-50%, -50%);
   width: 10px;
   height: 10px;
-  background-color: #333;
+  background-color: var(--color-primary);
   border-radius: 2px;
   opacity: 0;
 }
@@ -90,18 +94,18 @@ input[type='search']::-webkit-search-results-decoration {
 .button {
   padding: 1rem 2rem;
   font-size: 1.5rem;
-  color: var(--color-black);
+  color: var(--color-primary);
   border-radius: 2rem;
-  background-color: var(--color-white);
+  background-color: var(--color-secondary);
   border-width: 2;
-  border-color: var(--color-black);
+  border-color: var(--color-primary);
   border-style: solid;
 }
 
 .button:hover,
 .button:focus {
-  color: var(--color-white);
-  background-color: var(--color-black);
+  color: var(--color-secondary);
+  background-color: var(--color-primary);
 }
 
 .button:active {
@@ -119,7 +123,7 @@ input[type='search']::-webkit-search-results-decoration {
   appearance: none;
   background: none;
   border: none;
-  color: var(--color-black);
+  color: var(--color-primary);
 }
 
 .option-button:hover {
@@ -162,8 +166,8 @@ input[type='search']::-webkit-search-results-decoration {
   width: 2%;
   min-width: 25px;
   height: 100%;
-
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1'><line x1='0' y1='100%' x2='100%' y2='0' stroke='black' stroke-width='4' /></svg>");
+  background-color: var(--color-primary);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1'><line x1='0' y1='100%' x2='100%' y2='0' stroke='currentColor' stroke-width='4' /></svg>");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 100% 100%;
@@ -173,7 +177,7 @@ input[type='search']::-webkit-search-results-decoration {
   flex: 1;
   height: 100%;
   border-width: var(--layout-main-menu-border-width);
-  border-color: var(--color-black);
+  border-color: var(--color-primary);
   border-top-style: solid;
   border-right-style: solid;
   border-top-right-radius: var(--layout-main-menu-border-radius);
@@ -184,7 +188,7 @@ input[type='search']::-webkit-search-results-decoration {
   flex: 1;
   padding: max(16px, 1.5%);
   border-width: var(--layout-main-menu-border-width);
-  border-color: var(--color-black);
+  border-color: var(--color-primary);
   border-style: solid;
   border-top: none;
   border-radius: var(--layout-main-menu-border-radius);
@@ -204,7 +208,7 @@ input[type='search']::-webkit-search-results-decoration {
   min-width: var(--layout-top-bar-left-half-min-width);
   height: 25%;
   border-width: var(--layout-main-menu-border-width);
-  border-color: var(--color-black);
+  border-color: var(--color-primary);
   border-top-style: solid;
   border-left-style: solid;
   border-top-left-radius: var(--layout-main-menu-border-radius);
@@ -229,9 +233,10 @@ input[type='search']::-webkit-search-results-decoration {
   padding-inline: 1rem;
   display: grid;
   align-items: center;
-  border: var(--color-black) 4px solid;
+  border: var(--color-primary) 4px solid;
   border-radius: 10;
-  color: var(--color-black);
+  color: var(--color-primary);
+  font-size: 1.25rem;
   font-weight: bold;
   text-wrap: balance;
   text-decoration: none;
@@ -244,14 +249,14 @@ input[type='search']::-webkit-search-results-decoration {
 .main-menu-list-item-selected,
 .main-menu-list-item:hover,
 .main-menu-list-item:focus {
-  color: var(--color-white);
-  background-color: var(--color-black);
-  mix-blend-mode: multiply;
+  color: var(--color-secondary);
+  background-color: var(--color-primary);
+  mix-blend-mode: var(--hover-text-blend-mode);
 }
 
 .preview-media-container {
   position: relative;
-  border: var(--color-black) 4px solid;
+  border: var(--color-primary) 4px solid;
   border-radius: 15;
   flex: 4.5;
 }
@@ -279,7 +284,7 @@ input[type='search']::-webkit-search-results-decoration {
   flex: 1;
   position: relative;
   display: flex;
-  border: var(--color-black) 3px solid;
+  border: var(--color-primary) 3px solid;
   border-radius: 20;
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
@@ -305,12 +310,16 @@ input[type='search']::-webkit-search-results-decoration {
 
 .preview-media-card-angle-top {
   margin-top: -2px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1'><line x1='0' y1='0' x2='100%' y2='100%' stroke='black' stroke-width='3' /></svg>");
+  color: var(--color-primary);
+  background-color: var(--color-primary);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1'><line x1='0' y1='0' x2='100%' y2='100%' stroke='black' stroke-width='3' /></svg>");
 }
 
 .preview-media-card-angle-bottom {
   margin-bottom: -2px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1'><line x1='100%' y1='0' x2='0' y2='100%' stroke='black' stroke-width='3' /></svg>");
+  color: var(--color-primary);
+  background-color: var(--color-primary);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1'><line x1='100%' y1='0' x2='0' y2='100%' stroke='black' stroke-width='3' /></svg>");
 }
 
 .preview-media-card-inset-border {
@@ -319,7 +328,7 @@ input[type='search']::-webkit-search-results-decoration {
   align-items: end;
   justify-content: space-between;
   padding-right: 2px;
-  border-right: var(--color-black) 3px solid;
+  border-right: var(--color-primary) 3px solid;
   writing-mode: sideways-lr;
   font-size: 1rem;
   overflow: hidden;
@@ -336,7 +345,7 @@ input[type='search']::-webkit-search-results-decoration {
   display: block;
   width: 100%;
   object-fit: contain;
-  background: var(--color-black);
-  border: var(--color-black) 2px solid;
+  background: var(--color-primary);
+  border: var(--color-primary) 2px solid;
   border-radius: 20;
 }
