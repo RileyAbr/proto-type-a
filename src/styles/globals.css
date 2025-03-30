@@ -142,6 +142,11 @@ input[type='search']::-webkit-search-results-decoration {
   width: 100%;
   max-width: 1600;
   height: 100%;
+  transition: max-width 150ms ease-out;
+}
+
+.main-menu-layout-thin {
+  max-width: 800;
 }
 
 .main-menu-top-bar {

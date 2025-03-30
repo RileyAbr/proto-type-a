@@ -9,6 +9,7 @@ import '../styles/globals.css'
 
 export type NextPageExtended<P = {}, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode
+  thinLayout?: boolean
   backButtonLink?: string
 }
 
@@ -107,7 +108,9 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
                   placeItems: 'center',
                 }}
               >
-                <section className="main-menu-layout">
+                <section
+                  className={`main-menu-layout ${Component.thinLayout ? 'main-menu-layout-thin' : ''}`}
+                >
                   <div className="main-menu-top-bar">
                     <div className="main-menu-top-bar-left-half">
                       {Component.backButtonLink && (

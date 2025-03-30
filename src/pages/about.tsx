@@ -10,33 +10,6 @@ type AboutPageProps = {
   }
 }
 
-// const AboutTitle = styled.h1({
-//   marginTop: '3rem',
-//   marginBottom: 0,
-//   fontFamily: headerFontFamily,
-//   fontWeight: 300,
-//   fontSize: '8rem',
-// })
-
-// const AboutParagraph = styled.p({
-//   marginTop: 0,
-//   marginBottom: '1rem',
-//   fontSize: '2rem',
-// })
-
-// const AboutA11yLink = styled.a({
-//   textDecoration: `solid underline ${theme.color.purple}`,
-//   textDecorationStyle: 'solid',
-//   textDecorationLine: 'underline',
-//   textDecorationColor: theme.color.white,
-
-//   '&:hover': {
-//     color: colors.purple,
-//     textDecorationColor: theme.color.purple,
-//     cursor: 'help',
-//   },
-// })
-
 export const getStaticProps: GetStaticProps<AboutPageProps> = async () => {
   const aboutData = await getAboutData()
 
@@ -75,6 +48,7 @@ const About: NextPageExtended<
   )
 }
 
+About.thinLayout = true
 About.backButtonLink = '/'
 
 export default About
