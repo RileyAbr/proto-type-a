@@ -1,13 +1,18 @@
 import {
+  NavPreviewAside,
   NavPreviewItems,
   NavPreviewLayout,
-  NavPreviewMedia,
 } from '@/components/Layout'
 import { NavItem } from '@/components/Nav'
 import { NextPageExtended } from '@/pages/_app'
 import Head from 'next/head'
+import { useState } from 'react'
+
+const homeNavLinks = ['about', 'resume', 'portfolio', 'blog', 'contact']
 
 const Home: NextPageExtended = () => {
+  const [selectedHomeLinkIndex, setSelectedHomeLinkIndex] = useState(0)
+
   return (
     <>
       <Head>
@@ -16,16 +21,20 @@ const Home: NextPageExtended = () => {
 
       <NavPreviewLayout>
         <NavPreviewItems>
-          <NavItem text="About" href="/about" />
-          <NavItem text="Resume" href="/resume" />
-          <NavItem text="Portfolio" href="/portfolio" />
-          <NavItem text="Blog" href="/blog" />
-          <NavItem text="Contact" href="/contact" />
+          {homeNavLinks.map((pageName, i) => (
+            <NavItem
+              key={pageName}
+              text={pageName.charAt(0).toUpperCase() + pageName.slice(1)}
+              href={`/${pageName}`}
+              selected={selectedHomeLinkIndex === i}
+              onFocusCallback={() => setSelectedHomeLinkIndex(i)}
+            />
+          ))}
         </NavPreviewItems>
 
-        <NavPreviewMedia>
+        <NavPreviewAside>
           <div></div>
-        </NavPreviewMedia>
+        </NavPreviewAside>
       </NavPreviewLayout>
     </>
   )

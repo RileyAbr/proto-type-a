@@ -25,6 +25,17 @@ export type CosmicBlogPostList = {
   total: number
 }
 
+export type BlogPostListItem = {
+  id: string
+  title: string
+  date: string
+  teaser: string
+  thumbnail: {
+    url: string
+    imgix_url: string
+  }
+}
+
 export type BlogPost = {
   id: string
   title: string
@@ -38,7 +49,28 @@ export type BlogPost = {
   }
 }
 
-export async function getAllPostsData(): Promise<BlogPost[]> {
+export async function getAllPostsListItems(): Promise<BlogPostListItem[]> {
+  const blogs: CosmicBlogPostList = await cosmic.objects
+    .find({
+      type: 'blogs',
+      'metadata.visibility': {
+        $eq: 'visible',
+      },
+    })
+    .props('slug,title,metadata')
+    .sort('-metadata.date')
+    .depth(1)
+
+  return blogs.objects.map(blog => ({
+    id: blog.slug,
+    title: blog.title,
+    date: blog.metadata.date,
+    teaser: blog.metadata.teaser,
+    thumbnail: blog.metadata.thumbnail,
+  }))
+}
+
+export async function getAllPosts(): Promise<BlogPost[]> {
   const blogs: CosmicBlogPostList = await cosmic.objects
     .find({ type: 'blogs' })
     .props('slug,title,metadata')
@@ -56,7 +88,7 @@ export async function getAllPostsData(): Promise<BlogPost[]> {
   }))
 }
 
-export async function getPostData(id: string): Promise<BlogPost> {
+export async function getPost(id: string): Promise<BlogPost> {
   const blog: CosmicBlogPost = await cosmic.objects
     .findOne({
       type: 'blogs',

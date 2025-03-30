@@ -49,6 +49,7 @@ export type CosmicProjectList = {
 export type ProjectListItem = {
   id: string
   title: string
+  date: string
   teaser: string
   thumbnail: {
     url: string
@@ -90,6 +91,7 @@ export async function getAllProjectListItems(): Promise<ProjectListItem[]> {
   return projects.objects.map(project => ({
     id: project.slug,
     title: project.title,
+    date: project.metadata.date,
     teaser: project.metadata.teaser,
     thumbnail: project.metadata.thumbnail,
     tech_used: project.metadata.tech_used,

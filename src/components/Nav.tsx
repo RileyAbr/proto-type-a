@@ -5,6 +5,7 @@ import { UrlObject } from 'url'
 type NavItemProps = {
   text: string
   href: string | UrlObject
+  selected?: boolean
   onFocusCallback?: Function
   onActivatedCallback?: Function
 }
@@ -12,6 +13,7 @@ type NavItemProps = {
 const NavItem = ({
   text,
   href,
+  selected,
   onFocusCallback,
   onActivatedCallback,
 }: NavItemProps) => {
@@ -19,7 +21,7 @@ const NavItem = ({
 
   return (
     <Link
-      className="main-menu-list-item"
+      className={`main-menu-list-item ${selected ? 'main-menu-list-item-selected' : ''}`}
       href={href}
       onMouseEnter={onFocusCallback && (() => onFocusCallback())}
       onFocus={onFocusCallback && (() => onFocusCallback())}

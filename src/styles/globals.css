@@ -217,6 +217,7 @@ input[type='search']::-webkit-search-results-decoration {
 .main-menu-nav-container {
   flex: 2;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   direction: rtl;
 }
 
@@ -230,12 +231,22 @@ input[type='search']::-webkit-search-results-decoration {
   align-items: center;
   border: var(--color-black) 4px solid;
   border-radius: 10;
+  color: var(--color-black);
+  font-weight: bold;
   text-wrap: balance;
   text-decoration: none;
 }
 
 .main-menu-list-item:first-child {
   margin-top: 0;
+}
+
+.main-menu-list-item-selected,
+.main-menu-list-item:hover,
+.main-menu-list-item:focus {
+  color: var(--color-white);
+  background-color: var(--color-black);
+  mix-blend-mode: multiply;
 }
 
 .preview-media-container {
@@ -306,6 +317,7 @@ input[type='search']::-webkit-search-results-decoration {
   flex: 1;
   display: flex;
   align-items: end;
+  justify-content: space-between;
   padding-right: 2px;
   border-right: var(--color-black) 3px solid;
   writing-mode: sideways-lr;

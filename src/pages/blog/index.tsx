@@ -1,16 +1,20 @@
-import { StyledSection } from '@/components/Layout'
-import type { BlogPost } from '@/lib/blogPosts'
-import { getAllPostsData } from '@/lib/blogPosts'
+import {
+  NavPreviewLayout,
+  NavPreviewMedia,
+  NavPreviewScrollItems,
+} from '@/components/Layout'
+import { NavItem } from '@/components/Nav'
+import type { BlogPostListItem } from '@/lib/blogPosts'
+import { getAllPostsListItems } from '@/lib/blogPosts'
 import { NextPageExtended } from '@/pages/_app'
 import type { InferGetStaticPropsType } from 'next'
 import { GetStaticProps } from 'next'
 import Head from 'next/head'
-import Image from 'next/legacy/image'
-import Link from 'next/link'
+import { useState } from 'react'
 
 type BlogPageProps = {
   data: {
-    blogPosts: BlogPost[]
+    blogPostsList: BlogPostListItem[]
   }
 }
 
@@ -19,12 +23,12 @@ type BlogPageProps = {
 // const StyledImageLink = styled.a({ marginRight: '20px' })
 
 export const getStaticProps: GetStaticProps<BlogPageProps> = async context => {
-  const allBlogPostsData: BlogPost[] = await getAllPostsData()
+  const allBlogPostsData = await getAllPostsListItems()
 
   return {
     props: {
       data: {
-        blogPosts: allBlogPostsData,
+        blogPostsList: allBlogPostsData,
       },
     },
   }
@@ -33,42 +37,53 @@ export const getStaticProps: GetStaticProps<BlogPageProps> = async context => {
 const Blog: NextPageExtended<
   InferGetStaticPropsType<typeof getStaticProps>
 > = ({ data }) => {
-  const { blogPosts } = data
+  const { blogPostsList } = data
+  const [selectedBlog, setSelectedBlog] = useState<BlogPostListItem>(
+    blogPostsList[0],
+  )
 
   return (
-    <StyledSection>
+    <NavPreviewLayout>
       <Head>
-        <title>Riley Abrahamson&apos;s Blog</title>
+        <title>Riley Abrahamson - Blog</title>
       </Head>
 
-      {blogPosts.map((blog: BlogPost) => (
-        <article key={blog.id}>
-          <Link href={`/blog/${blog.id}`}>
-            <Image
-              src={blog.thumbnail.url}
-              alt={blog.title}
-              width={300}
-              height={225}
-            />
-          </Link>
-          <div>
-            <small>
-              <time dateTime={blog.date}>{blog.date}</time>
-            </small>
+      <h1 className="visually-hidden-accessible">Blogs</h1>
 
-            <br />
+      <NavPreviewScrollItems>
+        {blogPostsList.map(blogPost => (
+          <NavItem
+            key={blogPost.id}
+            text={blogPost.title}
+            href={`/blog/${blogPost.id}`}
+            selected={selectedBlog.id === blogPost.id}
+            onFocusCallback={() => setSelectedBlog(blogPost)}
+          />
+        ))}
+      </NavPreviewScrollItems>
 
-            <Link href={`/blog/${blog.id}`}>
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-
-              <h2>{blog.title}</h2>
-            </Link>
-
-            <h3>{blog.teaser}</h3>
-          </div>
-        </article>
-      ))}
-    </StyledSection>
+      <NavPreviewMedia
+        title={selectedBlog.title}
+        cardImage={{
+          src: selectedBlog.thumbnail.url,
+          alt: selectedBlog.teaser,
+        }}
+        insetTextComponent={<div>{selectedBlog.date}</div>}
+        cardContentComponent={
+          <p
+            style={{
+              display: 'block',
+              marginTop: '0.5rem',
+              paddingInline: '0.5rem',
+              fontSize: '2rem',
+              textWrap: 'pretty',
+            }}
+          >
+            {selectedBlog.teaser}
+          </p>
+        }
+      />
+    </NavPreviewLayout>
   )
 }
 

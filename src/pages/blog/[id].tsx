@@ -4,7 +4,7 @@ import { GetStaticPaths, GetStaticProps } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
-import { BlogPost, getAllPostsData, getPostData } from '../../lib/blogPosts'
+import { BlogPost, getAllPosts, getPost } from '../../lib/blogPosts'
 
 type BlogPostPageProps = {
   data: {
@@ -26,7 +26,7 @@ export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({
 }) => {
   const id = params?.id as string
 
-  const blogPostData = await getPostData(id)
+  const blogPostData = await getPost(id)
 
   return {
     props: {
@@ -38,7 +38,7 @@ export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const allBlogPostsData = await getAllPostsData()
+  const allBlogPostsData = await getAllPosts()
 
   const paths = allBlogPostsData.map(blog => ({
     params: {
