@@ -54,7 +54,7 @@ export function useLocalStorage<T>(
       }
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.log(error)
+      console.error(error)
     }
   }, [storedValue, firstLoadDone, key])
 

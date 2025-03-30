@@ -26,8 +26,6 @@ const NavItem = ({
     volume: volume,
   })
 
-  console.log(volume)
-
   const onFocus = () => {
     if (!selected) {
       playMenuSelect()
