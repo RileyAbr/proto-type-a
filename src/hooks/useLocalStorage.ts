@@ -1,4 +1,10 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react'
+import {
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useState,
+} from 'react'
 
 export function useLocalStorage<T>(
   key: string,
@@ -44,12 +50,29 @@ export function useLocalStorage<T>(
     try {
       if (typeof window !== 'undefined') {
         window.localStorage.setItem(key, JSON.stringify(storedValue))
+        window.dispatchEvent(new Event('storage'))
       }
     } catch (error) {
       // eslint-disable-next-line no-console
       console.log(error)
     }
   }, [storedValue, firstLoadDone, key])
+
+  // Check if the value in localStorage changed via the window dispatch event
+  const handleStorageChange = useCallback(
+    (event: StorageEvent) => {
+      if ((event as StorageEvent).key && (event as StorageEvent).key !== key) {
+        return
+      }
+      const item = window.localStorage.getItem(key)
+      setStoredValue(item ? JSON.parse(item) : initialValue)
+    },
+    [initialValue, key],
+  )
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', handleStorageChange)
+  }
 
   // Return the original useState functions
   return [storedValue, setStoredValue]

@@ -68,7 +68,7 @@ const Landing: NextPageExtended = () => {
                 onChange={e => {
                   e.target.checked
                     ? localStorage.setItem('soundVolume', '0')
-                    : localStorage.setItem('soundVolume', '100')
+                    : localStorage.setItem('soundVolume', '1')
                 }}
               />
               Disable Sound

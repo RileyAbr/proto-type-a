@@ -1,7 +1,7 @@
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 
 export const HeaderVolumeButton = () => {
-  const [volume, setVolume] = useLocalStorage('soundVolume', 100)
+  const [volume, setVolume] = useLocalStorage('soundVolume', 1)
 
   return (
     <button
@@ -9,7 +9,7 @@ export const HeaderVolumeButton = () => {
       title="Mute Volume"
       aria-label="Mute Volume"
       onClick={() => {
-        volume === 0 ? setVolume(100) : setVolume(0)
+        volume === 0 ? setVolume(1) : setVolume(0)
       }}
     >
       {volume === 0 ? (

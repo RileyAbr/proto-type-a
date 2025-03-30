@@ -1,7 +1,12 @@
+import { useLocalStorage } from '@/hooks/useLocalStorage'
 import Link from 'next/link'
 import { UrlObject } from 'url'
+import useSound from 'use-sound'
 
 const BackButton = ({ href }: { href: string | UrlObject }) => {
+  const [volume, setVolume] = useLocalStorage('soundVolume', 1)
+  const [playMenuBack] = useSound('./sfx/Menu-Back.mp3', { volume: volume })
+
   return (
     <Link
       style={{
@@ -20,6 +25,7 @@ const BackButton = ({ href }: { href: string | UrlObject }) => {
         cursor: 'pointer',
       }}
       href={href}
+      onClick={() => playMenuBack()}
     >
       ◀ Go Back
     </Link>
