@@ -59,7 +59,7 @@ const HiddenPositionTitle = ({ ...props }) => (
 const PositionHorizontalLine = ({ ...props }) => (
   <hr
     style={{
-      background: 'var(--color-black)',
+      background: 'var(--color-primary)',
       borderRadius: '10px',
       width: '100%',
       height: '2px',

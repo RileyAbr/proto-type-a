@@ -29,7 +29,7 @@ const Footer = ({
               setEnableBackgroundCallback()
             }}
           />
-          Enable Sample Background
+          Enable Example Background
         </label>
       </div>
       <div style={{ height: '100%', display: 'flex', alignItems: 'center' }}>
@@ -62,7 +62,7 @@ const Footer = ({
             display: 'inline-block',
             width: 1,
             height: '100%',
-            backgroundColor: 'var(--color-black)',
+            backgroundColor: 'var(--color-primary)',
             marginInline: '0.5rem',
           }}
         />
