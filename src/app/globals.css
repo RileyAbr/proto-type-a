@@ -7,9 +7,10 @@
   --screen-2xl: 96rem /* --screen-2xl */;
 
   --color-black: #080808;
+  --color-muted-black: #1f1f1f;
   --color-grey: #353432;
   --color-white: #fffdff;
-  --color-offwhite: #eeeff1;
+  --color-muted-white: #eeeff1;
   --color-purple: hsl(278, 65%, 54%); /* #9e3dd6 */
   --color-purple-og: #b539d8;
   --hover-text-blend-mode: multiply;
@@ -85,8 +86,8 @@ a:focus-visible {
   border-color: var(--color-foreground);
   border-width: 4px;
   border-style: solid;
-  border-left: none;
-  border-top: none;
+  border-left-width: 0;
+  border-top: 0;
   outline-color: var(--color-background);
   outline-width: 4px;
   outline-style: solid;
@@ -239,7 +240,7 @@ a:focus-visible {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--color-offwhite);
+    background-color: var(--color-muted-white);
     backdrop-filter: blur(0.25px);
     mix-blend-mode: lighten;
     z-index: -1;
@@ -265,13 +266,24 @@ a:focus-visible {
 
 .card-transparent-border {
   --border-width: 4px;
+  --border-radius: 16px;
+  --top-left-corner-map: radial-gradient(circle at 140% 180%, #fff 85%, #000);
+  --opposite-corners-map: linear-gradient(
+      315deg,
+      transparent 0%,
+      #fff 45%,
+      #fff 55%,
+      transparent 100%
+    ),
+    radial-gradient(circle at 50%, #fff 50%, #000);
 
   position: relative;
   width: 100%;
   height: 100%;
-  background: var(--color-white);
+  background: var(--color-white); /* overwritten by ::before blend mode */
   border-color: transparent; /* a transparent border helps keep the border-radius correct */
-  border-width: var(--border-width);
+  /* border-width: var(--border-width); */
+  border-width: 0;
   border-style: solid;
   outline-color: var(--color-white);
   outline-width: var(--border-width);
@@ -279,8 +291,7 @@ a:focus-visible {
   outline-offset: var(--border-width);
   color: var(--color-black);
   z-index: 0;
-
-  border-radius: 16;
+  border-radius: var(--border-radius);
 
   &::before {
     --dot-size: 18px;
@@ -288,7 +299,7 @@ a:focus-visible {
     --pattern: var(--dot-grid) 0 0 / var(--dot-size) var(--dot-size),
       var(--dot-grid) calc(var(--dot-size) / 2) calc(var(--dot-size) / 2) /
         var(--dot-size) var(--dot-size);
-    --map: radial-gradient(circle at 140% 180%, #fff 85%, #000);
+    --map: var(--opposite-corners-map);
 
     content: '';
     position: absolute;
@@ -301,7 +312,9 @@ a:focus-visible {
     /* mix-blend-mode: lighten; */
     filter: contrast(100);
     z-index: -1;
-    border-radius: 12px;
+    border-radius: var(--border-radius);
+
+    transition: background 1000ms ease;
   }
 
   &::after {
@@ -311,10 +324,10 @@ a:focus-visible {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--color-offwhite);
+    background-color: var(--color-muted-white);
     backdrop-filter: blur(0.25px);
     mix-blend-mode: lighten;
     z-index: -1;
-    border-radius: 12px;
+    border-radius: var(--border-radius);
   }
 }

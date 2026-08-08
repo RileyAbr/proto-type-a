@@ -49,7 +49,9 @@ export default function RootLayout({
               padding: 10,
             }}
           >
-            <main style={{ flex: 1, height: '100%' }}>{children}</main>
+            <main style={{ flex: 1, height: '100%', overflow: 'hidden' }}>
+              {children}
+            </main>
 
             <footer
               style={{
