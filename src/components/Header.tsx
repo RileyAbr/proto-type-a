@@ -1,54 +1,51 @@
-import HeaderSettingsButton from '@/components/HeaderSettingsButton'
-import { HeaderVolumeButton } from '@/components/HeaderVolumeButton'
-import Image from 'next/image'
-import Link from 'next/link'
+import { Link } from '@/components/Link'
 
-const Header = () => {
+const navbarLinks = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'Feed', href: '/feed' },
+  { name: 'Lists', href: '/lists' },
+  { name: 'Contact', href: '/contact' },
+]
+
+function Header() {
   return (
-    <header
-      style={{
-        display: 'flex',
-        flexWrap: 'nowrap',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'stretch',
-      }}
-    >
-      <Link
-        style={{
-          display: 'block',
-        }}
-        href="/"
-      >
-        <Image
-          priority
-          src="/images/Riley-Logo.webp"
-          width={100}
-          height={50}
+    <header id="header">
+      <nav aria-label="Main" className="header-nav-bar">
+        <ul
           style={{
-            display: 'block',
-            marginInline: 'auto',
-            padding: '0.5rem',
-            aspectRatio: '2/1',
+            display: 'flex',
+            flexDirection: 'row',
+            flexWrap: 'nowrap',
+            gap: '1.75rem',
+            margin: 0,
+            padding: 0,
+            listStyle: 'none',
           }}
-          alt={"Riley Abrahamson's logo"} // Alt text for a logo should contain the name of the company and the word "logo"
-        />
-      </Link>
+        >
+          {navbarLinks.map(link => (
+            <li key={link.name}>
+              <Link
+                href={link.href}
+                style={{
+                  color: 'var(--color-foreground)',
+                  fontWeight: 'bold',
+                }}
+              >
+                {link.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          gap: '0.5rem',
-          marginRight: '0.25rem',
-        }}
-      >
-        <HeaderVolumeButton />
-
-        <HeaderSettingsButton />
-      </div>
+      <nav aria-label="Main Mobile" className="header-nav-bar-hamburger ">
+        <button type="button">🍔</button>
+      </nav>
     </header>
   )
 }
 
-export default Header
+export { Header }

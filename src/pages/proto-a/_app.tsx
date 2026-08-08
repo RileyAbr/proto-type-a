@@ -1,6 +1,6 @@
 import BackButton from '@/components/BackButton'
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
+import Footer from '@/components/old/Footer'
+import Header from '@/components/old/Header'
 import { AppProviders } from '@/context'
 import { NextPage } from 'next'
 import type { AppProps } from 'next/app'
@@ -96,7 +96,6 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
               style={{
                 height: '100%',
                 flex: 1,
-                ...(enableBackground ? { opacity: 0.9 } : {}),
               }}
             >
               <div
