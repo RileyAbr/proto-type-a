@@ -6,9 +6,7 @@ export default async function Home() {
 
   return (
     <>
-      <h1 className="visually-hidden-accessible">
-        Contact Me and Social Media
-      </h1>
+      <h1 className="visually-hidden-accessible">Contact Me</h1>
       <section className="contact-form-section">
         <h2>Contact me directly</h2>
 
