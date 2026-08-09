@@ -18,7 +18,7 @@ export default async function Home() {
           height: '100%',
           flexDirection: 'column',
           gap: '2rem',
-          paddingTop: '1rem',
+          paddingTop: '0.75rem',
           paddingBlock: '1.5rem',
           paddingInline: '1rem',
           overflowY: 'auto',
@@ -39,8 +39,9 @@ export default async function Home() {
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'row',
-                gap: '1rem',
-                padding: '0.5rem',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
+                padding: '0.75rem',
               }}
             >
               <div>
@@ -50,7 +51,7 @@ export default async function Home() {
                     alt={blog.title}
                     width={400}
                     height={225}
-                    style={{ objectFit: 'cover', borderRadius: 16 }}
+                    style={{ flex: 1, objectFit: 'cover', borderRadius: 16 }}
                   />
                 ) : (
                   <div
