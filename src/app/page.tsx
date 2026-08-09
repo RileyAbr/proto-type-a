@@ -55,7 +55,7 @@ export default function Home() {
             fontWeight: 'bold',
             transform: 'rotate(-2deg) skew(9deg)',
             textShadow:
-              '0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
+              '2px 2px 0 var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
           }}
         >
           <span style={{ fontSize: '5.5rem' }}>Riley</span>{' '}
