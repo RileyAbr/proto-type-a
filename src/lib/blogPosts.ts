@@ -58,8 +58,8 @@ export async function getAllPostsListItems(): Promise<BlogPostListItem[]> {
       },
     })
     .props('slug,title,metadata')
-    .sort('-metadata.date')
     .depth(1)
+    .sort('-metadata.date')
 
   return blogs.objects.map(blog => ({
     id: blog.slug,
