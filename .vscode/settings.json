@@ -1,0 +1,29 @@
+{
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/[[]**[]]/[[]**[]]/page.tsx": "${dirname(2)}/${dirname(1)}/${dirname} - Page",
+    "**/app/**/[[]**[]]/page.tsx": "${dirname(1)}/${dirname} - Page",
+    "**/app/*/page.tsx": "${dirname} - Page",
+    "**/app/*/**/page.tsx": "${dirname} - Page",
+    "**/app/page.tsx": "home - Page",
+
+    "**/app/**/[[]*[]]/[[]*[]]/default.tsx": "${dirname(2)}/${dirname(1)}/${dirname} - Default",
+    "**/app/**/[[]*[]]/default.tsx": "${dirname(1)}/${dirname} - Default",
+    "**/app/**/default.tsx": "${dirname} - Default",
+
+    "**/app/**/[[]*[]]/[[]*[]]/layout.tsx": "${dirname(2)}/${dirname(1)}/${dirname} - Layout",
+    "**/app/**/[[]*[]]/layout.tsx": "${dirname(1)}/${dirname} - Layout",
+    "**/app/**/layout.tsx": "${dirname} - Layout",
+
+    "**/app/**/[[]*[]]/[[]*[]]/template.tsx": "${dirname(2)}/${dirname(1)}/${dirname} - Template",
+    "**/app/**/[[]*[]]/template.tsx": "${dirname(1)}/${dirname} - Template",
+    "**/app/**/template.tsx": "${dirname} - Template",
+
+    "**/app/**/[[]*[]]/[[]*[]]/error.tsx": "${dirname(2)}/${dirname(1)}/${dirname} - Error",
+    "**/app/**/[[]*[]]/error.tsx": "${dirname(1)}/${dirname} - Error",
+    "**/app/**/error.tsx": "${dirname} - Error",
+
+    "**/app/**/[[]*[]]/[[]*[]]/opengraph-image.tsx": "${dirname(2)}/${dirname(1)}/${dirname} - OG Image",
+    "**/app/**/[[]*[]]opengraph-image.tsx": "${dirname(1)}/${dirname} - OG Image",
+    "**/app/**/opengraph-image.tsx": "${dirname} - OG Image"
+  }
+}
