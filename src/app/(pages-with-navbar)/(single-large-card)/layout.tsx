@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { BackButton } from '@/components/BackButton'
 
 export default function SingleLargeCardLayout({
   children,
@@ -25,26 +25,7 @@ export default function SingleLargeCardLayout({
         }}
       ></div>
       <div style={{ position: 'relative', height: '100%', zIndex: 1 }}>
-        <Link
-          href="/"
-          style={{
-            position: 'absolute',
-            top: 16,
-            left: 0,
-            paddingBlock: '0.5rem',
-            paddingInlineStart: '0.4rem',
-            paddingInlineEnd: '1rem',
-            backgroundColor: 'var(--color-purple)',
-            borderTopRightRadius: '32px',
-            borderBottomRightRadius: '32px',
-            fontSize: '1.25rem',
-            fontWeight: 'bold',
-            color: 'var(--color-white)',
-            textDecoration: 'none',
-          }}
-        >
-          👈 Back
-        </Link>
+        <BackButton />
         <div
           style={{
             width: '100%',

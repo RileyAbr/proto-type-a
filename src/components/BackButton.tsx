@@ -1,35 +1,38 @@
-import { useLocalStorage } from '@/hooks/useLocalStorage'
-import Link from 'next/link'
-import { UrlObject } from 'url'
-import useSound from 'use-sound'
+'use client'
 
-const BackButton = ({ href }: { href: string | UrlObject }) => {
-  const [volume, setVolume] = useLocalStorage('soundVolume', 1)
-  const [playMenuBack] = useSound('./sfx/Menu-Back.mp3', { volume: volume })
+import { Link } from '@/components/Link'
+import { usePathname } from 'next/navigation'
+
+export function BackButton() {
+  const pathName = usePathname()
+
+  const previousPath = pathName
+    ? pathName.split('/').at(-2) !== undefined &&
+      pathName.split('/').at(-2) !== ''
+      ? '/' + pathName.split('/').at(-2)
+      : '/'
+    : '/'
 
   return (
     <Link
+      href={previousPath}
       style={{
-        appearance: 'none',
-        display: 'block',
-        width: '100%',
-        height: '100%',
-        margin: 0,
-        padding: 0,
-        border: 'none',
-        background: 'none',
-        color: 'inherit',
-        fontSize: 'clamp(1rem, 4vw, 2rem)',
-        textAlign: 'center',
+        position: 'absolute',
+        top: 16,
+        left: 0,
+        paddingBlock: '0.5rem',
+        paddingInlineStart: '0.4rem',
+        paddingInlineEnd: '1rem',
+        backgroundColor: 'var(--color-purple)',
+        borderTopRightRadius: '32px',
+        borderBottomRightRadius: '32px',
+        fontSize: '1.25rem',
+        fontWeight: 'bold',
+        color: 'var(--color-white)',
         textDecoration: 'none',
-        cursor: 'pointer',
       }}
-      href={href}
-      onClick={() => playMenuBack()}
     >
-      ◀ Go Back
+      👈 Back
     </Link>
   )
 }
-
-export default BackButton
