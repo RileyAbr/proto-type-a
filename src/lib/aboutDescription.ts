@@ -15,6 +15,8 @@ export type AboutDescription = {
 }
 
 export async function getAboutData(): Promise<AboutDescription> {
+  'use cache'
+
   const about: CosmicAbout = await cosmic.objects
     .findOne({
       type: 'about',

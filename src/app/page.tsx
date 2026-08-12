@@ -54,6 +54,7 @@ export default function Home() {
             lineHeight: 0.9,
             fontWeight: 'bold',
             transform: 'rotate(-2deg) skew(9deg)',
+            color: 'var(--color-white)',
             textShadow:
               '2px 2px 0 var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
           }}

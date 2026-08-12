@@ -11,7 +11,7 @@ function TileBackground() {
             minHeight: '100%',
             width: 'auto',
             height: 'auto',
-            border: '6px solid var(--color-background)',
+            border: '6px solid var(--color-black)',
             overflow: 'hidden',
             '--triangle-size': '280px',
             perspective: '800px',
@@ -50,7 +50,7 @@ function TileBackground() {
             right: -9,
             width: 'var(--triangle-size)',
             height: 'var(--triangle-size)',
-            color: 'var(--color-background)',
+            color: 'var(--color-black)',
             filter: 'drop-shadow(0 9px 7px rgb(0 0 0 / 0.05))',
           }}
         >
@@ -84,7 +84,7 @@ function TileBackground() {
             left: -9,
             width: 'var(--triangle-size)',
             height: 'var(--triangle-size)',
-            color: 'var(--color-background)',
+            color: 'var(--color-black)',
             filter: 'drop-shadow(0 9px 7px rgb(0 0 0 / 0.05))',
           }}
         >

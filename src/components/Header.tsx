@@ -30,7 +30,7 @@ function Header() {
               <Link
                 href={link.href}
                 style={{
-                  color: 'var(--color-foreground)',
+                  color: 'var(--color-black)',
                   fontWeight: 'bold',
                 }}
               >

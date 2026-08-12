@@ -1,8 +1,10 @@
+import { DateComponent } from '@/components/Date'
 import { Link } from '@/components/Link'
+import { Heading2, Paragraph } from '@/components/Typography'
 import { getAllPostsListItems } from '@/lib/blogPosts'
 import Image from 'next/image'
 
-export default async function Home() {
+export default async function Blog() {
   const allBlogPostsData = await getAllPostsListItems()
 
   return (
@@ -29,8 +31,8 @@ export default async function Home() {
       >
         {allBlogPostsData.map(blog => (
           <Link
-            href={`blog/${blog.id}`}
-            key={blog.id}
+            href={`blog/${blog.slug}`}
+            key={blog.slug}
             className="card-transparent-border"
             style={{ textDecoration: 'none' }}
           >
@@ -56,19 +58,26 @@ export default async function Home() {
                 ) : (
                   <div
                     role="presentation"
-                    style={{ width: 400, height: 225 }}
-                  ></div>
+                    className="blog-thumbnail-placeholder blog-item-thumbnail-placeholder"
+                  />
                 )}
               </div>
 
-              <div>
-                <h2>{blog.title}</h2>
-                <time
-                  dateTime={new Date(blog.date).toISOString().split('T')[0]}
-                >
-                  {new Date(blog.date).toISOString().split('T')[0]}
-                </time>
-                <p>{blog.teaser ? blog.teaser : ''}</p>
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <div>
+                  <Heading2 className="blog-item-title">{blog.title}</Heading2>
+                  <DateComponent datetime={blog.date} />
+                </div>
+                <Paragraph className="blog-item-teaser">
+                  {blog.teaser ? blog.teaser : ''}
+                </Paragraph>
               </div>
             </article>
           </Link>

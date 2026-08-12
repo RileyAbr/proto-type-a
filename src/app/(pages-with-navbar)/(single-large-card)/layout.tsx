@@ -32,7 +32,8 @@ export default function SingleLargeCardLayout({
             top: 16,
             left: 0,
             paddingBlock: '0.5rem',
-            paddingInline: '1rem',
+            paddingInlineStart: '0.4rem',
+            paddingInlineEnd: '1rem',
             backgroundColor: 'var(--color-purple)',
             borderTopRightRadius: '32px',
             borderBottomRightRadius: '32px',
@@ -62,10 +63,19 @@ export default function SingleLargeCardLayout({
               overflowY: 'auto',
               scrollbarWidth: 'thin',
               scrollbarGutter: 'stable',
-              scrollbarColor: 'var(--color-black) transparent',
+              scrollbarColor: 'var(--color-purple-muted) transparent',
             }}
           >
-            {children}
+            <div
+              style={{
+                width: '100%',
+                maxWidth: '52rem',
+                marginBlockEnd: '2rem',
+                marginInline: 'auto',
+              }}
+            >
+              {children}
+            </div>
           </article>
         </div>
       </div>

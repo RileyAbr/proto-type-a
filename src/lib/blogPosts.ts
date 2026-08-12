@@ -26,7 +26,7 @@ export type CosmicBlogPostList = {
 }
 
 export type BlogPostListItem = {
-  id: string
+  slug: string
   title: string
   date: string
   teaser: string
@@ -37,7 +37,7 @@ export type BlogPostListItem = {
 }
 
 export type BlogPost = {
-  id: string
+  slug: string
   title: string
   teaser?: string
   date: string
@@ -50,6 +50,8 @@ export type BlogPost = {
 }
 
 export async function getAllPostsListItems(): Promise<BlogPostListItem[]> {
+  'use cache'
+
   const blogs: CosmicBlogPostList = await cosmic.objects
     .find({
       type: 'blogs',
@@ -62,11 +64,23 @@ export async function getAllPostsListItems(): Promise<BlogPostListItem[]> {
     .sort('-metadata.date')
 
   return blogs.objects.map(blog => ({
-    id: blog.slug,
+    slug: blog.slug,
     title: blog.title,
     date: blog.metadata.date,
     teaser: blog.metadata.teaser,
     thumbnail: blog.metadata.thumbnail,
+  }))
+}
+
+export async function getAllPostsSlugs(): Promise<{ slug: string }[]> {
+  const blogs: CosmicBlogPostList = await cosmic.objects
+    .find({ type: 'blogs' })
+    .props('slug,title,metadata')
+    .depth(1)
+    .sort('-metadata.date')
+
+  return blogs.objects.map(blog => ({
+    slug: blog.slug,
   }))
 }
 
@@ -78,7 +92,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     .sort('-metadata.date')
 
   return blogs.objects.map(blog => ({
-    id: blog.slug,
+    slug: blog.slug,
     title: blog.title,
     teaser: blog.metadata.teaser,
     date: blog.metadata.date,
@@ -88,22 +102,24 @@ export async function getAllPosts(): Promise<BlogPost[]> {
   }))
 }
 
-export async function getPost(id: string): Promise<BlogPost> {
+export async function getPost(slug: string): Promise<BlogPost> {
+  'use cache'
+
   const blog: CosmicBlogPost = await cosmic.objects
     .findOne({
       type: 'blogs',
-      slug: id,
+      slug: slug,
     })
     .props('slug,title,metadata')
     .depth(1)
 
   return {
-    id: blog.object.slug,
+    slug: blog.object.slug,
     title: blog.object.title,
     teaser: blog.object.metadata.teaser,
     date: blog.object.metadata.date,
     abstract: blog.object.metadata.abstract,
     content: blog.object.metadata.content,
     thumbnail: blog.object.metadata.thumbnail,
-  } as BlogPost
+  }
 }
