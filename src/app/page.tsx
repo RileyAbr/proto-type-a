@@ -66,7 +66,7 @@ export default function Home() {
           maxWidth: 512,
         }}
       >
-        <Tilt>
+        <Tilt maxAngleX={3} maxAngleY={3}>
           <div
             style={{
               display: 'flex',

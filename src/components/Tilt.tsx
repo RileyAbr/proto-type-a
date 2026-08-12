@@ -4,15 +4,23 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import React from 'react'
 import ReactTilt from 'react-parallax-tilt'
 
-export function Tilt({ children }: { children: React.ReactNode }) {
+export function Tilt({
+  children,
+  maxAngleX = 1,
+  maxAngleY = 1,
+}: {
+  children: React.ReactNode
+  maxAngleX?: number
+  maxAngleY?: number
+}) {
   const prefersReducedMotion = usePrefersReducedMotion()
 
   return (
     <ReactTilt
       tiltEnable={!prefersReducedMotion}
       trackOnWindow={true}
-      tiltMaxAngleX={1}
-      tiltMaxAngleY={1}
+      tiltMaxAngleX={maxAngleX}
+      tiltMaxAngleY={maxAngleY}
       gyroscope={true}
       perspective={1000}
       style={{ width: '100%', height: '100%' }}
