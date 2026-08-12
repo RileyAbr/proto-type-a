@@ -1,4 +1,5 @@
 import { DateComponent } from '@/components/Date'
+import { Tags } from '@/components/Tags'
 import { Heading2, Paragraph } from '@/components/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
 import Image from 'next/image'
@@ -51,13 +52,12 @@ export default async function Projects() {
                   {project.teaser ? project.teaser : ''}
                 </Paragraph>
 
-                <div className="project-tags">
-                  {project.tech_used.map(tech => (
-                    <span key={tech.slug} className="project-tag">
-                      {tech.title}
-                    </span>
-                  ))}
-                </div>
+                <Tags
+                  tags={project.tech_used.map(tech => ({
+                    key: tech.slug,
+                    label: tech.title,
+                  }))}
+                />
               </div>
             </article>
           </Link>

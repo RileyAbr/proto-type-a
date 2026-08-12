@@ -9,6 +9,7 @@ type ModalMediaType = {
 type ModalMedia = {
   url: string
   imgix_url: string
+  alt?: string
 }
 
 type TechUsed = {
@@ -28,8 +29,8 @@ type BaseCosmicProject = {
       imgix_url: string
     }
     teaser: string
-    modal_media_type: ModalMediaType[]
-    modal_media: ModalMedia
+    modal_media_type?: ModalMediaType[]
+    modal_media?: ModalMedia
     tech_used: TechUsed[]
     external_link: string | null
     source_link: string | null
@@ -66,10 +67,11 @@ export type Project = {
   thumbnail: {
     url: string
     imgix_url: string
+    alt?: string
   }
   description: string
-  modal_media_type: ModalMediaType[]
-  modal_media: ModalMedia
+  modal_media_type?: ModalMediaType[]
+  modal_media?: ModalMedia
   tech_used: TechUsed[]
   external_link: string | null
   source_link: string | null

@@ -1,0 +1,107 @@
+import { DateComponent } from '@/components/Date'
+import { Link } from '@/components/Link'
+import { MarkdownComponentLibrary } from '@/components/markdown-components/MarkdownComponentLibrary'
+import { Tags } from '@/components/Tags'
+import { Heading1 } from '@/components/Typography'
+import { getAllProjectsSlugs, getProject } from '@/lib/portfolioProjects'
+import { MDXRemote } from 'next-mdx-remote-client/rsc'
+import Image from 'next/image'
+
+export async function generateStaticParams() {
+  const allProjectsSlugs = await getAllProjectsSlugs()
+
+  return allProjectsSlugs
+}
+
+export default async function Project({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+
+  const project = await getProject(slug)
+
+  return (
+    <div>
+      <header className="project-header">
+        {project.thumbnail ? (
+          <figure className="project-thumbnail-figure">
+            <Image
+              src={project.thumbnail.url}
+              alt={project.teaser || ''}
+              width={1280}
+              height={720}
+              loading="eager"
+              className="project-thumbnail"
+            />
+          </figure>
+        ) : (
+          <div
+            role="presentation"
+            className="card-list-item-thumbnail-placeholder project-thumbnail-placeholder"
+          />
+        )}
+
+        <Heading1 className="project-title">{project.title}</Heading1>
+
+        <hr className="project-header-divider" />
+
+        <div className="project-meta-wrapper">
+          <div className="project-meta-left">
+            <DateComponent datetime={project.date} className="project-date" />
+
+            <div className="project-meta-links">
+              {project.external_link && (
+                <Link href={project.external_link} className="text-link">
+                  View
+                </Link>
+              )}
+
+              {project.source_link && (
+                <Link href={project.source_link} className="text-link">
+                  Source
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <Tags
+            className="project-tags"
+            tags={project.tech_used.map(tech => ({
+              key: tech.slug,
+              label: tech.title,
+            }))}
+          />
+        </div>
+      </header>
+
+      {project.description && (
+        <MDXRemote
+          source={project.description}
+          components={MarkdownComponentLibrary}
+        />
+      )}
+
+      {project.modal_media &&
+        project.modal_media_type &&
+        project.modal_media_type[0].slug === 'image' && (
+          <img
+            src={project.modal_media.url}
+            alt={project.modal_media.alt || ''}
+          />
+        )}
+
+      {project.modal_media &&
+        project.modal_media_type &&
+        project.modal_media_type[0].slug === 'video' && (
+          <video
+            className="portfolio-modal-media"
+            src={project.modal_media.url}
+            controls
+            muted
+          />
+        )}
+    </div>
+  )
+}
