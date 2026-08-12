@@ -1,4 +1,5 @@
 import { BackButton } from '@/components/BackButton'
+import { Tilt } from '@/components/Tilt'
 
 export default function SingleLargeCardLayout({
   children,
@@ -6,60 +7,63 @@ export default function SingleLargeCardLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="card-transparent-border">
-      <div
-        role="presentation"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'var(--color-white)',
-          borderRadius: 16,
-          // for white and colors, use multiply with an ::after of #dddddd.
-          // for black, use darken with an ::after of #000
-          mixBlendMode: 'multiply',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      ></div>
-      <div style={{ position: 'relative', height: '100%', zIndex: 1 }}>
-        <BackButton />
+    <Tilt>
+      <div className="card-transparent-border">
         <div
+          role="presentation"
           style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
             width: '100%',
             height: '100%',
-            paddingBlock: '3px',
-            paddingRight: '3px',
+            backgroundColor: 'var(--color-white)',
+            borderRadius: 16,
+            // for white and colors, use multiply with an ::after of #dddddd.
+            // for black, use darken with an ::after of #000
+            mixBlendMode: 'multiply',
+            pointerEvents: 'none',
+            zIndex: 0,
           }}
-        >
-          <article
+        ></div>
+
+        <div style={{ position: 'relative', height: '100%', zIndex: 1 }}>
+          <BackButton />
+          <div
             style={{
               width: '100%',
               height: '100%',
-              paddingTop: '4rem',
-              paddingBottom: '1.5rem',
-              paddingInline: '2rem',
-              overflowY: 'auto',
-              scrollbarWidth: 'thin',
-              scrollbarGutter: 'stable',
-              scrollbarColor: 'var(--color-purple-muted) transparent',
+              paddingBlock: '3px',
+              paddingRight: '3px',
             }}
           >
-            <div
+            <article
               style={{
                 width: '100%',
-                maxWidth: '52rem',
-                marginBlockEnd: '2rem',
-                marginInline: 'auto',
+                height: '100%',
+                paddingTop: '4rem',
+                paddingBottom: '1.5rem',
+                paddingInline: '2rem',
+                overflowY: 'auto',
+                scrollbarWidth: 'thin',
+                scrollbarGutter: 'stable',
+                scrollbarColor: 'var(--color-purple-muted) transparent',
               }}
             >
-              {children}
-            </div>
-          </article>
+              <div
+                style={{
+                  width: '100%',
+                  maxWidth: '52rem',
+                  marginBlockEnd: '2rem',
+                  marginInline: 'auto',
+                }}
+              >
+                {children}
+              </div>
+            </article>
+          </div>
         </div>
       </div>
-    </div>
+    </Tilt>
   )
 }

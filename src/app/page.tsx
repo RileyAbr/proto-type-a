@@ -1,4 +1,5 @@
 import { Link } from '@/components/Link'
+import { Tilt } from '@/components/Tilt'
 
 function HomeNavLink({
   href,
@@ -61,50 +62,57 @@ export default function Home() {
     >
       <div
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          flexWrap: 'nowrap',
-          gap: '3rem',
           width: '100%',
           maxWidth: 512,
         }}
       >
-        <h1
-          style={{
-            width: 'min-content',
-            maxWidth: '100%',
-            marginInline: 'auto',
-            lineHeight: 0.9,
-            fontWeight: 'bold',
-            transform: 'rotate(-2deg) skew(9deg)',
-            color: 'var(--color-white)',
-            textShadow:
-              '2px 2px 0 var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
-          }}
-        >
-          <span style={{ fontSize: '5rem' }}>Riley</span>{' '}
-          <span style={{ marginLeft: '-1.25rem', fontSize: '3.75rem' }}>
-            Abrahamson
-          </span>
-        </h1>
+        <Tilt>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              flexWrap: 'nowrap',
+              gap: '3rem',
+            }}
+          >
+            <h1
+              style={{
+                width: 'min-content',
+                maxWidth: '100%',
+                marginInline: 'auto',
+                lineHeight: 0.9,
+                fontWeight: 'bold',
+                transform: 'rotate(-2deg) skew(9deg)',
+                color: 'var(--color-white)',
+                textShadow:
+                  '2px 2px 0 var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
+              }}
+            >
+              <span style={{ fontSize: '5rem' }}>Riley</span>{' '}
+              <span style={{ marginLeft: '-1.25rem', fontSize: '3.75rem' }}>
+                Abrahamson
+              </span>
+            </h1>
 
-        <nav id="home-page" className="home-nav">
-          <div className="home-nav-link-wrapper">
-            {homeNavLinks.map(link => (
-              <HomeNavLink key={link.name} href={link.href}>
-                {link.name}
-              </HomeNavLink>
-            ))}
-          </div>
+            <nav id="home-page" className="home-nav">
+              <div className="home-nav-link-wrapper">
+                {homeNavLinks.map(link => (
+                  <HomeNavLink key={link.name} href={link.href}>
+                    {link.name}
+                  </HomeNavLink>
+                ))}
+              </div>
 
-          <div className="home-social-link-wrapper">
-            {homeSocialLinks.map(link => (
-              <HomeSocialLink key={link.name} href={link.href}>
-                {link.name}
-              </HomeSocialLink>
-            ))}
+              <div className="home-social-link-wrapper">
+                {homeSocialLinks.map(link => (
+                  <HomeSocialLink key={link.name} href={link.href}>
+                    {link.name}
+                  </HomeSocialLink>
+                ))}
+              </div>
+            </nav>
           </div>
-        </nav>
+        </Tilt>
       </div>
     </div>
   )

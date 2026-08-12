@@ -1,6 +1,7 @@
 import { Footer } from '@/components/Footer'
 import { TileBackground } from '@/components/TileBackground.tsx'
 import { Dosis, Titillium_Web } from 'next/font/google'
+
 import './globals.css'
 import './reset.css'
 

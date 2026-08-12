@@ -666,6 +666,7 @@ a:focus-visible {
   height: auto;
   object-fit: cover;
   border-radius: 16;
+  aspect-ratio: 16/9;
 }
 
 .blog-item-thumbnail-placeholder {
