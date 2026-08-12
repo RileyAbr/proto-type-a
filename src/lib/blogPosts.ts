@@ -74,7 +74,12 @@ export async function getAllPostsListItems(): Promise<BlogPostListItem[]> {
 
 export async function getAllPostsSlugs(): Promise<{ slug: string }[]> {
   const blogs: CosmicBlogPostList = await cosmic.objects
-    .find({ type: 'blogs' })
+    .find({
+      type: 'blogs',
+      'metadata.visibility': {
+        $eq: 'visible',
+      },
+    })
     .props('slug,title,metadata')
     .depth(1)
     .sort('-metadata.date')
@@ -85,8 +90,15 @@ export async function getAllPostsSlugs(): Promise<{ slug: string }[]> {
 }
 
 export async function getAllPosts(): Promise<BlogPost[]> {
+  'use cache'
+
   const blogs: CosmicBlogPostList = await cosmic.objects
-    .find({ type: 'blogs' })
+    .find({
+      type: 'blogs',
+      'metadata.visibility': {
+        $eq: 'visible',
+      },
+    })
     .props('slug,title,metadata')
     .depth(1)
     .sort('-metadata.date')

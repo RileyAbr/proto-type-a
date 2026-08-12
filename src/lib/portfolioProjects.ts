@@ -47,7 +47,7 @@ export type CosmicProjectList = {
 }
 
 export type ProjectListItem = {
-  id: string
+  slug: string
   title: string
   date: string
   teaser: string
@@ -59,7 +59,7 @@ export type ProjectListItem = {
 }
 
 export type Project = {
-  id: string
+  slug: string
   title: string
   teaser: string
   date: string
@@ -77,6 +77,8 @@ export type Project = {
 }
 
 export async function getAllProjectListItems(): Promise<ProjectListItem[]> {
+  'use cache'
+
   const projects: CosmicProjectList = await cosmic.objects
     .find({
       type: 'projects',
@@ -89,12 +91,29 @@ export async function getAllProjectListItems(): Promise<ProjectListItem[]> {
     .depth(1)
 
   return projects.objects.map(project => ({
-    id: project.slug,
+    slug: project.slug,
     title: project.title,
     date: project.metadata.date,
     teaser: project.metadata.teaser,
     thumbnail: project.metadata.thumbnail,
     tech_used: project.metadata.tech_used,
+  }))
+}
+
+export async function getAllProjectsSlugs(): Promise<{ slug: string }[]> {
+  const projects: CosmicProjectList = await cosmic.objects
+    .find({
+      type: 'projects',
+      'metadata.visibility': {
+        $eq: 'visible',
+      },
+    })
+    .props('slug,title,metadata')
+    .depth(1)
+    .sort('-metadata.date')
+
+  return projects.objects.map(project => ({
+    slug: project.slug,
   }))
 }
 
@@ -111,7 +130,7 @@ export async function getAllProjects(): Promise<Project[]> {
     .depth(1)
 
   return projects.objects.map(project => ({
-    id: project.slug,
+    slug: project.slug,
     title: project.title,
     teaser: project.metadata.teaser,
     date: project.metadata.date,
@@ -127,6 +146,8 @@ export async function getAllProjects(): Promise<Project[]> {
 }
 
 export async function getProject(id: string): Promise<Project> {
+  'use cache'
+
   const project: CosmicProject = await cosmic.objects
     .findOne({
       type: 'projects',
@@ -136,7 +157,7 @@ export async function getProject(id: string): Promise<Project> {
     .depth(1)
 
   return {
-    id: project.object.slug,
+    slug: project.object.slug,
     title: project.object.title,
     teaser: project.object.metadata.teaser,
     date: project.object.metadata.date,
