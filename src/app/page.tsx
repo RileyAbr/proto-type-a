@@ -8,7 +8,21 @@ function HomeNavLink({
   children: React.ReactNode
 }) {
   return (
-    <Link href={href} className="home-nav-link">
+    <Link href={href} className="home-link home-nav-link">
+      {children}
+    </Link>
+  )
+}
+
+function HomeSocialLink({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <Link href={href} className="home-link home-social-link">
       {children}
     </Link>
   )
@@ -20,10 +34,13 @@ const homeNavLinks = [
   { name: 'Projects', href: '/projects' },
   { name: 'Feed', href: '/feed' },
   { name: 'Lists', href: '/lists' },
+] as const
+
+const homeSocialLinks = [
   { name: 'Contact', href: '/contact' },
   { name: 'Bluesky', href: 'https://bsky.app/profile/rileyabrahamson.com' },
   { name: 'GitHub', href: 'https://github.com/RileyAbr' },
-] as const
+]
 
 export default function Home() {
   return (
@@ -33,7 +50,13 @@ export default function Home() {
         placeItems: 'center',
         width: '100%',
         height: '100%',
+        paddingBlockStart: '0.25rem',
+        paddingBlockEnd: '0.25rem',
         paddingInline: '1rem',
+        overflowY: 'auto',
+        scrollbarWidth: 'thin',
+        scrollbarGutter: 'stable',
+        scrollbarColor: 'var(--color-white) transparent',
       }}
     >
       <div
@@ -59,30 +82,28 @@ export default function Home() {
               '2px 2px 0 var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
           }}
         >
-          <span style={{ fontSize: '5.5rem' }}>Riley</span>{' '}
-          <span style={{ marginLeft: '-1.25rem', fontSize: '4.25rem' }}>
+          <span style={{ fontSize: '5rem' }}>Riley</span>{' '}
+          <span style={{ marginLeft: '-1.25rem', fontSize: '3.75rem' }}>
             Abrahamson
           </span>
         </h1>
 
-        <nav id="home-page">
-          <ul
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              flexWrap: 'nowrap',
-              gap: '1.75rem',
-              margin: 0,
-              padding: 0,
-              listStyle: 'none',
-            }}
-          >
+        <nav id="home-page" className="home-nav">
+          <div className="home-nav-link-wrapper">
             {homeNavLinks.map(link => (
-              <li key={link.name}>
-                <HomeNavLink href={link.href}>{link.name}</HomeNavLink>
-              </li>
+              <HomeNavLink key={link.name} href={link.href}>
+                {link.name}
+              </HomeNavLink>
             ))}
-          </ul>
+          </div>
+
+          <div className="home-social-link-wrapper">
+            {homeSocialLinks.map(link => (
+              <HomeSocialLink key={link.name} href={link.href}>
+                {link.name}
+              </HomeSocialLink>
+            ))}
+          </div>
         </nav>
       </div>
     </div>
