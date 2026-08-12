@@ -1,8 +1,4 @@
-import {
-  NavPreviewLayout,
-  NavPreviewMedia,
-  NavPreviewScrollItems,
-} from '@/components/Layout'
+import { NavPreviewLayout, NavPreviewScrollItems } from '@/components/Layout'
 import { NavItem } from '@/components/Nav'
 import type { BlogPostListItem } from '@/lib/blogPosts'
 import { getAllPostsListItems } from '@/lib/blogPosts'
@@ -53,16 +49,16 @@ const Blog: NextPageExtended<
       <NavPreviewScrollItems>
         {blogPostsList.map(blogPost => (
           <NavItem
-            key={blogPost.id}
+            key={blogPost.slug}
             text={blogPost.title}
-            href={`/blog/${blogPost.id}`}
-            selected={selectedBlog.id === blogPost.id}
+            href={`/blog/${blogPost.slug}`}
+            selected={selectedBlog.slug === blogPost.slug}
             onFocusCallback={() => setSelectedBlog(blogPost)}
           />
         ))}
       </NavPreviewScrollItems>
 
-      <NavPreviewMedia
+      {/* <NavPreviewMedia
         title={selectedBlog.title}
         cardImage={{
           src: selectedBlog.thumbnail.url,
@@ -82,7 +78,7 @@ const Blog: NextPageExtended<
             {selectedBlog.teaser}
           </p>
         }
-      />
+      /> */}
     </NavPreviewLayout>
   )
 }

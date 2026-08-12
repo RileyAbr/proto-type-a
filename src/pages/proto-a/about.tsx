@@ -1,8 +1,8 @@
+import { StyledSection } from '@/components/Layout'
+import { getAboutData } from '@/lib/aboutDescription'
 import { NextPageExtended } from '@/pages/_app'
-import type { GetStaticProps, InferGetStaticPropsType } from 'next'
+import { GetStaticProps, InferGetStaticPropsType } from 'next'
 import ReactMarkdown from 'react-markdown'
-import { StyledSection } from '../components/Layout'
-import { getAboutData } from '../lib/aboutDescription'
 
 type AboutPageProps = {
   data: {

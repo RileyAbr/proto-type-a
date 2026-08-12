@@ -1,10 +1,10 @@
+import { BlogPost, getAllPosts, getPost } from '@/lib/blogPosts'
 import { NextPageExtended } from '@/pages/_app'
 import type { InferGetStaticPropsType } from 'next'
 import { GetStaticPaths, GetStaticProps } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
-import { BlogPost, getAllPosts, getPost } from '../../lib/blogPosts'
 
 type BlogPostPageProps = {
   data: {
@@ -24,9 +24,9 @@ type BlogPostPageProps = {
 export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({
   params,
 }) => {
-  const id = params?.id as string
+  const slug = params?.slug as string
 
-  const blogPostData = await getPost(id)
+  const blogPostData = await getPost(slug)
 
   return {
     props: {
@@ -42,7 +42,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   const paths = allBlogPostsData.map(blog => ({
     params: {
-      id: blog.id,
+      slug: blog.slug,
+      id: blog.slug,
     },
   }))
 

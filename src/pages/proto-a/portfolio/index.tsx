@@ -52,10 +52,10 @@ const Portfolio: NextPageExtended<
       <NavPreviewScrollItems>
         {projectList.map(projectListItem => (
           <NavItem
-            key={projectListItem.id}
+            key={projectListItem.slug}
             text={projectListItem.title}
-            href={`/portfolio/${projectListItem.id}`}
-            selected={selectedProject.id === projectListItem.id}
+            href={`/portfolio/${projectListItem.slug}`}
+            selected={selectedProject.slug === projectListItem.slug}
             onFocusCallback={() => setSelectedProject(projectListItem)}
           />
         ))}

@@ -1,4 +1,3 @@
-import BackButton from '@/components/BackButton'
 import Footer from '@/components/old/Footer'
 import Header from '@/components/old/Header'
 import { AppProviders } from '@/context'
@@ -112,9 +111,9 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
                 >
                   <div className="main-menu-top-bar">
                     <div className="main-menu-top-bar-left-half">
-                      {Component.backButtonLink && (
+                      {/* {Component.backButtonLink && (
                         <BackButton href={Component.backButtonLink} />
-                      )}
+                      )} */}
                     </div>
                     <div className="main-menu-top-bar-angle"></div>
                     <div className="main-menu-top-bar-right-half"></div>

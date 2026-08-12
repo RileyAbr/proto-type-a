@@ -1,8 +1,8 @@
+import { StyledSection } from '@/components/Layout'
+import { Position, getAllPositionsData } from '@/lib/resumePositions'
 import { NextPageExtended } from '@/pages/_app'
-import type { GetStaticProps, InferGetStaticPropsType } from 'next'
-import { StyledSection } from '../components/Layout'
-import { Position, getAllPositionsData } from '../lib/resumePositions'
-import { typography } from '../styles/typography'
+import { typography } from '@/styles/typography'
+import { GetStaticProps, InferGetStaticPropsType } from 'next'
 
 type ResumePageProps = {
   data: {

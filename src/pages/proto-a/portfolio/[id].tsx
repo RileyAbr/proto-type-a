@@ -1,5 +1,6 @@
 import { getAllProjects, getProject, Project } from '@/lib/portfolioProjects'
 import { NextPageExtended } from '@/pages/_app'
+
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next'
 import { ParsedUrlQuery } from 'querystring'
 
@@ -10,7 +11,7 @@ type PortfolioProjectPageProps = {
 }
 
 interface PortfolioPageParams extends ParsedUrlQuery {
-  id: string
+  slug: string
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -18,7 +19,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   const paths = allProjectsData.map(project => ({
     params: {
-      id: project.id,
+      slug: project.slug,
+      id: project.slug,
     },
   }))
 
@@ -37,12 +39,12 @@ export const getStaticProps: GetStaticProps<
     }
   }
 
-  if (!params.id) {
+  if (!params.slug) {
     return { notFound: true }
   }
 
-  const { id } = params as PortfolioPageParams
-  const projectData = await getProject(id)
+  const { slug } = params as PortfolioPageParams
+  const projectData = await getProject(slug)
 
   return {
     props: {
