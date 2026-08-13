@@ -76,7 +76,9 @@ export default function Home() {
               gap: '2rem',
             }}
           >
-            <RileyLogo />
+            <div className="home-logo">
+              <RileyLogo />
+            </div>
 
             <nav id="home-page" className="home-nav">
               <div className="home-nav-link-wrapper">

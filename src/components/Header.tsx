@@ -1,4 +1,6 @@
+import { HeaderNavbarLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
+import { RileyLogo } from '@/components/RileyLogo'
 
 const navbarLinks = [
   { name: 'About', href: '/about' },
@@ -11,36 +13,34 @@ const navbarLinks = [
 
 function Header() {
   return (
-    <header id="header">
+    <header id="header" className="header">
       <nav aria-label="Main" className="header-nav-bar">
-        <ul
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            flexWrap: 'nowrap',
-            gap: '1.75rem',
-            margin: 0,
-            padding: 0,
-            listStyle: 'none',
-          }}
-        >
+        <ul className="header-nav-bar-link-list">
           <li>
-            <Link href="/" className="header-nav-bar-links">
-              Home
+            <Link
+              href="/"
+              className="header-nav-bar-link header-nav-logo-link focus-visible-outline"
+            >
+              <RileyLogo />
             </Link>
           </li>
 
           {navbarLinks.map(link => (
             <li key={link.name}>
-              <Link href={link.href} className="header-nav-bar-links">
-                {link.name}
-              </Link>
+              <HeaderNavbarLink href={link.href}>{link.name}</HeaderNavbarLink>
             </li>
           ))}
         </ul>
       </nav>
 
-      <nav aria-label="Main Mobile" className="header-nav-bar-hamburger ">
+      <nav aria-label="Main Mobile" className="header-nav-bar-hamburger">
+        <Link
+          href="/"
+          className="header-nav-bar-link header-nav-logo-link focus-visible-outline"
+        >
+          <RileyLogo />
+        </Link>
+
         <button type="button">🍔</button>
       </nav>
     </header>
