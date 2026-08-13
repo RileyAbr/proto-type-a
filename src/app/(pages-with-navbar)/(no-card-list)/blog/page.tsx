@@ -18,7 +18,7 @@ export default async function Blog() {
           <Link
             href={`blog/${blog.slug}`}
             key={blog.slug}
-            className="card-transparent-border card-list-item-link active-click-shake"
+            className="card-transparent-border card-list-item-link active-click-shake focus-visible-outline"
           >
             <div
               role="presentation"
