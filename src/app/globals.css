@@ -340,6 +340,19 @@ a:focus-visible {
   }
 }
 
+/* Logos & Icons */
+.riley-logo {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: scale;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &:hover {
+    scale: 1.05;
+  }
+}
+
 /* Utilities */
 @keyframes animate-active-click-shake {
   0% {

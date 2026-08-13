@@ -73,7 +73,7 @@ export default function Home() {
               display: 'flex',
               flexDirection: 'column',
               flexWrap: 'nowrap',
-              gap: '3rem',
+              gap: '2rem',
             }}
           >
             <RileyLogo />
