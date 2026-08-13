@@ -1,7 +1,6 @@
 import { Link } from '@/components/Link'
 
 const navbarLinks = [
-  { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Blog', href: '/blog' },
   { name: 'Projects', href: '/projects' },
@@ -25,15 +24,15 @@ function Header() {
             listStyle: 'none',
           }}
         >
+          <li>
+            <Link href="/" className="header-nav-bar-links">
+              Home
+            </Link>
+          </li>
+
           {navbarLinks.map(link => (
             <li key={link.name}>
-              <Link
-                href={link.href}
-                style={{
-                  color: 'var(--color-black)',
-                  fontWeight: 'bold',
-                }}
-              >
+              <Link href={link.href} className="header-nav-bar-links">
                 {link.name}
               </Link>
             </li>

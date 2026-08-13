@@ -7,13 +7,7 @@ export default function NoCardListLayout({
 }) {
   return (
     <Tilt>
-      <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-        }}
-      >
+      <div className="card-list-wrapper">
         <div
           role="presentation"
           style={{

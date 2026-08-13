@@ -1,4 +1,5 @@
 import { Link } from '@/components/Link'
+import { RileyLogo } from '@/components/RileyLogo'
 import { Tilt } from '@/components/Tilt'
 
 function HomeNavLink({
@@ -75,24 +76,7 @@ export default function Home() {
               gap: '3rem',
             }}
           >
-            <h1
-              style={{
-                width: 'min-content',
-                maxWidth: '100%',
-                marginInline: 'auto',
-                lineHeight: 0.9,
-                fontWeight: 'bold',
-                transform: 'rotate(-2deg) skew(9deg)',
-                color: 'var(--color-white)',
-                textShadow:
-                  '2px 2px 0 var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black), 0 0 5px var(--color-black)',
-              }}
-            >
-              <span style={{ fontSize: '5rem' }}>Riley</span>{' '}
-              <span style={{ marginLeft: '-1.25rem', fontSize: '3.75rem' }}>
-                Abrahamson
-              </span>
-            </h1>
+            <RileyLogo />
 
             <nav id="home-page" className="home-nav">
               <div className="home-nav-link-wrapper">

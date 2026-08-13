@@ -13,7 +13,7 @@ export default function NavbarLayout({
         height: '100%',
         marginInline: 'auto',
         padding: '1rem',
-        paddingTop: 80,
+        paddingTop: 100,
       }}
     >
       <Header />

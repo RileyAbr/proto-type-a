@@ -23,7 +23,7 @@ export function Tilt({
       tiltMaxAngleY={maxAngleY}
       gyroscope={true}
       perspective={1000}
-      style={{ width: '100%', height: '100%' }}
+      className="tilt-component"
     >
       {children}
     </ReactTilt>
