@@ -3,7 +3,7 @@
 import { Link } from '@/components/Link'
 import { usePathname } from 'next/navigation'
 
-export function BackButton() {
+export function FloatingBackButton() {
   const pathName = usePathname()
 
   const previousPath = pathName
@@ -19,17 +19,20 @@ export function BackButton() {
       style={{
         position: 'absolute',
         top: 16,
-        left: 0,
+        left: '-13%',
         paddingBlock: '0.5rem',
         paddingInlineStart: '0.4rem',
         paddingInlineEnd: '1rem',
         backgroundColor: 'var(--color-purple)',
-        borderTopRightRadius: '32px',
-        borderBottomRightRadius: '32px',
+        borderRadius: '32px',
+        borderWidth: 4,
+        borderColor: 'var(--color-black)',
+        borderStyle: 'solid',
         fontSize: '1.25rem',
         fontWeight: 'bold',
         color: 'var(--color-white)',
         textDecoration: 'none',
+        zIndex: 3,
       }}
     >
       👈 Back

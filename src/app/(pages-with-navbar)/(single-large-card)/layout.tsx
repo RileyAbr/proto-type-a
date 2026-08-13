@@ -1,4 +1,4 @@
-import { BackButton } from '@/components/BackButton'
+import { InlineBackButton } from '@/components/BackButton/InlineBackButton'
 import { Tilt } from '@/components/Tilt'
 
 export default function SingleLargeCardLayout({
@@ -28,7 +28,7 @@ export default function SingleLargeCardLayout({
         ></div>
 
         <div style={{ position: 'relative', height: '100%', zIndex: 1 }}>
-          <BackButton />
+          <InlineBackButton />
           <div
             style={{
               width: '100%',
