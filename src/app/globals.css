@@ -344,6 +344,35 @@ a:focus-visible {
   height: 100%;
 }
 
+.back-button {
+  position: absolute;
+  top: 11%;
+  left: 1%;
+  padding-block: 0.5rem;
+  padding-inline-start: 0.4rem;
+  padding-inline-end: 1rem;
+  background-color: var(--color-purple);
+  border-radius: 32px;
+  border-width: 4;
+  border-color: var(--color-black);
+  border-style: solid;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-white);
+  text-decoration: none;
+  z-index: 3;
+
+  @media (width >= 48rem /* --screen-md */) {
+    top: 80;
+    left: 0.5%;
+  }
+
+  @media (width >= 80rem /* --screen-xl */) {
+    top: 100;
+    left: -13%;
+  }
+}
+
 .large-content-container {
   position: relative;
   width: 100%;
@@ -356,7 +385,6 @@ a:focus-visible {
   outline-width: 4px;
   outline-style: solid;
   outline-offset: 4px;
-  /* box-shadow: 0 0 0 8px var(--color-black); */
   color: var(--color-black);
   z-index: 0;
 
