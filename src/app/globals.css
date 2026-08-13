@@ -347,7 +347,7 @@ a:focus-visible {
 .back-button-container {
   position: absolute;
   top: 11%;
-  left: 1%;
+  left: 0.25%;
   z-index: 2;
 
   @media (width >= 48rem /* --screen-md */) {
@@ -381,7 +381,7 @@ a:focus-visible {
     rotate: -1deg;
   }
   82% {
-    rotate: 1.5deg;
+    rotate: 2deg;
   }
   100% {
     transform: translate3d(0px, 5px, 0px);
