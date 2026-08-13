@@ -30,30 +30,9 @@ export default function RootLayout({
       <body>
         <TileBackground />
 
-        <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '100vw',
-            height: '100dvh',
-            maxHeight: '100dvh',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              flexWrap: 'nowrap',
-              width: '100%',
-              maxWidth: '100vw',
-              height: '100dvh',
-              maxHeight: '100dvh',
-              padding: 10,
-            }}
-          >
-            <main style={{ flex: 1, height: '100%', overflow: 'hidden' }}>
-              {children}
-            </main>
+        <div className="full-screen-page">
+          <div className="full-screen-page-padding">
+            <main className="main">{children}</main>
 
             <Footer />
           </div>

@@ -21,7 +21,7 @@ export function Tilt({
       trackOnWindow={true}
       tiltMaxAngleX={maxAngleX}
       tiltMaxAngleY={maxAngleY}
-      gyroscope={true}
+      gyroscope={false}
       perspective={1000}
       className="tilt-component"
     >

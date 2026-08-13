@@ -46,21 +46,7 @@ const homeSocialLinks = [
 
 export default function Home() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        placeItems: 'center',
-        width: '100%',
-        height: '100%',
-        paddingBlockStart: '0.25rem',
-        paddingBlockEnd: '0.25rem',
-        paddingInline: '1rem',
-        overflowY: 'auto',
-        scrollbarWidth: 'thin',
-        scrollbarGutter: 'stable',
-        scrollbarColor: 'var(--color-white) transparent',
-      }}
-    >
+    <div className="home">
       <div
         style={{
           width: '100%',
@@ -68,14 +54,7 @@ export default function Home() {
         }}
       >
         <Tilt maxAngleX={3} maxAngleY={3}>
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              flexWrap: 'nowrap',
-              gap: '2rem',
-            }}
-          >
+          <div className="home-nav-link-list">
             <div className="home-logo">
               <RileyLogo />
             </div>

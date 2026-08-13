@@ -8,19 +8,7 @@ async function getCurrentYear() {
 
 export async function Footer() {
   return (
-    <footer
-      style={{
-        display: 'flex',
-        flexDirection: 'row',
-        flexWrap: 'nowrap',
-        justifyContent: 'end',
-        alignItems: 'center',
-        paddingBlock: '0.35rem',
-        paddingInline: '0.5rem',
-        fontSize: '0.9rem',
-        color: 'var(--color-white)',
-      }}
-    >
+    <footer id="footer" className="footer">
       <div
         style={{
           height: '100%',
@@ -31,7 +19,7 @@ export async function Footer() {
       >
         <span
           style={{
-            display: 'inline-block',
+            display: 'none',
             width: 'auto',
             height: '100%',
             aspectRatio: '1',
