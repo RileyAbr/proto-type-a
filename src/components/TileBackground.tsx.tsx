@@ -7,8 +7,6 @@ function TileBackground() {
         <div className="site-background-tiles-pattern" />
 
         <BackgroundTriangleEdge />
-
-        {/* <BackgroundCornerTriangles/> */}
       </div>
     </>
   )

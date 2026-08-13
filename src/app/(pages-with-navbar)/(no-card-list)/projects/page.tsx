@@ -22,23 +22,21 @@ export default async function Projects() {
             className="card-transparent-border card-list-item-link"
           >
             <article className="card-list-item">
-              <div>
-                {project.thumbnail ? (
-                  <Image
-                    src={project.thumbnail.url}
-                    alt={project.title}
-                    width={400}
-                    height={250}
-                    className="project-item-thumbnail"
-                    loading={i < 4 ? 'eager' : 'lazy'}
-                  />
-                ) : (
-                  <div
-                    role="presentation"
-                    className="card-list-item-thumbnail-placeholder project-item-thumbnail-placeholder"
-                  />
-                )}
-              </div>
+              {project.thumbnail ? (
+                <Image
+                  src={project.thumbnail.url}
+                  alt={project.title}
+                  width={400}
+                  height={250}
+                  className="project-item-thumbnail"
+                  loading={i < 4 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <div
+                  role="presentation"
+                  className="card-list-item-thumbnail-placeholder project-item-thumbnail-placeholder"
+                />
+              )}
 
               <div className="card-list-item-text">
                 <div>

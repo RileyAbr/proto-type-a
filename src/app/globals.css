@@ -737,8 +737,10 @@ a:focus-visible {
 }
 
 .blog-item-thumbnail-placeholder {
-  width: 400px;
-  height: 225px;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 16/9;
 }
 
 /* /blog/[slug] */
@@ -790,8 +792,10 @@ a:focus-visible {
 }
 
 .project-item-thumbnail-placeholder {
-  width: 400px;
-  height: 250px;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 16/10;
 }
 
 /* /projects/[slug] */
