@@ -475,6 +475,11 @@ a:focus-visible {
     }
   }
 
+  &:hover,
+  &:focus {
+    scale: 1.05;
+  }
+
   &:active {
     scale: 0.9;
   }
