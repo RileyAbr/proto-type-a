@@ -14,8 +14,10 @@ export function FloatingBackButton() {
     : '/'
 
   return (
-    <Link href={previousPath} className="back-button">
-      👈 Back
-    </Link>
+    <div className="back-button-container">
+      <Link href={previousPath} className="back-button">
+        👈 Back
+      </Link>
+    </div>
   )
 }
