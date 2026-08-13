@@ -63,7 +63,7 @@ h6 {
 
 /* Remove odd outline styles, but keep outlines as a default fallback  */
 a:focus-visible {
-  outline-offset: inherit;
+  outline-offset: initial;
 }
 
 .visually-hidden-accessible {
@@ -339,6 +339,41 @@ a:focus-visible {
 }
 
 /* Layout */
+@keyframes animate-active-click-shake {
+  0% {
+    transform: translate(0px);
+  }
+  20% {
+    transform: translate(2px, -2px);
+  }
+  40% {
+    transform: translate(2px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(-2px, 2px);
+  }
+  80% {
+    transform: translate(-2px, -2px);
+  }
+  100% {
+    transform: translate(0px) rotate(1deg);
+  }
+}
+
+.active-click-shake {
+  &:active {
+    @media (prefers-reduced-motion: no-preference) {
+      animation-name: animate-active-click-shake;
+      animation-delay: 1600ms;
+      animation-duration: 300ms;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+      animation-direction: alternate;
+      animation-fill-mode: both;
+    }
+  }
+}
+
 .tilt-component {
   width: 100%;
   height: 100%;
@@ -421,6 +456,10 @@ a:focus-visible {
     &:hover,
     &:focus {
       animation-play-state: paused;
+    }
+
+    &:active {
+      animation-play-state: running;
     }
   }
 
@@ -505,7 +544,40 @@ a:focus-visible {
 }
 
 .card-list-item-link {
+  display: block;
   text-decoration: none;
+  transform-origin: center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: outline-color, scale;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &:hover,
+  &:focus {
+    outline-color: var(--color-black);
+
+    &:after {
+      background-color: var(--color-purple);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-property: background-color;
+        transition-duration: 75ms;
+        transition-timing-function: var(--timing-basic-cubic-bezier);
+      }
+    }
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+
+  &:focus-visible {
+    outline-style: dotted;
+    outline-offset: 3px;
+    outline-width: 6px;
+  }
 }
 
 .card-list-item {
@@ -652,6 +724,21 @@ a:focus-visible {
     z-index: -1;
     border-radius: var(--border-radius);
   }
+}
+
+.card-transparent-border-colorize-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-white);
+  border-radius: 16;
+  /* for white and colors, use multiply with an ::after of #dddddd. */
+  /* for black, use darken with an ::after of #000 */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .tags {

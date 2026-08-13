@@ -15,7 +15,7 @@ export function FloatingBackButton() {
 
   return (
     <div className="back-button-container">
-      <Link href={previousPath} className="back-button">
+      <Link href={previousPath} className="back-button active-click-shake">
         👈 Back
       </Link>
     </div>

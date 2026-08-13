@@ -10,21 +10,8 @@ export default function SingleLargeCardLayout({
       <div className="card-transparent-border">
         <div
           role="presentation"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundColor: 'var(--color-white)',
-            borderRadius: 16,
-            // for white and colors, use multiply with an ::after of #dddddd.
-            // for black, use darken with an ::after of #000
-            mixBlendMode: 'multiply',
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
-        ></div>
+          className="card-transparent-border-colorize-layer"
+        />
 
         <div style={{ position: 'relative', height: '100%', zIndex: 1 }}>
           <div

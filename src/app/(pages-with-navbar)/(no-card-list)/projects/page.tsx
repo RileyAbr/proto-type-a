@@ -19,8 +19,13 @@ export default async function Projects() {
           <Link
             href={`projects/${project.slug}`}
             key={project.slug}
-            className="card-transparent-border card-list-item-link"
+            className="card-transparent-border card-list-item-link active-click-shake"
           >
+            <div
+              role="presentation"
+              className="card-transparent-border-colorize-layer"
+            />
+
             <article className="card-list-item">
               {project.thumbnail ? (
                 <Image
