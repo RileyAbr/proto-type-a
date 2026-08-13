@@ -553,6 +553,7 @@ a:focus-visible {
   scrollbar-gutter: stable;
   scrollbar-color: var(--color-white) transparent;
   filter: blur(0.05px); /* Fix odd aliasing with 3D transforms on scrollbar */
+  perspective: 1000px;
 }
 
 .card-list-item-link {
@@ -561,14 +562,16 @@ a:focus-visible {
   transform-origin: center;
 
   @media (prefers-reduced-motion: no-preference) {
-    transition-property: outline-color, scale;
+    transition-property: translate, scale;
     transition-duration: 75ms;
     transition-timing-function: var(--timing-basic-cubic-bezier);
   }
 
   &:hover,
   &:focus {
-    outline-color: var(--color-black);
+    /* outline-color: hsla(0, 100%, 0%, 60%); */
+
+    translate: 0px 0px 15px;
 
     &:after {
       background-color: var(--color-purple);
