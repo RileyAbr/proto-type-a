@@ -26,21 +26,23 @@ export default async function Blog() {
             />
 
             <article className="card-list-item">
-              {blog.thumbnail ? (
-                <Image
-                  src={blog.thumbnail.url}
-                  alt={blog.title}
-                  width={400}
-                  height={225}
-                  className="blog-item-thumbnail"
-                  loading={i < 4 ? 'eager' : 'lazy'}
-                />
-              ) : (
-                <div
-                  role="presentation"
-                  className="card-list-item-thumbnail-placeholder blog-item-thumbnail-placeholder"
-                />
-              )}
+              <figure className="card-list-item-figure">
+                {blog.thumbnail ? (
+                  <Image
+                    src={blog.thumbnail.url}
+                    alt={blog.title}
+                    width={400}
+                    height={225}
+                    className="card-list-thumbnail"
+                    loading={i < 4 ? 'eager' : 'lazy'}
+                  />
+                ) : (
+                  <div
+                    role="presentation"
+                    className="card-list-item-thumbnail-placeholder"
+                  />
+                )}
+              </figure>
 
               <div className="card-list-item-text">
                 <div>
