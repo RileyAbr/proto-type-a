@@ -1,5 +1,5 @@
-import HeaderSettingsButton from '@/components/HeaderSettingsButton'
-import { HeaderVolumeButton } from '@/components/HeaderVolumeButton'
+import HeaderSettingsButton from '@/components/old/HeaderSettingsButton'
+import { HeaderVolumeButton } from '@/components/old/HeaderVolumeButton'
 import Image from 'next/image'
 import Link from 'next/link'
 
