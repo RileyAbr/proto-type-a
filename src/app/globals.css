@@ -116,7 +116,7 @@ a:focus-visible {
   z-index: 5;
 }
 
-.header-nav-bar {
+.header-nav {
   display: none;
   position: absolute;
   top: 0;
@@ -129,7 +129,7 @@ a:focus-visible {
   }
 }
 
-.header-nav-bar-link-list {
+.header-nav-link-list {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -163,7 +163,7 @@ a:focus-visible {
   }
 }
 
-.header-nav-bar-link {
+.header-nav-link {
   display: block;
   position: relative;
   color: var(--color-white);
@@ -219,7 +219,7 @@ a:focus-visible {
   }
 }
 
-.header-nav-bar-hamburger {
+.header-nav-hamburger {
   position: absolute;
   top: 0;
   left: 0;

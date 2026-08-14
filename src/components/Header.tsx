@@ -15,12 +15,12 @@ export const navbarLinks = [
 function Header() {
   return (
     <header id="header" className="header">
-      <nav aria-label="Main" className="header-nav-bar">
-        <ul className="header-nav-bar-link-list">
+      <nav aria-label="Main" className="header-nav">
+        <ul className="header-nav-link-list">
           <li>
             <Link
               href="/"
-              className="header-nav-bar-link header-nav-logo-link focus-visible-outline"
+              className="header-nav-link header-nav-logo-link focus-visible-outline"
             >
               <RileyLogo />
             </Link>
@@ -28,7 +28,7 @@ function Header() {
 
           {navbarLinks.map(link => (
             <li key={link.name}>
-              <NavLink href={link.href} className="header-nav-bar-link">
+              <NavLink href={link.href} className="header-nav-link">
                 {link.name}
               </NavLink>
             </li>
@@ -36,10 +36,10 @@ function Header() {
         </ul>
       </nav>
 
-      <div className="header-nav-bar-hamburger">
+      <div className="header-nav-hamburger">
         <Link
           href="/"
-          className="header-nav-bar-link header-nav-logo-link focus-visible-outline"
+          className="header-nav-link header-nav-logo-link focus-visible-outline"
         >
           <RileyLogo />
         </Link>
