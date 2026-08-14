@@ -1,0 +1,121 @@
+.hamburger-nav {
+  padding-block-start: 1.5rem;
+  padding-inline-end: 1.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-purple) transparent;
+}
+
+.hamburger-nav-link-list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 40rem /* --screen-sm */) {
+    gap: 1.75rem;
+  }
+
+  &:last-child {
+    margin-block-end: 1.5rem;
+  }
+}
+
+.hamburger-nav-link {
+  display: block;
+  position: relative;
+  width: min-content;
+  margin-inline-start: auto;
+  padding-inline-start: 3rem;
+  color: var(--color-white);
+  font-size: 2.5rem;
+  font-weight: bold;
+  font-family: var(--font-dosis);
+  text-decoration: none;
+  text-align: right;
+  border-radius: 8px;
+  transform-origin: right;
+
+  @media (width >= 40rem /* --screen-sm */) {
+    font-size: 2.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color, scale;
+    transition-duration: 30ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &:hover,
+  &:focus {
+    color: var(--color-dark-link);
+  }
+
+  &:active {
+    scale: 0.9;
+  }
+
+  &:focus-visible {
+    outline-width: 4px !important;
+  }
+
+  &[aria-current='page'] {
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background-color: var(--color-white);
+      border-radius: 16px;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-property: background-color;
+        transition-duration: 30ms;
+        transition-timing-function: var(--timing-basic-cubic-bezier);
+      }
+    }
+
+    &:hover,
+    &:focus {
+      &::after {
+        background-color: var(--color-dark-link);
+      }
+    }
+  }
+}
+
+.hamburger-nav-logo-link {
+  display: block;
+  width: 90%;
+  max-width: 256px;
+  margin: 0;
+  margin-inline: auto;
+  padding: 0;
+  transform-origin: center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: scale, fill;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &:hover,
+  &:focus {
+    scale: 1.05;
+
+    & path {
+      fill: var(--color-dark-link);
+    }
+  }
+
+  &:active {
+    scale: 0.9;
+  }
+}

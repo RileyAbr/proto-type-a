@@ -1,6 +1,6 @@
-import { HeaderNavbarLink } from '@/components/HeaderNavbarLink'
+import { NavLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
-import { MobileHamburgerNavigation } from '@/components/MobileHamburgerNavigation'
+import { MobileHamburgerMenu } from '@/components/MobileHamburgerMenu/MobileHamburgerMenu'
 import { RileyLogo } from '@/components/RileyLogo'
 
 export const navbarLinks = [
@@ -28,7 +28,9 @@ function Header() {
 
           {navbarLinks.map(link => (
             <li key={link.name}>
-              <HeaderNavbarLink href={link.href}>{link.name}</HeaderNavbarLink>
+              <NavLink href={link.href} className="header-nav-bar-link">
+                {link.name}
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -42,7 +44,7 @@ function Header() {
           <RileyLogo />
         </Link>
 
-        <MobileHamburgerNavigation />
+        <MobileHamburgerMenu />
       </div>
     </header>
   )

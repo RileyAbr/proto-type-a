@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { usePathname } from 'next/navigation'
 import { ComponentProps } from 'react'
 
-export function HeaderNavbarLink(props: ComponentProps<typeof Link>) {
+export function NavLink(props: ComponentProps<typeof Link>) {
   const pathname = usePathname()
   const isActive = pathname
     ? props.href === '/' + pathname.split('/')[1]
@@ -15,11 +15,7 @@ export function HeaderNavbarLink(props: ComponentProps<typeof Link>) {
     <Link
       {...props}
       aria-current={isActive ? 'page' : undefined}
-      className={clsx(
-        props.className,
-        'header-nav-bar-link focus-visible-outline',
-        isActive ? 'nav-bar-link-active' : '',
-      )}
+      className={clsx(props.className, 'focus-visible-outline')}
     />
   )
 }

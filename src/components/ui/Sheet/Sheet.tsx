@@ -5,6 +5,20 @@ import { Dialog as SheetPrimitive } from 'radix-ui'
 import * as React from 'react'
 import './Sheet.css'
 
+function SheetButton({
+  ...props
+}: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
+  return (
+    <button
+      type="button"
+      className="sheet-trigger-button focus-visible-outline"
+      {...props}
+    >
+      <span className="sheet-trigger-button-inner">{props.children}</span>
+    </button>
+  )
+}
+
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
@@ -12,7 +26,18 @@ function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
 function SheetTrigger({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+  return (
+    <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} asChild>
+      <SheetButton>
+        <>
+          H
+          <span className="visually-hidden-accessible">
+            Open Navigation Menu
+          </span>
+        </>
+      </SheetButton>
+    </SheetPrimitive.Trigger>
+  )
 }
 
 function SheetClose({
@@ -61,14 +86,17 @@ function SheetContent({
       >
         <div role="presentation" className="sheet-content-edge-triangles"></div>
 
-        {children}
         {showCloseButton && (
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
-            <button type="button">
-              X<span className="visually-hidden-accessible">Close</span>
-            </button>
+            <SheetButton>
+              <>
+                X<span className="visually-hidden-accessible">Close</span>
+              </>
+            </SheetButton>
           </SheetPrimitive.Close>
         )}
+
+        {children}
       </SheetPrimitive.Content>
     </SheetPortal>
   )

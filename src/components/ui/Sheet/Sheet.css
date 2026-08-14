@@ -1,3 +1,23 @@
+:root {
+  --sheet-animation-enter-duration: 375ms;
+  --sheet-animation-exit-duration: 350ms;
+  --sheet-trigger-button-inner-size: 1.5rem;
+}
+
+@keyframes animate-sheet-overlay-fade-in {
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes animate-sheet-over-fade-out {
+  to {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+  }
+}
+
 .sheet-overlay {
   position: fixed;
   inset: 0;
@@ -6,6 +26,36 @@
   background-color: color-mix(in oklab, var(--color-black) 20%, transparent);
   backdrop-filter: blur(1px);
   z-index: 50;
+
+  &[data-state='open'] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation-duration: var(--sheet-animation-enter-duration);
+    }
+
+    animation-name: animate-sheet-overlay-fade-in;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &[data-state='closed'] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation-duration: var(--sheet-animation-exit-duration);
+    }
+
+    animation-name: animate-sheet-over-fade-out;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes animate-sheet-slide-in-from-right {
+  from {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+@keyframes animate-sheet-slide-out-to-right {
+  to {
+    transform: translate3d(120%, 0, 0);
+  }
 }
 
 .sheet-content {
@@ -17,15 +67,37 @@
   height: 100%;
   width: 75%;
   padding: 1.5rem;
+  padding-block-start: 0;
+  padding-inline-end: 0;
   background-color: var(--color-black);
   z-index: 50;
+
+  &[data-side='right'] {
+    &[data-state='open'] {
+      @media (prefers-reduced-motion: no-preference) {
+        animation-duration: var(--sheet-animation-enter-duration);
+      }
+
+      animation-name: animate-sheet-slide-in-from-right;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &[data-state='closed'] {
+      @media (prefers-reduced-motion: no-preference) {
+        animation-duration: var(--sheet-animation-exit-duration);
+      }
+
+      animation-name: animate-sheet-slide-out-to-right;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
 }
 
 .sheet-content-edge-triangles {
   --triangle-width: 110px;
   position: absolute;
   top: -15px;
-  left: calc(-1 * var(--triangle-width));
+  left: calc(-1 * var(--triangle-width) + 1px);
   width: var(--triangle-width);
   height: 110%;
   pointer-events: none;
@@ -49,4 +121,68 @@
     background-position: 0 0;
     z-index: 10;
   }
+}
+
+.sheet-trigger-button {
+  display: block;
+  position: absolute;
+  right: 0.75rem;
+  bottom: calc(
+    100% - var(--sheet-trigger-button-inner-size) - 4px - 8px - 0.75rem
+  );
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-color: var(--color-black);
+  border-width: 4px;
+  border-right-width: 7px;
+  border-bottom-width: 7px;
+  border-style: solid;
+  border-radius: 6px;
+  box-shadow:
+    2px -2px 0px var(--color-white),
+    2px 2px 0px var(--color-white),
+    -2px 2px 0px var(--color-white),
+    -2px -2px 0px var(--color-white),
+    2px 1px 3px 0 rgb(0 0 0 / 0.9),
+    2px 1px 2px -1px rgb(0 0 0 / 0.9);
+  z-index: 2;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: border-width, background-color;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &:hover,
+  &:focus {
+    border-right-width: 8px;
+    border-bottom-width: 8px;
+
+    .sheet-trigger-button-inner {
+      background-color: var(--color-yellow);
+    }
+  }
+
+  &:active {
+    border-right-width: 5.5px;
+    border-bottom-width: 5.5px;
+  }
+
+  &:focus-visible {
+    outline-width: 3.5px;
+    outline-offset: 6px;
+  }
+}
+
+.sheet-trigger-button-inner {
+  display: block;
+  width: 100%;
+  min-width: 1.5rem;
+  height: 100%;
+  aspect-ratio: 1;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-radius: 2px;
+  font-weight: bolder;
 }
