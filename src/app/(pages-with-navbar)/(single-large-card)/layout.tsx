@@ -7,34 +7,15 @@ export default function SingleLargeCardLayout({
 }) {
   return (
     <Tilt>
-      <div className="card-transparent-border">
-        <div
-          role="presentation"
-          className="card-transparent-border-colorize-layer"
-        />
-
-        <div style={{ position: 'relative', height: '100%', zIndex: 1 }}>
+      <div className="card-single-wrapper">
+        <div className="card-transparent-border">
           <div
-            style={{
-              width: '100%',
-              height: '100%',
-              paddingBlock: '3px',
-              paddingRight: '3px',
-            }}
-          >
-            <article
-              style={{
-                width: '100%',
-                height: '100%',
-                paddingTop: '4rem',
-                paddingBottom: '1.5rem',
-                paddingInline: '2rem',
-                overflowY: 'auto',
-                scrollbarWidth: 'thin',
-                scrollbarGutter: 'stable',
-                scrollbarColor: 'var(--color-purple-muted) transparent',
-              }}
-            >
+            role="presentation"
+            className="card-transparent-border-colorize-layer"
+          />
+
+          <div className="card-single-scrollbar-wrapper">
+            <article className="card-single-article">
               <div
                 style={{
                   width: '100%',

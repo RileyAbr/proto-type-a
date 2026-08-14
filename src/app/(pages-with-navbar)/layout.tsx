@@ -10,17 +10,7 @@ export default function NavbarLayout({
     <>
       <Header />
 
-      <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          maxWidth: 1080,
-          height: '100%',
-          marginInline: 'auto',
-          padding: '1rem',
-          paddingTop: 100,
-        }}
-      >
+      <div className="navbar-page-content">
         <FloatingBackButton />
 
         {children}

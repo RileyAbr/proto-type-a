@@ -47,12 +47,7 @@ const homeSocialLinks = [
 export default function Home() {
   return (
     <div className="home">
-      <div
-        style={{
-          width: '100%',
-          maxWidth: 512,
-        }}
-      >
+      <div className="home-center">
         <Tilt maxAngleX={3} maxAngleY={3}>
           <div className="home-nav-link-list">
             <div className="home-logo">

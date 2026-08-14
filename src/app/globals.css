@@ -99,7 +99,7 @@ a:focus-visible {
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
-  padding: 10;
+  padding: 8px;
 }
 
 .main {
@@ -235,6 +235,21 @@ a:focus-visible {
   }
 }
 
+.navbar-page-content {
+  position: relative;
+  width: 100%;
+  max-width: 1080;
+  height: 100%;
+  margin-inline: auto;
+  padding: 0.45rem;
+  padding-top: 90px;
+
+  @media (width >= 64rem /* --screen-lg */) {
+    padding: 1rem;
+    padding-top: 100px;
+  }
+}
+
 /* Footer */
 .footer {
   display: flex;
@@ -309,8 +324,12 @@ a:focus-visible {
 .list {
   margin-block-start: 0;
   margin-block-end: 1rem;
-  padding-inline-start: 2.25rem;
+  padding-inline-start: 1.75rem;
   font-size: 1.5rem;
+
+  @media (width >= 64rem /* --screen-lg */) {
+    padding-inline-start: 2.25rem;
+  }
 }
 
 .ordered-list {
@@ -326,7 +345,13 @@ a:focus-visible {
 
   & > .list {
     margin-block-start: 0.5rem;
+    margin-block-end: 0rem;
+    margin-inline-start: -1rem;
     font-size: 1.25rem;
+
+    & > .list-item {
+      margin-block-end: 0rem;
+    }
   }
 }
 
@@ -780,6 +805,39 @@ a:focus-visible {
   transform: translate3d(0, 0, 0);
 }
 
+.card-single-wrapper {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+}
+
+.card-single-scrollbar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-block: 3px;
+  padding-right: 3px;
+  z-index: 1;
+}
+
+.card-single-article {
+  width: 100%;
+  height: 100%;
+  padding-top: 2rem;
+  padding-inline: 1rem;
+  padding-bottom: 0.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-purple-muted) transparent;
+
+  @media (width >= 64rem /* --screen-lg */) {
+    padding-top: 4rem;
+    padding-inline: 2rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
 .card-list-wrapper {
   position: relative;
   width: 100%;
@@ -966,6 +1024,11 @@ a:focus-visible {
   }
 }
 
+.home-center {
+  width: 100%;
+  max-width: 512;
+}
+
 .home-nav-link-list {
   display: flex;
   flex-direction: column;
@@ -1116,6 +1179,7 @@ a:focus-visible {
 .about-lists {
   @media (width >= 48rem /* --screen-md */) {
     columns: 2;
+    column-gap: 2rem;
 
     & > li {
       break-inside: avoid-column;
