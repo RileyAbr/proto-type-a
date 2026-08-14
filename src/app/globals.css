@@ -191,7 +191,7 @@ a:focus-visible {
   }
 }
 
-.header-nav-bar-link-active {
+.nav-bar-link-active {
   &::after {
     content: '';
     position: absolute;
@@ -248,6 +248,9 @@ a:focus-visible {
     padding: 1rem;
     padding-top: 100px;
   }
+}
+
+.mobile-nav-bar-logo-link {
 }
 
 /* Footer */

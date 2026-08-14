@@ -14,10 +14,11 @@ export function HeaderNavbarLink(props: ComponentProps<typeof Link>) {
   return (
     <Link
       {...props}
+      aria-current={isActive ? 'page' : undefined}
       className={clsx(
         props.className,
         'header-nav-bar-link focus-visible-outline',
-        isActive ? 'header-nav-bar-link-active' : '',
+        isActive ? 'nav-bar-link-active' : '',
       )}
     />
   )

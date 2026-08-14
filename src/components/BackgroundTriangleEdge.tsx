@@ -1,3 +1,3 @@
 export function BackgroundTriangleEdge() {
-  return <div className="background-triangle-edge" />
+  return <div role="presentation" className="background-triangle-edge" />
 }

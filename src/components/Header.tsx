@@ -1,8 +1,9 @@
 import { HeaderNavbarLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
+import { MobileHamburgerNavigation } from '@/components/MobileHamburgerNavigation'
 import { RileyLogo } from '@/components/RileyLogo'
 
-const navbarLinks = [
+export const navbarLinks = [
   { name: 'About', href: '/about' },
   { name: 'Blog', href: '/blog' },
   { name: 'Projects', href: '/projects' },
@@ -33,7 +34,7 @@ function Header() {
         </ul>
       </nav>
 
-      <nav aria-label="Main Mobile" className="header-nav-bar-hamburger">
+      <div className="header-nav-bar-hamburger">
         <Link
           href="/"
           className="header-nav-bar-link header-nav-logo-link focus-visible-outline"
@@ -41,8 +42,8 @@ function Header() {
           <RileyLogo />
         </Link>
 
-        <button type="button">🍔</button>
-      </nav>
+        <MobileHamburgerNavigation />
+      </div>
     </header>
   )
 }
