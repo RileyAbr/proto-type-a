@@ -1,4 +1,4 @@
-import { StyledSection } from '@/components/Layout'
+import { StyledSection } from '@/components/old/Layout'
 import { Position, getAllPositionsData } from '@/lib/resumePositions'
 import { NextPageExtended } from '@/pages/_app'
 import { typography } from '@/styles/typography'

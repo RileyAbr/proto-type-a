@@ -1,4 +1,4 @@
-import { StyledSection } from '@/components/Layout'
+import { StyledSection } from '@/components/old/Layout'
 import { getAboutData } from '@/lib/aboutDescription'
 import { NextPageExtended } from '@/pages/_app'
 import { GetStaticProps, InferGetStaticPropsType } from 'next'

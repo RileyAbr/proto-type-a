@@ -1,5 +1,8 @@
-import { NavPreviewLayout, NavPreviewScrollItems } from '@/components/Layout'
-import { NavItem } from '@/components/Nav'
+import {
+  NavPreviewLayout,
+  NavPreviewScrollItems,
+} from '@/components/old/Layout'
+import { NavItem } from '@/components/old/Nav'
 import type { BlogPostListItem } from '@/lib/blogPosts'
 import { getAllPostsListItems } from '@/lib/blogPosts'
 import { NextPageExtended } from '@/pages/_app'

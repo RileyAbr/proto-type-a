@@ -2,8 +2,8 @@ import {
   NavPreviewLayout,
   NavPreviewMedia,
   NavPreviewScrollItems,
-} from '@/components/Layout'
-import { NavItem } from '@/components/Nav'
+} from '@/components/old/Layout'
+import { NavItem } from '@/components/old/Nav'
 import {
   ProjectListItem,
   getAllProjectListItems,
