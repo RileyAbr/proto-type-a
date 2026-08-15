@@ -252,19 +252,6 @@ a:focus-visible {
   }
 }
 
-/* Footer */
-.footer {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: end;
-  align-items: center;
-  padding-block: 0.35rem;
-  padding-inline: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--color-white);
-}
-
 /* Typography */
 .paragraph {
   margin-block-end: 1rem;

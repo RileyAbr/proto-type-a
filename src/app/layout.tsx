@@ -1,4 +1,4 @@
-import { Footer } from '@/components/Footer'
+import { Footer } from '@/components/Footer/Footer'
 import { TileBackground } from '@/components/TileBackground.tsx'
 import { Dosis, Titillium_Web } from 'next/font/google'
 

@@ -24,6 +24,10 @@
     transition-timing-function: var(--timing-basic-cubic-bezier);
   }
 
+  &:hover {
+    cursor: pointer;
+  }
+
   &:hover,
   &:focus {
     border-right-width: 8px;
