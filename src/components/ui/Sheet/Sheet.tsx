@@ -1,5 +1,6 @@
 'use client'
 
+import { AngleButton } from '@/components/AngleButton/AngleButton'
 import clsx from 'clsx'
 import { Dialog as SheetPrimitive } from 'radix-ui'
 import * as React from 'react'
@@ -9,13 +10,9 @@ function SheetButton({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return (
-    <button
-      type="button"
-      className="sheet-trigger-button focus-visible-outline"
-      {...props}
-    >
+    <AngleButton {...props} type="button" className="sheet-trigger-button">
       <span className="sheet-trigger-button-inner">{props.children}</span>
-    </button>
+    </AngleButton>
   )
 }
 
