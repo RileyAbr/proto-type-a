@@ -16,7 +16,7 @@ export async function Footer() {
           <TiltControl className="footer-button" />
         </div>
 
-        <div>&#169; {await getCurrentYear()} Riley Abrahamson</div>
+        {/* <div>&#169; {await getCurrentYear()} Riley Abrahamson</div> */}
       </div>
     </footer>
   )

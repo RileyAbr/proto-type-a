@@ -1,8 +1,11 @@
+import { BlueskyIcon } from '@/components/icons/BlueskyIcon'
+import { GitHubIcon } from '@/components/icons/GitHubIcon'
+import { WaveIcon } from '@/components/icons/WaveIcon'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'
 import { Tilt } from '@/components/Tilt'
 
-function HomeNavLink({
+function HomePageLink({
   href,
   children,
 }: {
@@ -10,8 +13,11 @@ function HomeNavLink({
   children: React.ReactNode
 }) {
   return (
-    <Link href={href} className="home-link home-nav-link">
-      {children}
+    <Link
+      href={href}
+      className="home-link focus-visible-outline active-click-shake"
+    >
+      <div className="home-link-content home-page-link-content">{children}</div>
     </Link>
   )
 }
@@ -24,13 +30,18 @@ function HomeSocialLink({
   children: React.ReactNode
 }) {
   return (
-    <Link href={href} className="home-link home-social-link">
-      {children}
+    <Link
+      href={href}
+      className="home-link home-social-link focus-visible-outline active-click-shake"
+    >
+      <div className="home-link-content home-social-link-content">
+        {children}
+      </div>
     </Link>
   )
 }
 
-const homeNavLinks = [
+const homePageLinks = [
   { name: 'About', href: '/about' },
   { name: 'Blog', href: '/blog' },
   { name: 'Projects', href: '/projects' },
@@ -39,10 +50,18 @@ const homeNavLinks = [
 ] as const
 
 const homeSocialLinks = [
-  { name: 'Contact', href: '/contact' },
-  { name: 'Bluesky', href: 'https://bsky.app/profile/rileyabrahamson.com' },
-  { name: 'GitHub', href: 'https://github.com/RileyAbr' },
-]
+  { name: 'Contact', href: '/contact', icon: WaveIcon },
+  {
+    name: 'Bluesky',
+    href: 'https://bsky.app/profile/rileyabrahamson.com',
+    icon: BlueskyIcon,
+  },
+  {
+    name: 'GitHub',
+    href: 'https://github.com/RileyAbr',
+    icon: GitHubIcon,
+  },
+] as const
 
 export default function Home() {
   return (
@@ -55,18 +74,21 @@ export default function Home() {
             </div>
 
             <nav id="home-page" className="home-nav">
-              <div className="home-nav-link-wrapper">
-                {homeNavLinks.map(link => (
-                  <HomeNavLink key={link.name} href={link.href}>
+              <div className="home-page-link-wrapper">
+                {homePageLinks.map(link => (
+                  <HomePageLink key={link.name} href={link.href}>
                     {link.name}
-                  </HomeNavLink>
+                  </HomePageLink>
                 ))}
               </div>
 
               <div className="home-social-link-wrapper">
                 {homeSocialLinks.map(link => (
                   <HomeSocialLink key={link.name} href={link.href}>
-                    {link.name}
+                    {link.name}{' '}
+                    <div className="home-social-link-icon-wrapper">
+                      <link.icon className="home-social-link-icon" />
+                    </div>
                   </HomeSocialLink>
                 ))}
               </div>
