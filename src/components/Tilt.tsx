@@ -1,6 +1,6 @@
 'use client'
 
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { useLocalStorage } from '@/hooks/useLocalStorage'
 import React from 'react'
 import ReactTilt from 'react-parallax-tilt'
 
@@ -13,11 +13,12 @@ export function Tilt({
   maxAngleX?: number
   maxAngleY?: number
 }) {
-  const prefersReducedMotion = usePrefersReducedMotion()
+  // Assignment and prefers-reduced-motion handled in the <TiltControl/> component
+  const [enableTiltSetting] = useLocalStorage('enable-tilt', true)
 
   return (
     <ReactTilt
-      tiltEnable={!prefersReducedMotion}
+      tiltEnable={enableTiltSetting}
       trackOnWindow={true}
       tiltMaxAngleX={maxAngleX}
       tiltMaxAngleY={maxAngleY}
