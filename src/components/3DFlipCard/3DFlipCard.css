@@ -1,0 +1,75 @@
+.flip-card-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+  height: 100%;
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-white) transparent;
+
+  @media (width >= 48rem /* --screen-md */) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (width >= 64rem /* --screen-lg */) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.flip-card-link {
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    & .project-flip-card {
+      transform: rotate3d(0, 1, 0, 180deg);
+    }
+  }
+}
+
+.flip-card {
+  position: relative;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 250ms var(--timing-basic-cubic-bezier);
+  }
+}
+
+.flip-card-front {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  transform: rotate3d(0, 1, 0, 180deg) scaleY(-1);
+  backface-visibility: hidden;
+}
+
+.flip-card-reset {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: scaleY(-1);
+}

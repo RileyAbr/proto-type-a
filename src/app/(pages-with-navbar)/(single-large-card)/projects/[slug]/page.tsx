@@ -89,6 +89,7 @@ export default async function Project({
           <img
             src={project.modal_media.url}
             alt={project.modal_media.alt || ''}
+            className="project-media"
           />
         )}
 
@@ -96,7 +97,7 @@ export default async function Project({
         project.modal_media_type &&
         project.modal_media_type[0].slug === 'video' && (
           <video
-            className="portfolio-modal-media"
+            className="project-media"
             src={project.modal_media.url}
             controls
             muted
