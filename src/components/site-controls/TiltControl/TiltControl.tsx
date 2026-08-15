@@ -16,9 +16,14 @@ export function TiltControl({ className }: { className: string }) {
     true,
   )
 
+  console.log('enable', enableTiltSetting)
+  console.log('pref', prefersReducedMotion)
+
   useEffect(() => {
     if (enableTiltSetting) {
-      setEnableTiltSetting(!prefersReducedMotion)
+      if (prefersReducedMotion) {
+        setEnableTiltSetting(!prefersReducedMotion)
+      }
     }
   }, [prefersReducedMotion])
 
