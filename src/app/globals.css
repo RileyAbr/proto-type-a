@@ -107,6 +107,12 @@ a:focus-visible {
 }
 
 /* Header */
+@keyframes animate-header-slide-in {
+  from {
+    transform: translateY(-101%);
+  }
+}
+
 .header {
   position: absolute;
   top: 0;
@@ -114,6 +120,14 @@ a:focus-visible {
   width: 100%;
   min-height: 56px;
   z-index: 5;
+  transform: translateY(0);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-duration: 300ms;
+  }
+
+  animation-name: animate-header-slide-in;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .header-nav {
