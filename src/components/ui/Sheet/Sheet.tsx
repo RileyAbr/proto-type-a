@@ -1,6 +1,8 @@
 'use client'
 
 import { AngleButton } from '@/components/AngleButton/AngleButton'
+import { HamburgerIcon } from '@/components/icons/HamburgerIcon'
+import { XIcon } from '@/components/icons/XIcon'
 import clsx from 'clsx'
 import { Dialog as SheetPrimitive } from 'radix-ui'
 import * as React from 'react'
@@ -27,7 +29,7 @@ function SheetTrigger({
     <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} asChild>
       <SheetButton>
         <>
-          H
+          <HamburgerIcon className="sheet-open-button-icon" />
           <span className="visually-hidden-accessible">
             Open Navigation Menu
           </span>
@@ -87,7 +89,8 @@ function SheetContent({
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <SheetButton>
               <>
-                X<span className="visually-hidden-accessible">Close</span>
+                <XIcon />
+                <span className="visually-hidden-accessible">Close</span>
               </>
             </SheetButton>
           </SheetPrimitive.Close>

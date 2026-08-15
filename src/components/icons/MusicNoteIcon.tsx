@@ -8,6 +8,7 @@ export function MusicNoteIcon() {
       strokeWidth="0"
       viewBox="0 0 256 256"
       role="img"
+      aria-hidden="true"
     >
       <path
         stroke="none"
