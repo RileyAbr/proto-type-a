@@ -3,7 +3,7 @@
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import React from 'react'
 import ReactTilt from 'react-parallax-tilt'
-import './Tilt.css'
+import styles from './tilt.module.css'
 
 export function Tilt({
   children,
@@ -25,7 +25,7 @@ export function Tilt({
       tiltMaxAngleY={maxAngleY}
       gyroscope={false}
       perspective={1000}
-      className="tilt-component"
+      className={styles['tilt-component']}
     >
       {children}
     </ReactTilt>
