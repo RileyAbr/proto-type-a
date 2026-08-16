@@ -1,4 +1,4 @@
-import { Tilt } from '@/components/Tilt'
+import { Tilt } from '@/components/Tilt/Tilt'
 
 export default function NoCardListLayout({
   children,

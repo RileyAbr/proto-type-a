@@ -3,6 +3,7 @@
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import React from 'react'
 import ReactTilt from 'react-parallax-tilt'
+import './Tilt.css'
 
 export function Tilt({
   children,

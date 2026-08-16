@@ -3,7 +3,7 @@ import { GitHubIcon } from '@/components/icons/GitHubIcon'
 import { WaveIcon } from '@/components/icons/WaveIcon'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'
-import { Tilt } from '@/components/Tilt'
+import { Tilt } from '@/components/Tilt/Tilt'
 
 function HomePageLink({
   href,
@@ -15,9 +15,11 @@ function HomePageLink({
   return (
     <Link
       href={href}
-      className="home-link focus-visible-outline active-click-shake"
+      className="card-double-border home-link focus-visible-outline active-click-shake"
     >
-      <div className="home-link-content home-page-link-content">{children}</div>
+      <div className="card-double-border-content home-link-content home-page-link-content">
+        {children}
+      </div>
     </Link>
   )
 }
@@ -32,9 +34,9 @@ function HomeSocialLink({
   return (
     <Link
       href={href}
-      className="home-link home-social-link focus-visible-outline active-click-shake"
+      className="card-double-border home-link home-social-link focus-visible-outline active-click-shake"
     >
-      <div className="home-link-content home-social-link-content">
+      <div className="card-double-border-content home-link-content home-social-link-content">
         {children}
       </div>
     </Link>

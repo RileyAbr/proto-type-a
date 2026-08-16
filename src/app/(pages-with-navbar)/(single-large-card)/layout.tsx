@@ -1,4 +1,5 @@
-import { Tilt } from '@/components/Tilt'
+import { Tilt } from '@/components/Tilt/Tilt'
+import './single-large-card.css'
 
 export default function SingleLargeCardLayout({
   children,
@@ -8,24 +9,10 @@ export default function SingleLargeCardLayout({
   return (
     <Tilt>
       <div className="card-single-wrapper">
-        <div className="card-transparent-border">
-          <div
-            role="presentation"
-            className="card-transparent-border-colorize-layer"
-          />
-
-          <div className="card-single-scrollbar-wrapper">
+        <div className="card-single card-double-border">
+          <div className=" card-double-border-content card-single-scrollbar-wrapper">
             <article className="card-single-article">
-              <div
-                style={{
-                  width: '100%',
-                  maxWidth: '52rem',
-                  marginBlockEnd: '2rem',
-                  marginInline: 'auto',
-                }}
-              >
-                {children}
-              </div>
+              <div className="card-single-reading-column">{children}</div>
             </article>
           </div>
         </div>

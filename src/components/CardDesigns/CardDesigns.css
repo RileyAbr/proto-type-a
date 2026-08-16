@@ -1,0 +1,96 @@
+.card-double-border {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--color-white);
+  border-color: var(--color-black);
+  border-width: 4px;
+  border-style: solid;
+  outline-color: var(--color-white);
+  outline-width: 4px;
+  outline-style: solid;
+  box-shadow: 0 0 0 8px var(--color-black);
+  border-radius: 16;
+}
+
+.card-transparent-border {
+  --border-width: 4px;
+  --border-radius: 16px;
+  --top-left-corner-map: radial-gradient(circle at 140% 180%, #fff 85%, #000);
+  --opposite-corners-map: linear-gradient(
+      315deg,
+      transparent 0%,
+      #fff 45%,
+      #fff 55%,
+      transparent 100%
+    ),
+    radial-gradient(circle at 50%, #fff 50%, #000);
+  --dot-size: 18px;
+  --dot-grid: radial-gradient(closest-side, #999, #000);
+  --pattern: var(--dot-grid) 0 0 / var(--dot-size) var(--dot-size),
+    var(--dot-grid) calc(var(--dot-size) / 2) calc(var(--dot-size) / 2) /
+      var(--dot-size) var(--dot-size);
+  --map: var(--opposite-corners-map);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--color-white); /* overwritten by ::before blend mode */
+  border-color: transparent; /* a transparent border helps keep the border-radius correct */
+  /* border-width: var(--border-width); */
+  border-width: 0;
+  border-style: solid;
+  outline-color: var(--color-white);
+  outline-width: var(--border-width);
+  outline-style: solid;
+  outline-offset: var(--border-width);
+  color: var(--color-black);
+  z-index: 0;
+  border-radius: var(--border-radius);
+  transform: translate3d(0, 0, 0);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--pattern), var(--map);
+    background-blend-mode: screen;
+    filter: contrast(100);
+    z-index: -1;
+    border-radius: var(--border-radius);
+    /* transition: background 1000ms ease; */
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #dddddd;
+    backdrop-filter: blur(0.25px);
+    mix-blend-mode: lighten;
+    z-index: -1;
+    border-radius: var(--border-radius);
+  }
+}
+
+.card-transparent-border-colorize-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-white);
+  border-radius: 16;
+  /* for white and colors, use multiply with an ::after of #dddddd. */
+  /* for black, use darken with an ::after of #000 */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, 0, 0);
+}
