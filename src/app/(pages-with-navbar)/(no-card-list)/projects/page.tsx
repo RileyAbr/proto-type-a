@@ -1,5 +1,5 @@
 import { DateComponent } from '@/components/Date'
-import { Tags } from '@/components/Tags'
+import { Tags } from '@/components/Tags/Tags'
 import { Heading2, Paragraph } from '@/components/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
 import Image from 'next/image'
@@ -19,14 +19,9 @@ export default async function Projects() {
           <Link
             href={`projects/${project.slug}`}
             key={project.slug}
-            className="card-transparent-border card-list-item-link active-click-shake focus-visible-outline"
+            className="card-double-border card-list-item-link active-click-shake focus-visible-outline"
           >
-            <div
-              role="presentation"
-              className="card-transparent-border-colorize-layer"
-            />
-
-            <article className="card-list-item">
+            <article className="card-double-border-content card-list-item">
               <figure className="card-list-item-figure">
                 {project.thumbnail ? (
                   <Image
@@ -58,6 +53,7 @@ export default async function Projects() {
                 </Paragraph>
 
                 <Tags
+                  className="card-list-tags"
                   tags={project.tech_used.map(tech => ({
                     key: tech.slug,
                     label: tech.title,

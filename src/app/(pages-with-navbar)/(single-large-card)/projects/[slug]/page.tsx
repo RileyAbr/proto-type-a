@@ -1,7 +1,7 @@
 import { DateComponent } from '@/components/Date'
 import { Link } from '@/components/Link'
 import { MarkdownComponentLibrary } from '@/components/markdown-components/MarkdownComponentLibrary'
-import { Tags } from '@/components/Tags'
+import { Tags } from '@/components/Tags/Tags'
 import { Heading1 } from '@/components/Typography'
 import { getAllProjectsSlugs, getProject } from '@/lib/portfolioProjects'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'

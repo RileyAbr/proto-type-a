@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import styles from './tags.module.css'
 
 export function Tags({
   tags,
@@ -8,9 +9,9 @@ export function Tags({
   className?: string
 }) {
   return (
-    <div className={clsx('tags', className)}>
+    <div className={clsx(styles['tags'], className)}>
       {tags.map(tag => (
-        <span key={tag.key} className="tag">
+        <span key={tag.key} className={styles['tag']}>
           {tag.label}
         </span>
       ))}

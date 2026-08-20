@@ -651,60 +651,6 @@ a:focus-visible {
   }
 }
 
-.large-content-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: var(--color-white);
-  border-color: transparent;
-  border-width: 4px;
-  border-style: solid;
-  outline-color: var(--color-white);
-  outline-width: 4px;
-  outline-style: solid;
-  outline-offset: 4px;
-  color: var(--color-black);
-  z-index: 0;
-
-  border-radius: 16;
-
-  &::before {
-    --dot-size: 18px;
-    --dot-grid: radial-gradient(closest-side, #999, #000);
-    --pattern: var(--dot-grid) 0 0 / var(--dot-size) var(--dot-size),
-      var(--dot-grid) calc(var(--dot-size) / 2) calc(var(--dot-size) / 2) /
-        var(--dot-size) var(--dot-size);
-    --map: radial-gradient(circle at 140% 180%, #fff 85%, #000);
-
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--pattern), var(--map);
-    background-blend-mode: screen;
-    /* mix-blend-mode: lighten; */
-    filter: contrast(100);
-    z-index: -1;
-    border-radius: 12px;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-white-muted);
-    backdrop-filter: blur(0.25px);
-    mix-blend-mode: lighten;
-    z-index: -1;
-    border-radius: 10px;
-  }
-}
-
 .card-double-border {
   position: relative;
   border-radius: 16px;
@@ -734,94 +680,6 @@ a:focus-visible {
   border-radius: 16px;
   color: var(--color-black);
   z-index: 1;
-}
-
-.card-transparent-border {
-  --border-width: 4px;
-  --border-radius: 16px;
-  --top-left-corner-map: radial-gradient(circle at 140% 180%, #fff 85%, #000);
-  --opposite-corners-map: linear-gradient(
-      315deg,
-      transparent 0%,
-      #fff 45%,
-      #fff 55%,
-      transparent 100%
-    ),
-    radial-gradient(circle at 50%, #fff 50%, #000);
-  --dot-size: 18px;
-  --dot-grid: radial-gradient(closest-side, #999, #000);
-  --pattern: var(--dot-grid) 0 0 / var(--dot-size) var(--dot-size),
-    var(--dot-grid) calc(var(--dot-size) / 2) calc(var(--dot-size) / 2) /
-      var(--dot-size) var(--dot-size);
-  --map: var(--opposite-corners-map);
-
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: var(--color-white); /* overwritten by ::before blend mode */
-  border-color: transparent; /* a transparent border helps keep the border-radius correct */
-  /* border-width: var(--border-width); */
-  border-width: 0;
-  border-style: solid;
-  outline-color: var(--color-white);
-  outline-width: var(--border-width);
-  outline-style: solid;
-  outline-offset: var(--border-width);
-  color: var(--color-black);
-  z-index: 0;
-  border-radius: var(--border-radius);
-  transform: translate3d(0, 0, 0);
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--pattern), var(--map);
-    background-blend-mode: screen;
-    filter: contrast(100);
-    z-index: -1;
-    border-radius: var(--border-radius);
-    /* transition: background 1000ms ease; */
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #dddddd;
-    backdrop-filter: blur(0.25px);
-    mix-blend-mode: lighten;
-    z-index: -1;
-    border-radius: var(--border-radius);
-  }
-}
-
-.card-transparent-border-colorize-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-white);
-  border-radius: 16;
-  /* for white and colors, use multiply with an ::after of #dddddd. */
-  /* for black, use darken with an ::after of #000 */
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  z-index: 0;
-  transform: translate3d(0, 0, 0);
-}
-
-.card-list-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
 }
 
 .card-list {
@@ -857,14 +715,14 @@ a:focus-visible {
   &:focus {
     translate: 0px 0px 15px;
 
-    &:after {
+    & .card-list-item {
       background-color: var(--color-purple);
+      color: var(--color-white);
+    }
 
-      @media (prefers-reduced-motion: no-preference) {
-        transition-property: background-color;
-        transition-duration: 75ms;
-        transition-timing-function: var(--timing-basic-cubic-bezier);
-      }
+    & .card-list-tags > * {
+      background-color: var(--color-white);
+      color: var(--color-black);
     }
   }
 
@@ -889,6 +747,12 @@ a:focus-visible {
   @media (width >= 48rem /* --screen-md */) {
     flex-direction: row;
     flex-wrap: wrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color, background-color;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
   }
 }
 
@@ -968,21 +832,6 @@ a:focus-visible {
 .card-list-item-teaser {
   display: block;
   margin-block-end: 0;
-}
-
-.tags {
-  display: flex;
-  flex-flow: row;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.tag {
-  padding-block: 0.15rem;
-  padding-inline: 0.75rem;
-  background-color: var(--color-light-link);
-  border-radius: 16px;
-  color: var(--color-white);
 }
 
 /* / (Home) */
