@@ -1,4 +1,6 @@
 import { DateComponent } from '@/components/Date'
+import { ExternalArrowIcon } from '@/components/icons/ExternalArrowIcon'
+import { LinkIcon } from '@/components/icons/Linkcon'
 import { Link } from '@/components/Link'
 import { MarkdownComponentLibrary } from '@/components/markdown-components/MarkdownComponentLibrary'
 import { Tags } from '@/components/Tags/Tags'
@@ -6,6 +8,7 @@ import { Heading1 } from '@/components/Typography'
 import { getAllProjectsSlugs, getProject } from '@/lib/portfolioProjects'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import Image from 'next/image'
+import styles from './project.module.css'
 
 export async function generateStaticParams() {
   const allProjectsSlugs = await getAllProjectsSlugs()
@@ -53,14 +56,24 @@ export default async function Project({
 
             <div className="project-meta-links">
               {project.external_link && (
-                <Link href={project.external_link} className="text-link">
+                <Link
+                  href={project.external_link}
+                  className={`text-link ${styles['project-meta-link']}`}
+                >
                   View
+                  <ExternalArrowIcon
+                    className={styles['project-meta-link-icon']}
+                  />
                 </Link>
               )}
 
               {project.source_link && (
-                <Link href={project.source_link} className="text-link">
+                <Link
+                  href={project.source_link}
+                  className={`text-link ${styles['project-meta-link']}`}
+                >
                   Source
+                  <LinkIcon className={styles['project-meta-link-icon']} />
                 </Link>
               )}
             </div>

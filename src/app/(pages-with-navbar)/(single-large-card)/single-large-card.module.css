@@ -17,7 +17,6 @@
   padding-block: 3px;
   padding-right: 3px;
   z-index: 1;
-  transform-style: preserve-3d;
 }
 
 .card-single-article {
@@ -30,6 +29,7 @@
   scrollbar-width: thin;
   scrollbar-gutter: stable;
   scrollbar-color: var(--color-purple) transparent;
+  filter: blur(0.05px); /* Fix odd aliasing with 3D transforms on scrollbar */
 
   @media (width >= 64rem /* --screen-lg */) {
     padding-top: 4rem;
