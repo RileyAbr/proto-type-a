@@ -2,6 +2,7 @@
 
 import { Link } from '@/components/Link'
 import { usePathname } from 'next/navigation'
+import styles from './floating-back-button.module.css'
 
 export function FloatingBackButton() {
   const pathName = usePathname()
@@ -14,12 +15,12 @@ export function FloatingBackButton() {
     : '/'
 
   return (
-    <div className="back-button-container">
+    <div className={styles['back-button-container']}>
       <Link
         href={previousPath}
-        className="back-button active-click-shake focus-visible-outline"
+        className={`${styles['back-button']} active-click-shake focus-visible-outline`}
       >
-        👈 Back
+        <span className={styles['back-button-arrow']}>👈</span> Back
       </Link>
     </div>
   )

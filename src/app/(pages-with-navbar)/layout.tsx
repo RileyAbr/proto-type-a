@@ -1,4 +1,4 @@
-import { FloatingBackButton } from '@/components/FloatingBackButton'
+import { FloatingBackButton } from '@/components/FloatingBackButton/FloatingBackButton'
 import { Header } from '@/components/Header'
 
 export default function NavbarLayout({
