@@ -1,6 +1,6 @@
 'use client'
 
-import { navbarLinks } from '@/components/Header'
+import { navbarLinks } from '@/components/Header/Header'
 import { NavLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'

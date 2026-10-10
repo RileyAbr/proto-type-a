@@ -2,6 +2,7 @@ import { NavLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
 import { MobileHamburgerMenu } from '@/components/MobileHamburgerMenu/MobileHamburgerMenu'
 import { RileyLogo } from '@/components/RileyLogo'
+import './Header.css'
 
 export const navbarLinks = [
   { name: 'About', href: '/about' },

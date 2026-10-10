@@ -1,4 +1,5 @@
 .footer {
+  position: relative;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -8,6 +9,36 @@
   width: 100%;
   padding-block: 0.35rem;
   padding-inline: 0.5rem;
+  background-color: var(--color-black);
+
+  &::after {
+    --triangle-height: 60px;
+    content: '';
+    position: absolute;
+    right: 0;
+    left: -0%;
+    bottom: 100%;
+    z-index: 10;
+    display: block;
+    height: var(--triangle-height);
+    background-size: var(--triangle-height) 100%;
+    background-image: linear-gradient(
+        45deg,
+        var(--color-black) 25%,
+        transparent 25%
+      ),
+      linear-gradient(315deg, var(--color-black) 25%, transparent 25%);
+    background-position: 4.3% 0%;
+  }
+
+  @media (width >= 64rem /* --screen-lg */) {
+    background-color: transparent;
+
+    &::after {
+      content: '';
+      display: none;
+    }
+  }
 }
 
 .footer-buttons-row {

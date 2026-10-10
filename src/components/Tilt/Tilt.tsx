@@ -24,7 +24,7 @@ export function Tilt({
       tiltMaxAngleX={maxAngleX}
       tiltMaxAngleY={maxAngleY}
       gyroscope={false}
-      reset={false}
+      reset={true}
       perspective={1000}
       className={styles['tilt-component']}
     >
