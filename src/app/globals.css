@@ -114,6 +114,7 @@ a:focus-visible {
   margin-inline: auto;
   padding: 0.45rem;
   padding-top: 90px;
+  padding-bottom: 36px;
 
   @media (width >= 64rem /* --screen-lg */) {
     padding: 1rem;
