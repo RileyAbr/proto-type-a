@@ -588,16 +588,56 @@ a:focus-visible {
   display: flex;
   height: 100%;
   flex-direction: column;
-  gap: 2rem;
-  padding-top: 0.5rem;
-  padding-block: 1.5rem;
+  gap: 3rem;
+  padding-top: 1.5rem;
   padding-inline: 1rem;
+  padding-bottom: 1.5rem;
   overflow-y: auto;
+  scroll-snap-type: y mandatory;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
   scrollbar-color: var(--color-white) transparent;
   filter: blur(0.05px); /* Fix odd aliasing with 3D transforms on scrollbar */
   perspective: 1000px;
+}
+
+@keyframes scroll-card-list-fly-in {
+  0% {
+    transform: translateZ(-1500px);
+    z-index: 1;
+  }
+  10% {
+    z-index: 2;
+  }
+  15% {
+    z-index: 2;
+  }
+  30% {
+    z-index: 3;
+  }
+  45% {
+    z-index: 4;
+  }
+  50% {
+    transform: translateZ(0px);
+    z-index: 4;
+  }
+  55% {
+    z-index: 4;
+  }
+  70% {
+    z-index: 3;
+  }
+  85% {
+    z-index: 2;
+  }
+  90% {
+    z-index: 2;
+  }
+  100% {
+    transform: translateZ(-1500px);
+    z-index: 1;
+  }
 }
 
 .card-list-item-link {
@@ -606,16 +646,23 @@ a:focus-visible {
   text-decoration: none;
   border-radius: 16px;
   transform-origin: center;
+  /* scroll-snap-align: center; */
+
+  animation-name: scroll-card-list-fly-in;
+  animation-timeline: view();
+  animation-timing-function: linear;
+  animation-fill-mode: backwards;
+  animation-range: cover;
 
   @media (prefers-reduced-motion: no-preference) {
-    transition-property: translate, scale;
+    /* transition-property: translate, scale; */
     transition-duration: 75ms;
     transition-timing-function: var(--timing-basic-cubic-bezier);
   }
 
   &:hover,
   &:focus {
-    translate: 0px 0px 15px;
+    /* translate: 0px 0px 15px; */
 
     & .card-list-item {
       background-color: var(--color-purple);
