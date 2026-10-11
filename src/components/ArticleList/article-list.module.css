@@ -1,0 +1,14 @@
+.article-list-container {
+  padding-inline: 1.5rem;
+}
+
+.article-list {
+  display: flex;
+  flex-flow: column;
+  flex-wrap: nowrap;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding-block: max(104px, 10vh);
+}

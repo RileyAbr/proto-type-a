@@ -31,14 +31,12 @@ export default function RootLayout({
       <body>
         <TileBackground />
 
-        <div className={styles['full-screen-page']}>
-          <div className={styles['full-screen-page-padding']}>
-            <Header />
+        <div className={styles['min-full-screen-page']}>
+          <Header />
 
-            <main className={styles['main']}>{children}</main>
+          <main className={styles['main']}>{children}</main>
 
-            <Footer />
-          </div>
+          <Footer />
         </div>
       </body>
     </html>

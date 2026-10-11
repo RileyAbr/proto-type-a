@@ -49,6 +49,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-white) var(--color-black);
+}
+
 ::selection {
   background-color: var(--color-highlight-selection);
   color: var(--color-white);
