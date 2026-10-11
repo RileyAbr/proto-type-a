@@ -6,7 +6,7 @@ import { TiltIcon } from '@/components/icons/TiltIcon'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { useEffect } from 'react'
-import './TiltControl.css'
+import styles from './tilt-control.module.css'
 
 export function TiltControl({ className }: { className: string }) {
   const prefersReducedMotion = usePrefersReducedMotion()
@@ -29,10 +29,12 @@ export function TiltControl({ className }: { className: string }) {
       className={className}
       onClick={() => setEnableTiltSetting(!enableTiltSetting)}
     >
-      <span className="tilt-control-icon-wrapper">
-        <TiltIcon className="tilt-control-icon" />
+      <span className={styles['tilt-control-icon-wrapper']}>
+        <TiltIcon className={styles['tilt-control-icon']} />
 
-        {!enableTiltSetting && <SlashIcon className="disabled-control-icon" />}
+        {!enableTiltSetting && (
+          <SlashIcon className={styles['disabled-control-icon']} />
+        )}
       </span>
     </AngleButton>
   )

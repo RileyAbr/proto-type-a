@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/Sheet/Sheet'
-import './MobileHamburgerMenu.css'
+import styles from './mobile-hamburger-menu.module.css'
 
 export function MobileHamburgerMenu() {
   return (
@@ -24,15 +24,18 @@ export function MobileHamburgerMenu() {
           e.preventDefault() // Prevent the focus from immediately returning to the hamburger button
         }}
       >
-        <SheetHeader className="visually-hidden-accessible">
+        <SheetHeader className={styles['visually-hidden-accessible']}>
           <SheetTitle id="hamburger-nav-title">Main</SheetTitle>
         </SheetHeader>
-        <nav aria-labelledby="hamburger-nav-title" className="hamburger-nav">
-          <ul className="hamburger-nav-link-list">
+        <nav
+          aria-labelledby="hamburger-nav-title"
+          className={styles['hamburger-nav']}
+        >
+          <ul className={styles['hamburger-nav-link-list']}>
             <SheetClose asChild>
               <Link
                 href="/"
-                className="hamburger-nav-link hamburger-nav-logo-link focus-visible-outline"
+                className={`${styles['hamburger-nav-link']} ${styles['hamburger-nav-logo-link']} focus-visible-outline`}
               >
                 <RileyLogo />
               </Link>
@@ -41,7 +44,10 @@ export function MobileHamburgerMenu() {
             {navbarLinks.map(link => (
               <li key={link.name}>
                 <SheetClose asChild>
-                  <NavLink href={link.href} className="hamburger-nav-link">
+                  <NavLink
+                    href={link.href}
+                    className={styles['hamburger-nav-link']}
+                  >
                     {link.name}
                   </NavLink>
                 </SheetClose>

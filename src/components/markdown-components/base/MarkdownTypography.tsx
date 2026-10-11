@@ -15,7 +15,7 @@ import {
   Strikethrough,
   Strong,
   Ul,
-} from '@/components/Typography'
+} from '@/components/Typography/Typography'
 
 export const MarkdownP = Paragraph
 

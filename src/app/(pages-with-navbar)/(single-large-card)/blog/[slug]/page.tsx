@@ -1,6 +1,6 @@
-import { DateComponent } from '@/components/Date'
+import { DateComponent } from '@/components/Date/Date'
 import { MarkdownComponentLibrary } from '@/components/markdown-components/MarkdownComponentLibrary'
-import { Heading1 } from '@/components/Typography'
+import { Heading1 } from '@/components/Typography/Typography'
 import { getAllPostsSlugs, getPost } from '@/lib/blogPosts'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import Image from 'next/image'

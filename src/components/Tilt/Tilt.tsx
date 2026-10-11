@@ -2,8 +2,6 @@
 
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import React from 'react'
-import ReactTilt from 'react-parallax-tilt'
-import styles from './tilt.module.css'
 
 export function Tilt({
   children,
@@ -18,17 +16,18 @@ export function Tilt({
   const [enableTiltSetting] = useLocalStorage('enable-tilt', true)
 
   return (
-    <ReactTilt
-      tiltEnable={enableTiltSetting}
-      trackOnWindow={true}
-      tiltMaxAngleX={maxAngleX}
-      tiltMaxAngleY={maxAngleY}
-      gyroscope={false}
-      reset={true}
-      perspective={1000}
-      className={styles['tilt-component']}
-    >
-      {children}
-    </ReactTilt>
+    <>{children}</>
+    // <ReactTilt
+    //   tiltEnable={enableTiltSetting}
+    //   trackOnWindow={true}
+    //   tiltMaxAngleX={maxAngleX}
+    //   tiltMaxAngleY={maxAngleY}
+    //   gyroscope={false}
+    //   reset={true}
+    //   perspective={1000}
+    //   className={styles['tilt-component']}
+    // >
+    //   {children}
+    // </ReactTilt>
   )
 }

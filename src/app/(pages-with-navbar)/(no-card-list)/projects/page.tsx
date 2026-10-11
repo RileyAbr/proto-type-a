@@ -1,6 +1,6 @@
-import { DateComponent } from '@/components/Date'
+import { DateComponent } from '@/components/Date/Date'
 import { Tags } from '@/components/Tags/Tags'
-import { Heading2, Paragraph } from '@/components/Typography'
+import { Heading2, Paragraph } from '@/components/Typography/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
 import Image from 'next/image'
 import Link from 'next/link'

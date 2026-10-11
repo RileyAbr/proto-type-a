@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import styles from './date.module.css'
 
 function DateComponent({
   datetime,
@@ -10,7 +11,7 @@ function DateComponent({
   return (
     <time
       dateTime={new Date(datetime).toISOString().split('T')[0]}
-      className={clsx('datetime', className)}
+      className={clsx(styles['datetime'], className)}
     >
       {new Date(datetime).toISOString().split('T')[0]}
     </time>

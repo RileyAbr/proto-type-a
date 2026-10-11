@@ -8,17 +8,7 @@ export default function NoCardListLayout({
 }) {
   return (
     <Tilt>
-      <div className={styles['card-list-wrapper']}>
-        <div
-          role="presentation"
-          className={`${styles['card-list-boundary']} ${styles['card-list-boundary-top']}`}
-        />
-        {children}
-        <div
-          role="presentation"
-          className={`${styles['card-list-boundary']} ${styles['card-list-boundary-bottom']}`}
-        />
-      </div>
+      <div className={styles['card-list-wrapper']}>{children}</div>
     </Tilt>
   )
 }

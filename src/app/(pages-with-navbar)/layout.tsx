@@ -1,5 +1,5 @@
 import { FloatingBackButton } from '@/components/FloatingBackButton/FloatingBackButton'
-import { Header } from '@/components/Header/Header'
+import styles from './navbar-page.module.css'
 
 export default function NavbarLayout({
   children,
@@ -8,9 +8,7 @@ export default function NavbarLayout({
 }) {
   return (
     <>
-      <Header />
-
-      <div className="navbar-page-content">
+      <div className={styles['navbar-page-content']}>
         <FloatingBackButton />
 
         {children}

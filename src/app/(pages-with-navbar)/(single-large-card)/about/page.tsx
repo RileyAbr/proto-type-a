@@ -1,6 +1,6 @@
 import { MarkdownH1 } from '@/components/markdown-components/base/MarkdownTypography'
 import { MarkdownComponentLibrary } from '@/components/markdown-components/MarkdownComponentLibrary'
-import { Ul } from '@/components/Typography'
+import { Ul } from '@/components/Typography/Typography'
 import { getAboutData } from '@/lib/aboutDescription'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 

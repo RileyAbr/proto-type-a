@@ -1,5 +1,8 @@
 .footer {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -7,9 +10,10 @@
   align-items: center;
   height: 3.5rem;
   width: 100%;
-  padding-block: 0.35rem;
-  padding-inline: 0.5rem;
+  padding-block: 10px;
+  padding-inline: 10px;
   background-color: var(--color-black);
+  z-index: 5;
 
   &::after {
     --triangle-height: 60px;
@@ -33,6 +37,9 @@
 
   @media (width >= 64rem /* --screen-lg */) {
     background-color: transparent;
+
+    padding-block: 12px;
+    padding-inline: 12px;
 
     &::after {
       content: '';
