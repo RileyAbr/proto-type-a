@@ -1,9 +1,11 @@
+import { ArticleGrid } from '@/components/ArticleGrid/ArticleGrid'
 import { DateComponent } from '@/components/Date/Date'
 import { Tags } from '@/components/Tags/Tags'
 import { Heading2, Paragraph } from '@/components/Typography/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
 import Image from 'next/image'
 import Link from 'next/link'
+import styles from './projects.module.css'
 
 export default async function Projects() {
   const allProjectsData = await getAllProjectListItems()
@@ -14,22 +16,24 @@ export default async function Projects() {
         Projects
       </h1>
 
-      <section aria-labelledby="projects-heading" className="card-list">
+      <ArticleGrid aria-labelledby="projects-heading">
         {allProjectsData.map((project, i) => (
           <Link
             href={`projects/${project.slug}`}
             key={project.slug}
             className="card-double-border card-list-item-link active-click-shake focus-visible-outline"
           >
-            <article className="card-double-border-content card-list-item">
-              <figure className="card-list-item-figure">
+            <article
+              className={`${styles['project-card']} card-double-border-content`}
+            >
+              <figure className={styles['project-card-figure']}>
                 {project.thumbnail ? (
                   <Image
                     src={project.thumbnail.url}
                     alt={project.title}
                     width={400}
                     height={250}
-                    className="card-list-thumbnail"
+                    className={styles['project-card-thumbnail']}
                     loading={i < 4 ? 'eager' : 'lazy'}
                   />
                 ) : (
@@ -63,7 +67,7 @@ export default async function Projects() {
             </article>
           </Link>
         ))}
-      </section>
+      </ArticleGrid>
     </>
   )
 }

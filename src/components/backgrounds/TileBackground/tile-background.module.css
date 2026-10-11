@@ -4,7 +4,6 @@
   min-height: 100%;
   width: auto;
   height: auto;
-  border: 6px solid var(--color-black);
   overflow: hidden;
   perspective: 800px;
 }

@@ -1,4 +1,4 @@
-import { BackgroundTriangleEdge } from '@/components/BackgroundTriangleEdge/BackgroundTriangleEdge'
+import { BackgroundTriangleEdge } from '@/components/backgrounds/BackgroundTriangleEdge/BackgroundTriangleEdge'
 import { NavLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
 import { MobileHamburgerMenu } from '@/components/MobileHamburgerMenu/MobileHamburgerMenu'

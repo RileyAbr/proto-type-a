@@ -1,6 +1,7 @@
 import { Footer } from '@/components/Footer/Footer'
 import { Header } from '@/components/Header/Header'
-import { TileBackground } from '@/components/TileBackground/TileBackground'
+import { BorderBackground } from '@/components/backgrounds/BorderBackground/BorderBackground'
+import { TileBackground } from '@/components/backgrounds/TileBackground/TileBackground'
 import { Dosis, Titillium_Web } from 'next/font/google'
 import './globals.css'
 import './reset.css'
@@ -30,6 +31,7 @@ export default function RootLayout({
     >
       <body>
         <TileBackground />
+        <BorderBackground />
 
         <div className={styles['min-full-screen-page']}>
           <Header />
