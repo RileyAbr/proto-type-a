@@ -10,7 +10,7 @@
   }
 
   @media (width >= 80rem /* --screen-xl */) {
-    top: 100;
+    top: 110;
     left: 13%;
   }
 }

@@ -7,9 +7,9 @@ export default function SingleLargeCardLayout({
   children: React.ReactNode
 }) {
   return (
-    <Tilt>
-      <div className={styles['card-single-wrapper']}>
-        <div className={`${styles['card-single']} card-double-border`}>
+    <div className={`${styles['single-card-wrapper']}`}>
+      <Tilt>
+        <div className={`${styles['single-card']} card-double-border`}>
           <div
             className={`${styles['card-single-scrollbar-wrapper']} card-double-border-content`}
           >
@@ -20,7 +20,7 @@ export default function SingleLargeCardLayout({
             </article>
           </div>
         </div>
-      </div>
-    </Tilt>
+      </Tilt>
+    </div>
   )
 }
