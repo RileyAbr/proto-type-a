@@ -4,6 +4,7 @@ import { WaveIcon } from '@/components/icons/WaveIcon'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'
 import { Tilt } from '@/components/Tilt/Tilt'
+import styles from './home.module.css'
 
 function HomePageLink({
   href,
@@ -15,9 +16,11 @@ function HomePageLink({
   return (
     <Link
       href={href}
-      className="card-double-border home-link focus-visible-outline active-click-shake"
+      className={`${styles['home-link']} card-double-border focus-visible-outline active-click-shake`}
     >
-      <div className="card-double-border-content home-link-content home-page-link-content">
+      <div
+        className={`${styles['home-link-content']} ${styles['home-page-link-content']} card-double-border-content`}
+      >
         {children}
       </div>
     </Link>
@@ -34,9 +37,11 @@ function HomeSocialLink({
   return (
     <Link
       href={href}
-      className="card-double-border home-link home-social-link focus-visible-outline active-click-shake"
+      className={`${styles['home-link']} ${styles['home-social-link']} card-double-border focus-visible-outline active-click-shake`}
     >
-      <div className="card-double-border-content home-link-content home-social-link-content">
+      <div
+        className={`${styles['home-link-content']} ${styles['home-social-link-content']} card-double-border-content`}
+      >
         {children}
       </div>
     </Link>
@@ -67,16 +72,16 @@ const homeSocialLinks = [
 
 export default function Home() {
   return (
-    <div className="home">
-      <div className="home-center">
+    <div className={styles['home']}>
+      <div className={styles['home-center']}>
         <Tilt maxAngleX={3} maxAngleY={3}>
-          <div className="home-nav-link-list">
-            <div className="home-logo">
+          <div className={styles['home-nav-link-list']}>
+            <div className={styles['home-logo']}>
               <RileyLogo />
             </div>
 
-            <nav id="home-page" className="home-nav">
-              <div className="home-page-link-wrapper">
+            <nav id="home-page" className={styles['home-nav']}>
+              <div className={styles['home-page-link-wrapper']}>
                 {homePageLinks.map(link => (
                   <HomePageLink key={link.name} href={link.href}>
                     {link.name}
@@ -84,12 +89,12 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="home-social-link-wrapper">
+              <div className={styles['home-social-link-wrapper']}>
                 {homeSocialLinks.map(link => (
                   <HomeSocialLink key={link.name} href={link.href}>
                     {link.name}{' '}
-                    <div className="home-social-link-icon-wrapper">
-                      <link.icon className="home-social-link-icon" />
+                    <div className={styles['home-social-link-icon-wrapper']}>
+                      <link.icon className={styles['home-social-link-icon']} />
                     </div>
                   </HomeSocialLink>
                 ))}
