@@ -132,3 +132,23 @@
   height: 100%;
   margin-inline: auto;
 }
+
+.home-social-link-bluesky {
+  &:hover,
+  &:focus {
+    & > .home-link-content {
+      background-color: #1185fe;
+      color: var(--color-white);
+    }
+  }
+}
+
+.home-social-link-github {
+  &:hover,
+  &:focus {
+    & > .home-link-content {
+      background-color: #232925;
+      color: var(--color-white);
+    }
+  }
+}

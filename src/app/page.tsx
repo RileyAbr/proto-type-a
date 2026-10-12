@@ -29,15 +29,17 @@ function HomePageLink({
 
 function HomeSocialLink({
   href,
+  className,
   children,
 }: {
   href: string
+  className: string
   children: React.ReactNode
 }) {
   return (
     <Link
       href={href}
-      className={`${styles['home-link']} ${styles['home-social-link']} card-double-border focus-visible-outline active-click-shake`}
+      className={`${styles['home-link']} ${styles['home-social-link']} card-double-border focus-visible-outline active-click-shake ${styles[className]}`}
     >
       <div
         className={`${styles['home-link-content']} ${styles['home-social-link-content']} card-double-border-content`}
@@ -57,16 +59,20 @@ const homePageLinks = [
 ] as const
 
 const homeSocialLinks = [
-  { name: 'Contact', href: '/contact', icon: WaveIcon },
+  { name: 'Contact', href: '/contact', icon: WaveIcon, className: '' },
   {
     name: 'Bluesky',
     href: 'https://bsky.app/profile/rileyabrahamson.com',
     icon: BlueskyIcon,
+    className: 'home-social-link-bluesky',
+    color: '#1185FE',
   },
   {
     name: 'GitHub',
     href: 'https://github.com/RileyAbr',
     icon: GitHubIcon,
+    className: 'home-social-link-github',
+    color: '#101411',
   },
 ] as const
 
@@ -91,7 +97,11 @@ export default function Home() {
 
               <div className={styles['home-social-link-wrapper']}>
                 {homeSocialLinks.map(link => (
-                  <HomeSocialLink key={link.name} href={link.href}>
+                  <HomeSocialLink
+                    key={link.name}
+                    href={link.href}
+                    className={link.className}
+                  >
                     {link.name}{' '}
                     <div className={styles['home-social-link-icon-wrapper']}>
                       <link.icon className={styles['home-social-link-icon']} />
