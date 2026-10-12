@@ -125,9 +125,9 @@
 
 .sheet-trigger-button {
   position: absolute;
-  right: 0.75rem;
+  right: 10px;
   bottom: calc(
-    100% - var(--sheet-trigger-button-inner-size) - 4px - 8px - 0.75rem
+    100% - var(--sheet-trigger-button-inner-size) - 4px - 8px - 10px
   );
 }
 
