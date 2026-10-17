@@ -24,7 +24,7 @@ export default async function Projects() {
             className="card-double-border card-list-item-link active-click-shake focus-visible-outline"
           >
             <article
-              className={`${styles['project-card']} card-double-border-content`}
+              className={`card-double-border-content ${styles['project-card']}`}
             >
               <figure className={styles['project-card-figure']}>
                 {project.thumbnail ? (
@@ -34,7 +34,7 @@ export default async function Projects() {
                     width={400}
                     height={250}
                     className={styles['project-card-thumbnail']}
-                    loading={i < 4 ? 'eager' : 'lazy'}
+                    loading={i <= 4 ? 'eager' : 'lazy'}
                   />
                 ) : (
                   <div

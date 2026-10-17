@@ -6,7 +6,7 @@
   height: 100%;
   min-height: 100dvh;
   margin-inline: auto;
-  padding-inline: 0.75rem;
+  padding-inline: 1rem;
   padding-block: max(104px, 10vh);
 
   @media (width >= 64rem /* --screen-lg */) {
@@ -25,15 +25,16 @@
   position: relative;
   width: 100%;
   height: 100%;
-  padding-block: 3px;
-  padding-right: 3px;
+  padding: 0;
+  padding-right: 0.1rem;
   z-index: 1;
 }
 
 .card-single-article {
   width: 100%;
   height: 100%;
-  padding: 1rem;
+  padding: 0.6rem;
+  padding-right: 0.5rem;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
@@ -42,6 +43,7 @@
 
   @media (width >= 64rem /* --screen-lg */) {
     padding: 1.5rem;
+    padding-right: 1rem;
   }
 }
 

@@ -30,7 +30,7 @@ export default async function Blog() {
                     width={400}
                     height={225}
                     className="card-list-thumbnail"
-                    loading={i < 4 ? 'eager' : 'lazy'}
+                    loading={i <= 4 ? 'eager' : 'lazy'}
                   />
                 ) : (
                   <div
