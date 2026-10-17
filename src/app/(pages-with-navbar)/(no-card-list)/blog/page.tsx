@@ -4,6 +4,7 @@ import { Link } from '@/components/Link'
 import { Heading2, Paragraph } from '@/components/Typography/Typography'
 import { getAllPostsListItems } from '@/lib/blogPosts'
 import Image from 'next/image'
+import styles from './blogs.module.css'
 
 export default async function Blog() {
   const allBlogPostsData = await getAllPostsListItems()
@@ -21,15 +22,17 @@ export default async function Blog() {
             key={blog.slug}
             className="card-double-border card-list-item-link active-click-shake focus-visible-outline"
           >
-            <article className="card-double-border-content card-list-item">
-              <figure className="card-list-item-figure">
+            <article
+              className={`card-double-border-content ${styles['blog-card']}`}
+            >
+              <figure className={`${styles['blog-card-figure']}`}>
                 {blog.thumbnail ? (
                   <Image
                     src={blog.thumbnail.url}
                     alt={blog.title}
                     width={400}
                     height={225}
-                    className="card-list-thumbnail"
+                    className={`${styles['blog-card-thumbnail']}`}
                     loading={i <= 4 ? 'eager' : 'lazy'}
                   />
                 ) : (

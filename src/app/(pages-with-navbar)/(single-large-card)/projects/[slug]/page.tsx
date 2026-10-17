@@ -29,20 +29,20 @@ export default async function Project({
     <div>
       <header className="project-header">
         {project.thumbnail ? (
-          <figure className="project-thumbnail-figure">
+          <figure className={`${styles['project-thumbnail-figure']}`}>
             <Image
               src={project.thumbnail.url}
               alt={project.teaser || ''}
               width={1280}
               height={720}
               loading="eager"
-              className="project-thumbnail"
+              className={`${styles['project-thumbnail']}`}
             />
           </figure>
         ) : (
           <div
             role="presentation"
-            className="card-list-item-thumbnail-placeholder project-thumbnail-placeholder"
+            className={`card-list-item-thumbnail-placeholder ${styles['project-thumbnail-placeholder']}`}
           />
         )}
 
@@ -102,7 +102,7 @@ export default async function Project({
           <img
             src={project.modal_media.url}
             alt={project.modal_media.alt || ''}
-            className="project-media"
+            className={`${styles['project-media']}`}
           />
         )}
 
@@ -110,10 +110,10 @@ export default async function Project({
         project.modal_media_type &&
         project.modal_media_type[0].slug === 'video' && (
           <video
-            className="project-media"
             src={project.modal_media.url}
             controls
             muted
+            className={`${styles['project-media']}`}
           />
         )}
     </div>
