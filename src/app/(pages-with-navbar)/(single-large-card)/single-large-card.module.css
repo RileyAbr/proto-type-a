@@ -41,9 +41,14 @@
   scrollbar-color: var(--color-purple) transparent;
   /* filter: blur(0.05px); Fix odd aliasing with 3D transforms on scrollbar */
 
-  @media (width >= 64rem /* --screen-lg */) {
-    padding: 1.5rem;
-    padding-right: 1rem;
+  @media (width >= 48rem /* --screen-md */) {
+    padding: 1rem;
+    padding-right: 0.9rem;
+  }
+
+  @media (width >= 64rem /* --screen-md */) {
+    padding: 1rem;
+    padding-right: 0.75rem;
   }
 }
 
