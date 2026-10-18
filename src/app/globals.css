@@ -97,7 +97,7 @@ a:focus-visible {
 /* Utilities */
 @keyframes animate-active-click-shake {
   0% {
-    transform: translate(0px);
+    transform: translate(0px) rotate(0deg);
   }
   20% {
     transform: translate(2px, -2px);
@@ -125,7 +125,7 @@ a:focus-visible {
       animation-iteration-count: infinite;
       animation-timing-function: linear;
       animation-direction: alternate;
-      animation-fill-mode: both;
+      animation-fill-mode: forwards;
     }
   }
 }
