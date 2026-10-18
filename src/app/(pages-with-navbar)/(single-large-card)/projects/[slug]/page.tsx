@@ -27,16 +27,16 @@ export default async function Project({
 
   return (
     <div>
-      <header className="project-header">
+      <header className={styles['project-header']}>
         {project.thumbnail ? (
-          <figure className={`${styles['project-thumbnail-figure']}`}>
+          <figure className={styles['project-thumbnail-figure']}>
             <Image
               src={project.thumbnail.url}
               alt={project.teaser || ''}
               width={1280}
               height={720}
               loading="eager"
-              className={`${styles['project-thumbnail']}`}
+              className={styles['project-thumbnail']}
             />
           </figure>
         ) : (
@@ -46,15 +46,15 @@ export default async function Project({
           />
         )}
 
-        <Heading1 className="project-title">{project.title}</Heading1>
+        <Heading1 className={styles['project-title']}>{project.title}</Heading1>
 
-        <hr className="project-header-divider" />
+        <hr className={styles['project-header-divider']} />
 
-        <div className="project-meta-wrapper">
-          <div className="project-meta-left">
-            <DateComponent datetime={project.date} className="project-date" />
+        <div className={styles['project-meta-wrapper']}>
+          <div className={styles['project-meta-left']}>
+            <DateComponent datetime={project.date} />
 
-            <div className="project-meta-links">
+            <div className={styles['project-meta-links']}>
               {project.external_link && (
                 <Link
                   href={project.external_link}
@@ -80,7 +80,7 @@ export default async function Project({
           </div>
 
           <Tags
-            className="project-tags"
+            className={styles['project-tags']}
             tags={project.tech_used.map(tech => ({
               key: tech.slug,
               label: tech.title,
