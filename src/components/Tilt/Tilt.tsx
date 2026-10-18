@@ -3,6 +3,7 @@
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import React from 'react'
 
+// Temporarily disabled
 export function Tilt({
   children,
   maxAngleX = 1,
