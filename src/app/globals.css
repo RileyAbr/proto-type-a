@@ -12,8 +12,6 @@
   --color-white: #fffdff;
   --color-white-muted: #eeeff1;
   --color-purple: hsl(278, 65%, 54%); /* #9e3dd6 */
-  --color-purple-muted: hsla(278, 65%, 54%, 65%);
-  --color-purple-og: #b539d8;
   --color-yellow: hsl(55, 96, 50); /* #F8E505 */
 
   --color-light-link: rgb(178, 46, 255);
@@ -27,11 +25,6 @@
   --color-text-link: var(--color-light-link);
 
   --timing-basic-cubic-bezier: cubic-bezier(0.1, 0.2, 0.3, 0.4);
-
-  --layout-main-menu-border-width: 4px;
-  --layout-main-menu-border-radius: 50px;
-  --layout-top-bar-left-half-width: 20%;
-  --layout-top-bar-left-half-min-width: 200px;
 
   --svg-background-tile: url("data:image/svg+xml,%3Csvg width='64' height='64' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs/%3E%3Cg%3E%3Cpath stroke='none' fill='hsla(00, 0%25, 90%25, 0.80)' d='M32 64 L32 32 0 32 0 0 32 0 32 32 64 32 64 64 32 64'/%3E%3C/g%3E%3C/svg%3E");
 }
