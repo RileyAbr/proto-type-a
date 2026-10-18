@@ -33,7 +33,7 @@
 
 .home-logo {
   width: 100%;
-  scale: 0.95;
+  scale: 0.93;
 
   @media (prefers-reduced-motion: no-preference) {
     transition-property: scale;
