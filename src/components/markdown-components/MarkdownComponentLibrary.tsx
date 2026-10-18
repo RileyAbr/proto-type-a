@@ -20,6 +20,7 @@ import {
 import { stringToSlug } from '@/lib/typography'
 import clsx from 'clsx'
 import { MDXComponents } from 'next-mdx-remote-client'
+import styles from './markdown-components.module.css'
 
 export const MarkdownComponentLibrary: MDXComponents = {
   p(props) {
@@ -84,7 +85,10 @@ export const MarkdownComponentLibrary: MDXComponents = {
   },
   img(props) {
     return (
-      <img {...props} className={clsx('markdown-image', props.className)} />
+      <img
+        {...props}
+        className={clsx(styles['markdown-image'], props.className)}
+      />
     )
   },
   //   table(props) {

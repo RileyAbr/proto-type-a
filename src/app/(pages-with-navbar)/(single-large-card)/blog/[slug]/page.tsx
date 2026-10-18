@@ -4,6 +4,7 @@ import { Heading1 } from '@/components/Typography/Typography'
 import { getAllPostsSlugs, getPost } from '@/lib/blogPosts'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import Image from 'next/image'
+import styles from './blog.module.css'
 
 export async function generateStaticParams() {
   const allPostsSlugs = await getAllPostsSlugs()
@@ -22,28 +23,30 @@ export default async function BlogPost({
 
   return (
     <div>
-      <header className="blog-post-header">
+      <header className={`${styles['blog-post-header']}`}>
         {post.thumbnail ? (
-          <figure className="blog-post-thumbnail-figure">
+          <figure className={`${styles['blog-post-thumbnail-figure']}`}>
             <Image
               src={post.thumbnail.url}
               alt={post.teaser || ''}
               width={1280}
               height={720}
               loading="eager"
-              className="blog-post-thumbnail"
+              className={`${styles['blog-post-thumbnail']}`}
             />
           </figure>
         ) : (
           <div
             role="presentation"
-            className="blog-thumbnail-placeholder blog-post-thumbnail-placeholder"
+            className={`card-list-item-thumbnail-placeholder ${styles['blog-post-thumbnail-placeholder']}`}
           />
         )}
 
-        <Heading1 className="blog-post-title">{post.title}</Heading1>
+        <Heading1 className={`${styles['blog-post-title']}`}>
+          {post.title}
+        </Heading1>
 
-        <hr className="blog-post-header-divider" />
+        <hr className={`${styles['blog-post-header-divider']}`} />
 
         <div>
           <DateComponent datetime={post.date} />

@@ -3,6 +3,7 @@ import { MarkdownComponentLibrary } from '@/components/markdown-components/Markd
 import { Ul } from '@/components/Typography/Typography'
 import { getAboutData } from '@/lib/aboutDescription'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
+import styles from './about.module.css'
 
 export default async function Home() {
   const aboutData = await getAboutData()
@@ -17,18 +18,13 @@ export default async function Home() {
           ...{
             h1(props) {
               return (
-                <MarkdownH1
-                  {...props}
-                  style={{
-                    fontSize: '6rem',
-                  }}
-                >
+                <MarkdownH1 {...props} className={styles['about-heading']}>
                   {props.children}
                 </MarkdownH1>
               )
             },
             ul(props) {
-              return <Ul {...props} className="about-lists" />
+              return <Ul {...props} className={styles['about-lists']} />
             },
           },
         }}

@@ -1,0 +1,19 @@
+.about-heading {
+  margin-top: 3rem;
+  font-size: 6.25rem;
+}
+
+.about-lists {
+  @media (width >= 48rem /* --screen-md */) {
+    columns: 2;
+    column-gap: 2rem;
+
+    & > li {
+      break-inside: avoid-column;
+    }
+  }
+
+  & .about-lists {
+    columns: 1;
+  }
+}

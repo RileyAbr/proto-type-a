@@ -42,13 +42,14 @@
   /* filter: blur(0.05px); Fix odd aliasing with 3D transforms on scrollbar */
 
   @media (width >= 48rem /* --screen-md */) {
-    padding: 1rem;
-    padding-right: 0.9rem;
+    padding: 1.25rem;
+    padding-right: 1.15rem;
   }
 
   @media (width >= 64rem /* --screen-md */) {
-    padding: 1rem;
-    padding-right: 0.75rem;
+    padding: 1.25rem;
+    padding-left: 2rem;
+    padding-right: 1.5rem;
   }
 }
 
