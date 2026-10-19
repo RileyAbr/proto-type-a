@@ -1,0 +1,28 @@
+.contact-social-link {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  border-width: 4px;
+  border-color: var(--color-black);
+  border-style: solid;
+  border-radius: 1rem;
+  text-decoration: none;
+}
+
+.contact-social-link-label {
+  font-size: 1.5rem;
+}
+
+.contact-social-link-icon-container {
+  align-self: stretch;
+  color: var(--color-white);
+  border-top-right-radius: 0.6rem;
+  border-bottom-right-radius: 0.6rem;
+  background-color: var(--color-purple);
+}
+
+.contact-social-link-icon {
+  height: 100%;
+}

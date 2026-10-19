@@ -1,9 +1,8 @@
-import { BlueskyIcon } from '@/components/icons/BlueskyIcon'
-import { GitHubIcon } from '@/components/icons/GitHubIcon'
 import { WaveIcon } from '@/components/icons/WaveIcon'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'
 import { Tilt } from '@/components/Tilt/Tilt'
+import { sharedSocialLinks, SocialLink } from '@/lib/social-links'
 import styles from './home.module.css'
 
 function HomePageLink({
@@ -58,22 +57,9 @@ const homePageLinks = [
   { name: 'Lists', href: '/lists' },
 ] as const
 
-const homeSocialLinks = [
+const homeSocialLinks: SocialLink[] = [
   { name: 'Contact', href: '/contact', icon: WaveIcon, className: '' },
-  {
-    name: 'Bluesky',
-    href: 'https://bsky.app/profile/rileyabrahamson.com',
-    icon: BlueskyIcon,
-    className: 'home-social-link-bluesky',
-    color: '#1185FE',
-  },
-  {
-    name: 'GitHub',
-    href: 'https://github.com/RileyAbr',
-    icon: GitHubIcon,
-    className: 'home-social-link-github',
-    color: '#101411',
-  },
+  ...sharedSocialLinks,
 ] as const
 
 export default function Home() {
