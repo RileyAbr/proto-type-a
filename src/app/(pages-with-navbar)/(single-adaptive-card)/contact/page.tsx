@@ -1,31 +1,66 @@
 import { ContactSocialLink } from '@/components/ContactSocialLink/ContactSocialLink'
+import { BlueskyIcon } from '@/components/icons/BlueskyIcon'
 import { DiscordIcon } from '@/components/icons/DiscordIcon'
+import { GitHubIcon } from '@/components/icons/GitHubIcon'
 import { Heading2 } from '@/components/Typography/Typography'
-import { sharedSocialLinks, SocialLink } from '@/lib/social-links'
+import styles from './contact.module.css'
 
-const contactSocialLinks: SocialLink[] = [...sharedSocialLinks]
+// const contactSocialLinks: SocialLink[] = [...sharedSocialLinks]
+
+const contactSocialLinks = [
+  {
+    name: 'Bluesky',
+    username: '@rileyabrahamson.com',
+    href: 'https://bsky.app/profile/rileyabrahamson.com',
+    icon: BlueskyIcon,
+  },
+  {
+    name: 'Discord',
+    username: 'd.boy9',
+    href: 'https://discord.gg/XUNbETHs',
+    icon: DiscordIcon,
+  },
+  {
+    name: 'GitHub',
+    username: 'RileyAbr',
+    href: 'https://github.com/RileyAbr',
+    icon: GitHubIcon,
+  },
+  {
+    name: 'LinkedIn',
+    username: 'rlyabr',
+    href: 'https://www.linkedin.com/in/rlyabr',
+    icon: GitHubIcon,
+  },
+]
 
 export default async function Contact() {
   return (
     <>
       <h1 className="visually-hidden-accessible">Contact Me</h1>
 
-      <div className="contact-container">
+      <div className={styles['contact-container']}>
         <section>
-          <Heading2>Reach out on socials</Heading2>
+          <Heading2 className={styles['contact-heading']}>
+            Reach out on socials
+          </Heading2>
 
-          <div>
-            <ContactSocialLink
-              label={'d.boy9'}
-              href="https://discord.gg/XUNbETHs"
-              icon={DiscordIcon}
-            />
-            {/* {contactSocialLinks.map(link => <ContactSocialLink label={link.}/>)} */}
+          <div className={styles['contact-social-links']}>
+            {contactSocialLinks.map(socialLink => (
+              <ContactSocialLink
+                key={socialLink.name}
+                label={socialLink.username}
+                href={socialLink.href}
+                icon={socialLink.icon}
+              />
+            ))}
           </div>
         </section>
 
         <section className="contact-">
-          <Heading2>Or contact me directly</Heading2>
+          <Heading2 className={styles['contact-heading']}>
+            Or contact me directly
+          </Heading2>
 
           <form
             className="contact-form"
