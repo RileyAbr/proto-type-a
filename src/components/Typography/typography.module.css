@@ -9,7 +9,7 @@
   font-family: var(--font-dosis);
   font-weight: 500;
   text-wrap: balance;
-  line-height: normal;
+  line-height: 1.1;
 }
 
 .heading-1 {
