@@ -11,10 +11,11 @@
   color: var(--color-black);
   font-size: 1.4rem;
   font-family: monospace;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
 
   @media (prefers-reduced-motion: no-preference) {
-    transition-property: color, background-color;
+    transition-property: color, background-color, text-decoration-color;
     transition-duration: 75ms;
     transition-timing-function: var(--timing-basic-cubic-bezier);
   }
@@ -23,7 +24,9 @@
   &:focus {
     background-color: var(--brand-color, var(--color-purple));
     color: contrast-color(var(--brand-color, var(--color-purple)));
-    text-decoration: underline;
+    text-decoration-color: contrast-color(
+      var(--brand-color, var(--color-purple))
+    );
   }
 
   &:focus-visible {
