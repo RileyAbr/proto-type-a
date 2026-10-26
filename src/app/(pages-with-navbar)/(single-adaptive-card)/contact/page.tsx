@@ -1,3 +1,4 @@
+import { AngleButtonText } from '@/components/AngleButton/AngleButton'
 import { ContactSocialLink } from '@/components/ContactSocialLink/ContactSocialLink'
 import { Heading2 } from '@/components/Typography/Typography'
 import { contactSocialLinks } from '@/lib/social-links'
@@ -27,13 +28,13 @@ export default async function Contact() {
           </div>
         </section>
 
-        <section className="contact-">
+        <section className={styles['contact-form-section']}>
           <Heading2 className={styles['contact-heading']}>
             Or contact me directly
           </Heading2>
 
           <form
-            className="contact-form"
+            className={styles['contact-form']}
             method="post"
             name="contact"
             id="contact-form"
@@ -102,9 +103,9 @@ export default async function Contact() {
               </label>
             </fieldset>
 
-            <button className="contact-form-submit-button" type="submit">
-              Submit
-            </button>
+            <div className={styles['contact-form-submit-container']}>
+              <AngleButtonText>Submit</AngleButtonText>
+            </div>
           </form>
         </section>
       </div>
