@@ -8,23 +8,49 @@
   border-color: var(--color-black);
   border-style: solid;
   border-radius: 1rem;
+  color: var(--color-black);
+  font-size: 1.4rem;
+  font-family: monospace;
   text-decoration: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color, background-color;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &:hover,
+  &:focus {
+    background-color: var(--brand-color);
+    color: contrast-color(var(--brand-color));
+    outline-color: var(--brand-color);
+  }
 }
 
 .contact-social-link-label {
-  font-size: 1.5rem;
   padding-block: 0.25rem;
   padding-inline: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .contact-social-link-icon-container {
   align-self: stretch;
-  color: var(--color-white);
-  border-top-right-radius: 0.6rem;
-  border-bottom-right-radius: 0.6rem;
-  background-color: var(--color-purple);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.5rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color, background-color;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
 }
 
 .contact-social-link-icon {
+  width: 100%;
   height: 100%;
 }

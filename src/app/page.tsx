@@ -88,7 +88,7 @@ export default function Home() {
                     href={link.href}
                     className={link.className}
                   >
-                    {link.name}{' '}
+                    <span>{link.name}</span>{' '}
                     <div className={styles['home-social-link-icon-wrapper']}>
                       <link.icon className={styles['home-social-link-icon']} />
                     </div>
