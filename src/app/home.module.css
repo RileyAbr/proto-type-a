@@ -114,6 +114,18 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+
+  .home-social-link-content {
+    &:hover,
+    &:focus {
+      background-color: var(--brand-color, var(--color-purple));
+      color: contrast-color(var(--brand-color, var(--color-purple)));
+    }
+
+    &:focus-visible {
+      outline-color: var(--brand-color);
+    }
+  }
 }
 
 .home-social-link-content {
@@ -137,24 +149,4 @@
   width: auto;
   height: 100%;
   margin-inline: auto;
-}
-
-.home-social-link-bluesky {
-  &:hover,
-  &:focus {
-    & > .home-link-content {
-      background-color: #1185fe;
-      color: var(--color-white);
-    }
-  }
-}
-
-.home-social-link-github {
-  &:hover,
-  &:focus {
-    & > .home-link-content {
-      background-color: #232925;
-      color: var(--color-white);
-    }
-  }
 }

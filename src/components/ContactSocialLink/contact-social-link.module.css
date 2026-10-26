@@ -21,8 +21,12 @@
 
   &:hover,
   &:focus {
-    background-color: var(--brand-color);
-    color: contrast-color(var(--brand-color));
+    background-color: var(--brand-color, var(--color-purple));
+    color: contrast-color(var(--brand-color, var(--color-purple)));
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
     outline-color: var(--brand-color);
   }
 }

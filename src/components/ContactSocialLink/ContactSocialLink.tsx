@@ -12,7 +12,7 @@ export function ContactSocialLink({
   label: string
   href: SocialLink['href']
   icon: SocialLink['icon']
-  brandColor: string
+  brandColor?: string
 }) {
   return (
     <Link

@@ -1,43 +1,7 @@
 import { ContactSocialLink } from '@/components/ContactSocialLink/ContactSocialLink'
-import { BlueskyIcon } from '@/components/icons/BlueskyIcon'
-import { DiscordIcon } from '@/components/icons/DiscordIcon'
-import { GitHubIcon } from '@/components/icons/GitHubIcon'
-import { LinkedInIcon } from '@/components/icons/LinkedInIcon'
 import { Heading2 } from '@/components/Typography/Typography'
+import { contactSocialLinks } from '@/lib/social-links'
 import styles from './contact.module.css'
-
-// const contactSocialLinks: SocialLink[] = [...sharedSocialLinks]
-
-const contactSocialLinks = [
-  {
-    name: 'Bluesky',
-    username: '@rileyabrahamson.com',
-    href: 'https://bsky.app/profile/rileyabrahamson.com',
-    icon: BlueskyIcon,
-    color: '#1185FE',
-  },
-  {
-    name: 'Discord',
-    username: 'd.boy9',
-    href: 'https://discord.gg/XUNbETHs',
-    icon: DiscordIcon,
-    color: '#5865F2',
-  },
-  {
-    name: 'GitHub',
-    username: 'RileyAbr',
-    href: 'https://github.com/RileyAbr',
-    icon: GitHubIcon,
-    color: '#101411',
-  },
-  {
-    name: 'LinkedIn',
-    username: 'rlyabr',
-    href: 'https://www.linkedin.com/in/rlyabr',
-    icon: LinkedInIcon,
-    color: '#0077B5',
-  },
-]
 
 export default async function Contact() {
   return (
@@ -54,7 +18,7 @@ export default async function Contact() {
             {contactSocialLinks.map(socialLink => (
               <ContactSocialLink
                 key={socialLink.name}
-                label={socialLink.username}
+                label={socialLink.username || ''}
                 href={socialLink.href}
                 icon={socialLink.icon}
                 brandColor={socialLink.color}

@@ -1,28 +1,56 @@
 import { BlueskyIcon } from '@/components/icons/BlueskyIcon'
+import { DiscordIcon } from '@/components/icons/DiscordIcon'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
+import { LinkedInIcon } from '@/components/icons/LinkedInIcon'
 import { JSX } from 'react/jsx-runtime'
 
 export type SocialLink = {
   name: string
+  username?: string
   href: string
   icon: ({ className }: { className: string }) => JSX.Element
-  className: string
   color?: string
 }
 
-export const sharedSocialLinks: SocialLink[] = [
-  {
+const socialLinks = {
+  bluesky: {
     name: 'Bluesky',
+    username: '@rileyabrahamson.com',
     href: 'https://bsky.app/profile/rileyabrahamson.com',
     icon: BlueskyIcon,
-    className: 'home-social-link-bluesky',
     color: '#1185FE',
   },
-  {
+  github: {
     name: 'GitHub',
+    username: 'RileyAbr',
     href: 'https://github.com/RileyAbr',
     icon: GitHubIcon,
-    className: 'home-social-link-github',
     color: '#101411',
   },
+  discord: {
+    name: 'Discord',
+    username: 'd.boy9',
+    href: 'https://discord.gg/XUNbETHs',
+    icon: DiscordIcon,
+    color: '#5865F2',
+  },
+  linkedIn: {
+    name: 'LinkedIn',
+    username: 'rlyabr',
+    href: 'https://www.linkedin.com/in/rlyabr',
+    icon: LinkedInIcon,
+    color: '#0077B5',
+  },
+} as const
+
+export const homeSocialLinks: SocialLink[] = [
+  socialLinks['bluesky'],
+  socialLinks['github'],
+] as const
+
+export const contactSocialLinks: SocialLink[] = [
+  socialLinks['bluesky'],
+  socialLinks['discord'],
+  socialLinks['github'],
+  socialLinks['linkedIn'],
 ] as const

@@ -2,7 +2,8 @@ import { WaveIcon } from '@/components/icons/WaveIcon'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'
 import { Tilt } from '@/components/Tilt/Tilt'
-import { sharedSocialLinks, SocialLink } from '@/lib/social-links'
+import { homeSocialLinks, SocialLink } from '@/lib/social-links'
+import { CSSProperties } from 'react'
 import styles from './home.module.css'
 
 function HomePageLink({
@@ -28,17 +29,18 @@ function HomePageLink({
 
 function HomeSocialLink({
   href,
-  className,
+  brandColor,
   children,
 }: {
   href: string
-  className: string
+  brandColor?: string
   children: React.ReactNode
 }) {
   return (
     <Link
       href={href}
-      className={`${styles['home-link']} ${styles['home-social-link']} card-double-border focus-visible-outline active-click-shake ${styles[className]}`}
+      style={{ '--brand-color': brandColor } as CSSProperties}
+      className={`${styles['home-link']} ${styles['home-social-link']} card-double-border focus-visible-outline active-click-shake`}
     >
       <div
         className={`${styles['home-link-content']} ${styles['home-social-link-content']} card-double-border-content`}
@@ -57,9 +59,9 @@ const homePageLinks = [
   { name: 'Lists', href: '/lists' },
 ] as const
 
-const homeSocialLinks: SocialLink[] = [
-  { name: 'Contact', href: '/contact', icon: WaveIcon, className: '' },
-  ...sharedSocialLinks,
+const homeSocialLinkTiles: SocialLink[] = [
+  { name: 'Contact', href: '/contact', icon: WaveIcon },
+  ...homeSocialLinks,
 ] as const
 
 export default function Home() {
@@ -82,11 +84,11 @@ export default function Home() {
               </div>
 
               <div className={styles['home-social-link-wrapper']}>
-                {homeSocialLinks.map(link => (
+                {homeSocialLinkTiles.map(link => (
                   <HomeSocialLink
                     key={link.name}
                     href={link.href}
-                    className={link.className}
+                    brandColor={link.color}
                   >
                     <span>{link.name}</span>{' '}
                     <div className={styles['home-social-link-icon-wrapper']}>
