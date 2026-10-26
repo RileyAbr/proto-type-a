@@ -39,9 +39,10 @@ export default async function Contact() {
             name="contact"
             id="contact-form"
           >
-            <fieldset className="contact-form-fieldset">
-              <div className="contact-form-row">
-                <label className="contact-form-label">
+            {/* TODO: add autocomplete and mobile attributes to inputs */}
+            <fieldset className={styles['contact-form-fieldset']}>
+              <div className={styles['contact-form-row']}>
+                <label className={styles['contact-form-label']}>
                   Name
                   <input
                     id="input-name"
@@ -49,10 +50,11 @@ export default async function Contact() {
                     name="name"
                     type="text"
                     placeholder="Your Name"
+                    // autoComplete='name'
                   />
                 </label>
 
-                <label className="contact-form-label">
+                <label className={styles['contact-form-label']}>
                   Email
                   <input
                     id="input-email"
@@ -64,8 +66,8 @@ export default async function Contact() {
                 </label>
               </div>
 
-              <div className="contact-form-row">
-                <label className="contact-form-label">
+              <div className={styles['contact-form-row']}>
+                <label className={styles['contact-form-label']}>
                   Reason for Contact
                   <select
                     id="input-reason"
@@ -80,7 +82,7 @@ export default async function Contact() {
                   </select>
                 </label>
 
-                <label className="contact-form-label">
+                <label className={styles['contact-form-label']}>
                   Favorite Ice Cream Flavor
                   <input
                     id="input-ice-cream"
@@ -92,15 +94,17 @@ export default async function Contact() {
                 </label>
               </div>
 
-              <label className="contact-form-label contact-form-row-fill">
-                Message
-                <textarea
-                  id="input-message"
-                  className="contact-form-textarea"
-                  name="message"
-                  placeholder="What's up?"
-                ></textarea>
-              </label>
+              <div className={styles['contact-form-row']}>
+                <label className={styles['contact-form-label']}>
+                  Message
+                  <textarea
+                    id="input-message"
+                    className={styles['contact-form-textarea']}
+                    name="message"
+                    placeholder="What's up?"
+                  ></textarea>
+                </label>
+              </div>
             </fieldset>
 
             <div className={styles['contact-form-submit-container']}>
