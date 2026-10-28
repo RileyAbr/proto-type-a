@@ -21,29 +21,12 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  /* border-width: 4px;
-  border-color: var(--color-black);
-  border-style: solid;
-  border-radius: 1rem;
-  color: var(--color-black); */
   font-size: 1.4rem;
 
   text-box: unset;
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition-property: color, background-color, text-decoration-color;
-    transition-duration: 75ms;
-    transition-timing-function: var(--timing-basic-cubic-bezier);
-  }
-
-  &:focus-visible {
-    /* outline-color: var(--brand-color); */
-  }
 }
 
 .contact-social-link-label {
-  /* padding-block: 0.25rem;
-  padding-inline: 0.5rem; */
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -53,9 +36,10 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0.5rem;
+  margin-right: -0.5rem;
 
   @media (prefers-reduced-motion: no-preference) {
     transition-property: color, background-color;
