@@ -14,6 +14,7 @@ function AngleButtonBase({
   backgroundColor,
   foregroundColor,
   className,
+  children,
   variant = 'default',
   asChild = false,
   ...props
@@ -37,37 +38,49 @@ function AngleButtonBase({
         } as CSSProperties
       }
       className={clsx(
-        `${styles['angle-button']} focus-visible-outline`,
+        `${styles['angle-button']} active-click-shake focus-visible-outline`,
         className,
       )}
     >
-      <div className={styles['angle-button-background']}>
-        <span
-          className={clsx(
-            styles['angle-button-inner'],
-            (variant === 'default' || variant === 'text') &&
-              styles['angle-button-inner-text'],
-            variant === 'icon' && styles['angle-button-inner-icon'],
-          )}
-        >
-          {props.children}
-        </span>
-      </div>
+      <Slot.Slottable child={children}>
+        {child => (
+          <div className={styles['angle-button-background']}>
+            <span
+              className={clsx(
+                styles['angle-button-inner'],
+                (variant === 'default' || variant === 'text') &&
+                  styles['angle-button-inner-text'],
+                variant === 'icon' && styles['angle-button-inner-icon'],
+              )}
+            >
+              {child}
+            </span>
+          </div>
+        )}
+      </Slot.Slottable>
     </Comp>
   )
 }
 
 export function AngleButton(
-  props: AngleButtonProps & React.ComponentProps<'button'>,
+  props: AngleButtonProps & React.ComponentProps<typeof AngleButtonBase>,
 ) {
   return <AngleButtonBase {...props}>{props.children}</AngleButtonBase>
 }
 
-export function AngleButtonLink(
-  props: AngleButtonProps & React.ComponentProps<typeof Link>,
-) {
+export function AngleButtonLink({
+  backgroundColor,
+  foregroundColor,
+  variant = 'default',
+  ...props
+}: AngleButtonProps & React.ComponentProps<typeof Link>) {
   return (
-    <AngleButtonBase variant={props.variant} asChild>
+    <AngleButtonBase
+      backgroundColor={backgroundColor}
+      foregroundColor={foregroundColor}
+      variant={variant}
+      asChild
+    >
       <Link {...props}>{props.children}</Link>
     </AngleButtonBase>
   )
