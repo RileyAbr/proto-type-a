@@ -92,9 +92,7 @@
     border-style: solid;
     border-radius: 6px;
     outline: solid 2px var(--color-white);
-    box-shadow:
-      2px 1px 3px 0 rgba(0, 0, 0, 0.5),
-      2px 1px 2px -1px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--soft-box-shadow);
     z-index: 1;
 
     @media (prefers-reduced-motion: no-preference) {
