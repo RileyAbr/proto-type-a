@@ -1,4 +1,4 @@
-import { AngleButtonText } from '@/components/AngleButton/AngleButton'
+import { AngleButton } from '@/components/AngleButton/AngleButton'
 import { ContactSocialLink } from '@/components/ContactSocialLink/ContactSocialLink'
 import { Heading2 } from '@/components/Typography/Typography'
 import { contactSocialLinks } from '@/lib/social-links'
@@ -108,7 +108,7 @@ export default async function Contact() {
             </fieldset>
 
             <div className={styles['contact-form-submit-container']}>
-              <AngleButtonText>Submit</AngleButtonText>
+              <AngleButton>Submit</AngleButton>
             </div>
           </form>
         </section>

@@ -27,6 +27,7 @@ export function TiltControl({ className }: { className: string }) {
   return (
     <AngleButton
       className={className}
+      variant="icon"
       onClick={() => setEnableTiltSetting(!enableTiltSetting)}
     >
       <span className={styles['tilt-control-icon-wrapper']}>

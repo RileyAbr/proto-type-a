@@ -12,7 +12,12 @@ function SheetButton({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return (
-    <AngleButton {...props} type="button" className="sheet-trigger-button">
+    <AngleButton
+      {...props}
+      type="button"
+      variant="icon"
+      className="sheet-trigger-button"
+    >
       <span className="sheet-trigger-button-inner">{props.children}</span>
     </AngleButton>
   )
