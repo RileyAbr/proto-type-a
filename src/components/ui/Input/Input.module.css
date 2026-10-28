@@ -1,0 +1,6 @@
+.input {
+  color: var(--color-foreground);
+  font-family: var(--font-titillium-web);
+  font-weight: 400;
+  font-size: 1.25rem;
+}

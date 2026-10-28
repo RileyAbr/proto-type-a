@@ -1,6 +1,10 @@
 import { AngleButton } from '@/components/AngleButton/AngleButton'
 import { ContactSocialLink } from '@/components/ContactSocialLink/ContactSocialLink'
 import { Heading2 } from '@/components/Typography/Typography'
+import { Input } from '@/components/ui/Input/Input'
+import { Label } from '@/components/ui/Label/Label'
+import { Select } from '@/components/ui/Select/Select'
+import { TextArea } from '@/components/ui/TextArea/TextArea'
 import { contactSocialLinks } from '@/lib/social-links'
 import styles from './contact.module.css'
 
@@ -39,72 +43,114 @@ export default async function Contact() {
             name="contact"
             id="contact-form"
           >
-            {/* TODO: add autocomplete and mobile attributes to inputs */}
             <fieldset className={styles['contact-form-fieldset']}>
               <div className={styles['contact-form-row']}>
-                <label className={styles['contact-form-label']}>
+                <Label
+                  htmlFor="input-name"
+                  className={styles['contact-form-label']}
+                >
                   Name
-                  <input
+                  <Input
                     id="input-name"
                     className="contact-form-input"
                     name="name"
                     type="text"
+                    inputMode="text"
+                    autoComplete="name"
                     placeholder="Your Name"
-                    // autoComplete='name'
+                    required
                   />
-                </label>
+                </Label>
 
-                <label className={styles['contact-form-label']}>
+                <Label
+                  htmlFor="input-email"
+                  className={styles['contact-form-label']}
+                >
                   Email
-                  <input
+                  <Input
                     id="input-email"
                     className="contact-form-input"
                     name="email"
                     type="email"
+                    inputMode="email"
+                    autoComplete="email"
                     placeholder="name@website.com"
+                    required
                   />
-                </label>
+                </Label>
               </div>
 
               <div className={styles['contact-form-row']}>
-                <label className={styles['contact-form-label']}>
+                <Label
+                  htmlFor="input-reason"
+                  className={styles['contact-form-label']}
+                >
                   Reason for Contact
-                  <select
+                  <Select
                     id="input-reason"
                     className="contact-form-input"
                     name="reason"
+                    autoComplete="on"
+                    required
                   >
-                    <option value="employment">Employment Inquiry</option>
                     <option value="collab">Project Collaboration</option>
                     <option value="freelance">Freelance Work</option>
                     <option value="bug">Bug Report</option>
                     <option value="chat">Just Chattin&apos;</option>
-                  </select>
-                </label>
+                  </Select>
+                </Label>
 
-                <label className={styles['contact-form-label']}>
+                <Label
+                  htmlFor="input-ice-cream"
+                  className={styles['contact-form-label']}
+                >
                   Favorite Ice Cream Flavor
-                  <input
+                  <Input
                     id="input-ice-cream"
                     className="contact-form-input"
-                    name="favoriteIcecream"
+                    name="favoriteIceCream"
                     type="text"
+                    inputMode="text"
+                    autoComplete="on"
                     placeholder="Cookies & Cream"
+                    required
                   />
-                </label>
+                </Label>
               </div>
 
               <div className={styles['contact-form-row']}>
-                <label className={styles['contact-form-label']}>
+                <Label
+                  htmlFor="input-message-body"
+                  className={styles['contact-form-label']}
+                >
                   Message
-                  <textarea
-                    id="input-message"
+                  <TextArea
+                    id="input-message-body"
                     className={styles['contact-form-textarea']}
                     name="message"
+                    inputMode="text"
+                    autoComplete="on"
                     placeholder="What's up?"
-                  ></textarea>
-                </label>
+                    required
+                  />
+                </Label>
               </div>
+
+              {/* 🍯 */}
+              <label
+                htmlFor="input-address"
+                className={'visually-hidden-accessible'}
+              >
+                Address
+                <input
+                  id="input-address"
+                  className="visually-hidden-accessible"
+                  name="honeyAddress"
+                  type="text"
+                  inputMode="text"
+                  autoComplete="address"
+                />
+              </label>
             </fieldset>
 
             <div className={styles['contact-form-submit-container']}>

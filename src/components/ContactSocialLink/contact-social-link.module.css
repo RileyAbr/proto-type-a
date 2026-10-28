@@ -21,8 +21,8 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  font-size: 1.4rem;
-
+  gap: 0.25rem;
+  font-size: 1.3rem;
   text-box: unset;
 }
 
@@ -36,8 +36,8 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0.5rem;
   margin-right: -0.5rem;
 

@@ -1,4 +1,8 @@
 :root {
+  /* Loaded in root Layout */
+  /* --font-titillium-web */
+  /* --font-dosis */
+
   /* Screen size values taken from Tailwind */
   --screen-sm: 40rem /* --screen-sm */;
   --screen-md: 48rem /* --screen-md */;
