@@ -3,7 +3,7 @@ import { ContactSocialLink } from '@/components/ContactSocialLink/ContactSocialL
 import { Heading2 } from '@/components/Typography/Typography'
 import { Input } from '@/components/ui/Input/Input'
 import { Label } from '@/components/ui/Label/Label'
-import { Select } from '@/components/ui/Select/Select'
+import { Select, SelectOption } from '@/components/ui/Select/Select'
 import { TextArea } from '@/components/ui/TextArea/TextArea'
 import { contactSocialLinks } from '@/lib/social-links'
 import styles from './contact.module.css'
@@ -87,16 +87,19 @@ export default async function Contact() {
                 >
                   Reason for Contact
                   <Select
-                    id="input-reason"
-                    className="contact-form-input"
                     name="reason"
-                    autoComplete="on"
+                    aria-label="Contact Reason"
+                    placeholder="Select One"
                     required
                   >
-                    <option value="collab">Project Collaboration</option>
-                    <option value="freelance">Freelance Work</option>
-                    <option value="bug">Bug Report</option>
-                    <option value="chat">Just Chattin&apos;</option>
+                    <SelectOption value="collab">
+                      Project Collaboration
+                    </SelectOption>
+                    <SelectOption value="freelance">
+                      Freelance Work
+                    </SelectOption>
+                    <SelectOption value="bug">Bug Report</SelectOption>
+                    <SelectOption value="chat">Just Chattin&apos;</SelectOption>
                   </Select>
                 </Label>
 
@@ -140,6 +143,7 @@ export default async function Contact() {
               <label
                 htmlFor="input-address"
                 className={'visually-hidden-accessible'}
+                aria-hidden="true"
               >
                 Address
                 <input
@@ -149,6 +153,7 @@ export default async function Contact() {
                   type="text"
                   inputMode="text"
                   autoComplete="address"
+                  tabIndex={-1}
                 />
               </label>
             </fieldset>

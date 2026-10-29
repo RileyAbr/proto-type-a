@@ -25,6 +25,8 @@
 
   --color-foreground: var(--color-black);
   --color-background: var(--color-white);
+  --color-placeholder: #737373;
+  --color-danger: #c90c1c;
   --color-highlight-selection: hsl(278, 98%, 58%);
   --color-text-link: var(--color-light-link);
 

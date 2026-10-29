@@ -1,6 +1,125 @@
-.select {
+.Trigger {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  border-width: 2px;
+  border-color: var(--color-foreground);
+  border-style: solid;
+  border-radius: 6px;
+  outline-color: transparent;
+  outline-style: solid;
+  outline-width: 1px;
   color: var(--color-foreground);
   font-family: var(--font-titillium-web);
   font-weight: 400;
   font-size: 1.25rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: background-color, color, outline-color;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+
+  &[data-placeholder] {
+    color: var(--color-placeholder);
+  }
+
+  &:hover,
+  &:focus {
+    background-color: var(--color-purple);
+    color: var(--color-white);
+    cursor: pointer;
+
+    > .Icon {
+      color: var(--color-white);
+    }
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-foreground);
+  }
+}
+
+.Icon {
+  color: var(--color-foreground);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color;
+    transition-duration: 75ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
+  }
+}
+
+.Content {
+  width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  background: none;
+  overflow: visible;
+  z-index: 10;
+}
+
+.Viewport {
+  margin-inline: 6px;
+  background-color: var(--color-background);
+  box-shadow: var(--soft-box-shadow);
+}
+
+.Item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: 0.2rem;
+  padding-right: 0.4rem;
+  padding-left: 0.4rem;
+  color: var(--color-foreground);
+  font-family: var(--font-titillium-web);
+  font-weight: 400;
+  font-size: 1.1rem;
+  user-select: none;
+
+  &[data-disabled] {
+    color: var(--color-placeholder);
+    pointer-events: none;
+  }
+
+  &[data-highlighted] {
+    outline: none;
+    background-color: var(--color-purple);
+    color: var(--color-white);
+  }
+}
+
+.Label {
+  padding: 0 25px;
+  font-size: 12px;
+  line-height: 25px;
+  color: var(--color-foreground);
+}
+
+.Separator {
+  height: 1px;
+  background-color: var(--color-yellow);
+  margin: 5px;
+}
+
+.ItemIndicator {
+  position: absolute;
+  left: 0;
+  width: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ScrollButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 25px;
+  background-color: var(--color-background);
+  color: var(--color-purple);
+  cursor: default;
 }
