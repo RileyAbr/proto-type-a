@@ -9,8 +9,8 @@ export const navbarLinks = [
   { name: 'About', href: '/about' },
   { name: 'Blog', href: '/blog' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Feed', href: '/feed' },
-  { name: 'Lists', href: '/lists' },
+  //   { name: 'Feed', href: '/feed' },
+  //   { name: 'Bits', href: '/bits' },
   { name: 'Contact', href: '/contact' },
 ]
 
