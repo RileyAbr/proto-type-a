@@ -1,3 +1,5 @@
+import { CaretDownIcon } from '@/components/icons/CaretDownIcon'
+import { CaretUpIcon } from '@/components/icons/CaretUpIcon'
 import clsx from 'clsx'
 import { Select as RadixSelect } from 'radix-ui'
 import * as React from 'react'
@@ -23,19 +25,19 @@ export const Select = ({
     >
       <RadixSelect.Value placeholder={placeholder} />
       <RadixSelect.Icon className={styles.Icon}>
-        {/* <ChevronDownIcon /> */}
+        <CaretDownIcon />
       </RadixSelect.Icon>
     </RadixSelect.Trigger>
     <RadixSelect.Portal>
       <RadixSelect.Content position="popper" className={styles.Content}>
         <RadixSelect.ScrollUpButton className={styles.ScrollButton}>
-          {/* <ChevronUpIcon /> */}
+          <CaretUpIcon />
         </RadixSelect.ScrollUpButton>
         <RadixSelect.Viewport className={styles.Viewport}>
           {children}
         </RadixSelect.Viewport>
         <RadixSelect.ScrollDownButton className={styles.ScrollButton}>
-          {/* <ChevronDownIcon /> */}
+          <CaretDownIcon />
         </RadixSelect.ScrollDownButton>
       </RadixSelect.Content>
     </RadixSelect.Portal>

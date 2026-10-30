@@ -3,6 +3,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.25rem;
   padding-block: 0.25rem;
   padding-inline: 0.5rem;
   border-width: 2px;
@@ -16,6 +17,7 @@
   font-family: var(--font-titillium-web);
   font-weight: 400;
   font-size: 1.25rem;
+  user-select: none;
 
   @media (prefers-reduced-motion: no-preference) {
     transition-property: background-color, color, outline-color;
@@ -25,6 +27,19 @@
 
   &[data-placeholder] {
     color: var(--color-placeholder);
+  }
+
+  &[data-state='open'] {
+    > .Icon {
+      scale: -1;
+    }
+  }
+
+  /* Targets internal Value container, that can't apply a className to */
+  & > span:first-child {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &:hover,
@@ -47,9 +62,10 @@
   color: var(--color-foreground);
 
   @media (prefers-reduced-motion: no-preference) {
-    transition-property: color;
+    transition-property: color, scale;
     transition-duration: 75ms;
     transition-timing-function: var(--timing-basic-cubic-bezier);
+    animation-name: select-caret-squeeze;
   }
 }
 
