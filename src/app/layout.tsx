@@ -1,11 +1,8 @@
-import { Footer } from '@/components/Footer/Footer'
-import { Header } from '@/components/Header/Header'
 import { BorderBackground } from '@/components/backgrounds/BorderBackground/BorderBackground'
 import { TileBackground } from '@/components/backgrounds/TileBackground/TileBackground'
 import { Dosis, Titillium_Web } from 'next/font/google'
 import './globals.css'
 import './reset.css'
-import styles from './root-layout.module.css'
 
 const dosis = Dosis({
   variable: '--font-dosis',
@@ -33,13 +30,7 @@ export default function RootLayout({
         <TileBackground />
         <BorderBackground />
 
-        <div className={styles['min-full-screen-page']}>
-          <Header />
-
-          <main className={styles['main']}>{children}</main>
-
-          <Footer />
-        </div>
+        {children}
       </body>
     </html>
   )
