@@ -1,20 +1,28 @@
-import { Link } from '@/components/Link'
+import { AngleButtonLink } from '@/components/AngleButton/AngleButton'
+import { BackgroundTriangleEdge } from '@/components/backgrounds/BackgroundTriangleEdge/BackgroundTriangleEdge'
+import styles from './landing.module.css'
 
 export default function LandingPage() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        placeItems: 'center',
-        width: '100vw',
-        height: '100vh',
-      }}
-    >
-      <h1>Welcome to rileyabrahamson.com</h1>
+    <div className={styles['landing-container']}>
+      <div className={styles['landing-background']}>
+        <h1>Welcome to rileyabrahamson.com</h1>
 
-      <div>Hello World!</div>
+        <div>Hello World!</div>
 
-      <Link href={'/landing/enter'}>Enter Site</Link>
+        <AngleButtonLink
+          href={'/landing/enter'}
+          foregroundColor="var(--color-white)"
+          backgroundColor="var(--color-purple"
+          className={styles['landing-link']}
+        >
+          Enter Site
+        </AngleButtonLink>
+      </div>
+
+      <div className={styles['landing-triangle-edge-container']}>
+        <BackgroundTriangleEdge />
+      </div>
     </div>
   )
 }

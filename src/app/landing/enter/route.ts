@@ -30,10 +30,12 @@ export async function GET(request: Request) {
 
         return NextResponse.redirect(redirectPath)
       } catch (err) {
-        return NextResponse.redirect('/')
+        const redirectPath = new URL('/')
+        return NextResponse.redirect(redirectPath)
       }
     }
   }
 
-  return NextResponse.redirect('/')
+  const redirectPath = new URL('/', request.url)
+  return NextResponse.redirect(redirectPath)
 }

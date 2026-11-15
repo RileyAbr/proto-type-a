@@ -1,0 +1,29 @@
+.landing-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 6px;
+}
+
+.landing-background {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.landing-link {
+  text-decoration: none;
+}
+
+.landing-triangle-edge-container {
+  position: relative;
+  height: calc(56px + 30px);
+  overflow: hidden;
+}
