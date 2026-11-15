@@ -136,6 +136,7 @@
 }
 
 .angle-button-link {
+  text-decoration: none;
   &:hover,
   &:focus {
     text-decoration: none;
