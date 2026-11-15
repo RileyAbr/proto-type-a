@@ -13,7 +13,7 @@ export default function LandingPage() {
         <AngleButtonLink
           href={'/landing/enter'}
           foregroundColor="var(--color-white)"
-          backgroundColor="var(--color-purple"
+          backgroundColor="var(--color-purple)"
           className={styles['landing-link']}
         >
           Enter Site

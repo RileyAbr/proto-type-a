@@ -72,6 +72,7 @@ export function AngleButtonLink({
   backgroundColor,
   foregroundColor,
   variant = 'default',
+  className,
   ...props
 }: AngleButtonProps & React.ComponentProps<typeof Link>) {
   return (
@@ -79,6 +80,7 @@ export function AngleButtonLink({
       backgroundColor={backgroundColor}
       foregroundColor={foregroundColor}
       variant={variant}
+      className={clsx(styles['angle-button-link'], className)}
       asChild
     >
       <Link {...props}>{props.children}</Link>

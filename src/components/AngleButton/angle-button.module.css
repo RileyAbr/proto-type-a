@@ -134,3 +134,10 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
+
+.angle-button-link {
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+}
