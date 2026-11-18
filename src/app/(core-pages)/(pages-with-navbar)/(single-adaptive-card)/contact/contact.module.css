@@ -35,8 +35,10 @@
   border-width: 3px;
   border-top-width: 20px;
   border-style: solid;
-  border-bottom-right-radius: 0.33rem;
-  border-bottom-left-radius: 0.33rem;
+  border-top-right-radius: 2px;
+  border-top-left-radius: 2px;
+  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 8px;
 }
 
 .contact-form-row {
