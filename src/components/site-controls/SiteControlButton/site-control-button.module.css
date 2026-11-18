@@ -1,11 +1,11 @@
-.tilt-control-icon-wrapper {
+.site-control-icon-wrapper {
   display: block;
   width: 1.75rem;
   height: 1.75rem;
   aspect-ratio: 1;
 }
 
-.tilt-control-icon {
+.site-control-icon {
   width: 100%;
   height: 100%;
   padding: 2px;

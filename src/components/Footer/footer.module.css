@@ -8,7 +8,7 @@
   flex-wrap: nowrap;
   justify-content: end;
   align-items: center;
-  height: 3.5rem;
+  min-height: 3.5rem;
   width: 100%;
   padding-block: 10px;
   padding-inline: 10px;
@@ -54,15 +54,4 @@
   align-items: center;
   align-self: end;
   gap: 0.5rem;
-}
-
-.footer-button-wrapper {
-  position: relative;
-  height: 100%;
-}
-
-.footer-button {
-  position: absolute;
-  bottom: 0;
-  right: 0;
 }
