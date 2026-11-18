@@ -73,7 +73,7 @@
   gap: 1rem;
   padding-block: 1rem;
   padding-inline: 2.5rem;
-  border-width: 2px;
+  border-width: 3px;
   border-color: var(--color-white);
   border-style: solid;
   border-radius: 16px;
@@ -91,6 +91,15 @@
   align-items: flex-start;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.landing-site-settings-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  user-select: none;
 }
 
 .landing-triangle-edge-container {

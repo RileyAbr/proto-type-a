@@ -27,4 +27,63 @@
     border-color: var(--color-purple);
     outline-color: var(--color-purple);
   }
+
+  &[type='checkbox'] {
+    appearance: none;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-color: var(--color-yellow);
+      outline-style: dashed;
+      outline-offset: 2px;
+      outline-width: 2px;
+    }
+
+    &::before {
+      grid-area: 1/1;
+      content: '';
+      width: 0.75rem;
+      height: 0.75rem;
+      aspect-ratio: 1;
+      background-color: var(--color-purple);
+      border-radius: 2px;
+      transform: scale(0);
+      transform-origin: center;
+      z-index: 2;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-property: transform;
+        transition-timing-function: cubic-bezier(0.61, 1, 0.87, 1);
+        transition-duration: 75ms;
+      }
+    }
+
+    &::after {
+      grid-area: 1/1;
+      content: '';
+      width: 1rem;
+      height: 1rem;
+      background-color: var(--color-background);
+      border-radius: 2px;
+      outline: solid var(--color-foreground) 0.2rem;
+      z-index: 1;
+    }
+
+    &:checked {
+      &::before {
+        transform: scale(1);
+      }
+    }
+  }
 }

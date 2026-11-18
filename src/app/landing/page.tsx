@@ -34,15 +34,15 @@ export default function LandingPage() {
             </Heading2>
 
             <div className={styles['landing-site-settings-menu']}>
-              <Label>
+              <Label className={styles['landing-site-settings-label']}>
                 <Input type="checkbox" /> Disable Sound Effects
               </Label>
 
-              <Label>
+              <Label className={styles['landing-site-settings-label']}>
                 <Input type="checkbox" /> Disable Music
               </Label>
 
-              <Label>
+              <Label className={styles['landing-site-settings-label']}>
                 <Input type="checkbox" /> Prefer Reduced Motion
               </Label>
             </div>
