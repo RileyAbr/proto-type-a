@@ -1,6 +1,5 @@
 'use client'
 
-import { useLocalStorage } from '@/hooks/useLocalStorage'
 import React from 'react'
 
 // Temporarily disabled
@@ -14,7 +13,7 @@ export function Tilt({
   maxAngleY?: number
 }) {
   // Assignment and prefers-reduced-motion handled in the <TiltControl/> component
-  const [enableTiltSetting] = useLocalStorage('enable-tilt', true)
+  //   const [enableTiltSetting] = useLocalStorage('enable-tilt', true)
 
   return (
     <>{children}</>

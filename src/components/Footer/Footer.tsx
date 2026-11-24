@@ -1,8 +1,8 @@
-import { TiltControl } from '@/components/site-controls/TiltControl/TiltControl'
 import { cacheLife } from 'next/cache'
 import styles from './footer.module.css'
 import { SoundEffectsControl } from '@/components/site-controls/SoundEffectsControl/SoundEffectsControl'
 import { MusicControl } from '@/components/site-controls/MusicControl/MusicControl'
+import { MovingBackgroundControl } from '@/components/site-controls/MovingBackgroundControl/MovingBackgroundControl'
 
 async function getCurrentYear() {
   'use cache'
@@ -18,7 +18,9 @@ export async function Footer() {
 
         <MusicControl />
 
-        <TiltControl />
+        <MovingBackgroundControl />
+
+        {/* <TiltControl /> */}
       </div>
 
       {/* <div>&#169; {await getCurrentYear()} Riley Abrahamson</div> */}

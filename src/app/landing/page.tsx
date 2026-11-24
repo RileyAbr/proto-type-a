@@ -4,6 +4,7 @@ import styles from './landing.module.css'
 import { Label } from '@/components/ui/Label/Label'
 import { Input } from '@/components/ui/Input/Input'
 import { Heading2 } from '@/components/Typography/Typography'
+import { LandingMovingBackgroundControl } from '@/components/site-controls/MovingBackgroundControl/MovingBackgroundControl'
 
 export default function LandingPage() {
   return (
@@ -43,7 +44,7 @@ export default function LandingPage() {
               </Label>
 
               <Label className={styles['landing-site-settings-label']}>
-                <Input type="checkbox" /> Prefer Reduced Motion
+                <LandingMovingBackgroundControl /> Disable Moving Background
               </Label>
             </div>
 
