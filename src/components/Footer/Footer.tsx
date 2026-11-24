@@ -3,6 +3,7 @@ import styles from './footer.module.css'
 import { SoundEffectsControl } from '@/components/site-controls/SoundEffectsControl/SoundEffectsControl'
 import { MusicControl } from '@/components/site-controls/MusicControl/MusicControl'
 import { MovingBackgroundControl } from '@/components/site-controls/MovingBackgroundControl/MovingBackgroundControl'
+import { MusicPlayer } from '@/components/MusicPlayer/MusicPlayer'
 
 async function getCurrentYear() {
   'use cache'
@@ -17,6 +18,7 @@ export async function Footer() {
         <SoundEffectsControl />
 
         <MusicControl />
+        <MusicPlayer />
 
         <MovingBackgroundControl />
 
