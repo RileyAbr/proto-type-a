@@ -36,8 +36,8 @@ const socialLinks = {
   },
   linkedIn: {
     name: 'LinkedIn',
-    username: 'rlyabr',
-    href: 'https://www.linkedin.com/in/rlyabr',
+    username: 'Riley Abrahamson',
+    href: 'https://www.linkedin.com/in/rileyabr',
     icon: LinkedInIcon,
     color: '#0077B5',
   },
