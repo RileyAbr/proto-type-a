@@ -10,6 +10,7 @@ export function MusicPlayer() {
   const [play, { stop }] = useSound('/music/menu-1-melee.mp3', {
     soundEnabled: enableMusic,
     volume: volumeLevel,
+    onend: () => play(),
   })
 
   useEffect(() => {
