@@ -1,0 +1,33 @@
+@keyframes landing-triangle-edge-slide-out {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(
+      calc(-100% + var(--header-min-height) + var(--triangle-edge-height) / 2)
+    );
+  }
+}
+
+@keyframes header-triangle-pop-in {
+  0%,
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(header-triangle-edge) {
+  animation-name: landing-triangle-edge-slide-out;
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.89, -0.4, 0.19, 1.01);
+}
+
+::view-transition-new(header-triangle-edge) {
+  animation-duration: 600ms;
+  animation-name: header-triangle-pop-in;
+  animation-timing-function: step-end;
+  animation-fill-mode: both;
+}

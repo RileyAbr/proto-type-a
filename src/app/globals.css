@@ -1,3 +1,5 @@
+@import url(./view-transitions.css);
+
 :root {
   /* Loaded in root Layout */
   /* --font-titillium-web */
@@ -36,6 +38,9 @@
 
   --soft-box-shadow: 2px 1px 3px 0 rgba(0, 0, 0, 0.5),
     2px 1px 2px -1px rgba(0, 0, 0, 0.5);
+
+  --header-min-height: 56px;
+  --triangle-edge-height: 60px;
 }
 
 * {

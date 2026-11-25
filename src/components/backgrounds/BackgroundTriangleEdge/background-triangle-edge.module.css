@@ -3,11 +3,10 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 56px;
+  height: var(--header-min-height);
   background-color: var(--color-black);
 
   &::after {
-    --triangle-height: 60px;
     content: '';
     position: absolute;
     right: 0;
@@ -15,8 +14,8 @@
     top: 100%;
     z-index: 10;
     display: block;
-    height: var(--triangle-height);
-    background-size: var(--triangle-height) 100%;
+    height: var(--triangle-edge-height);
+    background-size: var(--triangle-edge-height) 100%;
     background-image: linear-gradient(
         135deg,
         var(--color-black) 25%,

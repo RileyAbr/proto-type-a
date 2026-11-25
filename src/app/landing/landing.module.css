@@ -5,7 +5,16 @@
   flex-wrap: nowrap;
   width: 100%;
   min-height: 99dvh;
-  padding: 6px;
+
+  /* Used to cover blank space during view transition */
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    width: 100%;
+    height: 10dvh;
+    background-color: var(--color-black);
+  }
 }
 
 .landing-background {
@@ -16,11 +25,6 @@
   justify-content: center;
   background-color: var(--color-black);
   color: var(--color-white);
-
-  /* transform: translate(0px, calc(-100% + 56px + 30px));
-  @media (prefers-reduced-motion: no-preference) {
-    transition: transform 400ms cubic-bezier(0.87, 0.05, 0.27, 1.02);
-  } */
 }
 
 .landing-content {

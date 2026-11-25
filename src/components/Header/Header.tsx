@@ -3,6 +3,7 @@ import { NavLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
 import { MobileHamburgerMenu } from '@/components/MobileHamburgerMenu/MobileHamburgerMenu'
 import { RileyLogo } from '@/components/RileyLogo'
+import { ViewTransition } from 'react'
 import styles from './header.module.css'
 
 export const navbarLinks = [
@@ -17,7 +18,9 @@ export const navbarLinks = [
 function Header() {
   return (
     <header id="header" className={styles['header']}>
-      <BackgroundTriangleEdge />
+      <ViewTransition name={'header-triangle-edge'}>
+        <BackgroundTriangleEdge />
+      </ViewTransition>
 
       <nav aria-label="Main" className={styles['header-nav']}>
         <ul className={styles['header-nav-link-list']}>
