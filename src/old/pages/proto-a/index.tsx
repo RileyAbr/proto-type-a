@@ -4,7 +4,7 @@ import {
   NavPreviewLayout,
 } from '@/components/old/Layout'
 import { NavItem } from '@/components/old/Nav'
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 import Head from 'next/head'
 import { useState } from 'react'
 

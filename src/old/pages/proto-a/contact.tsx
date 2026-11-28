@@ -1,4 +1,4 @@
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 
 const ContactSocialLink = ({
   href,

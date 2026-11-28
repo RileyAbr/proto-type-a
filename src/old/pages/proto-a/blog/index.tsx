@@ -5,7 +5,7 @@ import {
 import { NavItem } from '@/components/old/Nav'
 import type { BlogPostListItem } from '@/lib/blogPosts'
 import { getAllPostsListItems } from '@/lib/blogPosts'
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 import type { InferGetStaticPropsType } from 'next'
 import { GetStaticProps } from 'next'
 import Head from 'next/head'

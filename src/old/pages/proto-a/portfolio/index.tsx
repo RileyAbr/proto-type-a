@@ -8,7 +8,7 @@ import {
   ProjectListItem,
   getAllProjectListItems,
 } from '@/lib/portfolioProjects'
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 import type { GetStaticProps, InferGetStaticPropsType } from 'next'
 import Head from 'next/head'
 import { useState } from 'react'

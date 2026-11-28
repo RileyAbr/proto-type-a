@@ -1,5 +1,5 @@
 import { BlogPost, getAllPosts, getPost } from '@/lib/blogPosts'
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 import type { InferGetStaticPropsType } from 'next'
 import { GetStaticPaths, GetStaticProps } from 'next'
 import Head from 'next/head'

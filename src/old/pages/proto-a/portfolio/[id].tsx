@@ -1,5 +1,5 @@
 import { getAllProjects, getProject, Project } from '@/lib/portfolioProjects'
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next'
 import { ParsedUrlQuery } from 'querystring'

@@ -1,6 +1,6 @@
 import { StyledSection } from '@/components/old/Layout'
 import { Position, getAllPositionsData } from '@/lib/resumePositions'
-import { NextPageExtended } from '@/pages/_app'
+import { NextPageExtended } from '@/old/pages/_app'
 import { typography } from '@/styles/typography'
 import { GetStaticProps, InferGetStaticPropsType } from 'next'
 
