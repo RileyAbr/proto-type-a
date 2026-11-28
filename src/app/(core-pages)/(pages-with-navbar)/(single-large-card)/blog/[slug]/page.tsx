@@ -2,9 +2,28 @@ import { DateComponent } from '@/components/Date/Date'
 import { MarkdownComponentLibrary } from '@/components/markdown-components/MarkdownComponentLibrary'
 import { Heading1 } from '@/components/Typography/Typography'
 import { getAllPostsSlugs, getPost } from '@/lib/blogPosts'
+import { Metadata, ResolvingMetadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import Image from 'next/image'
 import styles from './blog.module.css'
+
+type BlogPostPageProps = {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata(
+  { params }: BlogPostPageProps,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const slug = (await params).slug
+  // fetch post information
+  const post = await getPost(slug)
+
+  return {
+    title: post.title,
+    description: post.abstract,
+  }
+}
 
 export async function generateStaticParams() {
   const allPostsSlugs = await getAllPostsSlugs()
@@ -12,11 +31,7 @@ export async function generateStaticParams() {
   return allPostsSlugs
 }
 
-export default async function BlogPost({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function BlogPost({ params }: BlogPostPageProps) {
   const { slug } = await params
 
   const post = await getPost(slug)

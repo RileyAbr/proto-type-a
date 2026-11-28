@@ -1,5 +1,6 @@
 import { BorderBackground } from '@/components/backgrounds/BorderBackground/BorderBackground'
 import { TileBackground } from '@/components/backgrounds/TileBackground/TileBackground'
+import { Metadata } from 'next'
 import { Dosis, Titillium_Web } from 'next/font/google'
 import './globals.css'
 import './reset.css'
@@ -15,6 +16,15 @@ const titilliumWeb = Titillium_Web({
   style: ['normal', 'italic'],
   display: 'swap',
 })
+
+export const metadata: Metadata = {
+  title: {
+    template: '%s - Riley Abrahamson',
+    default: 'Riley Abrahamson',
+  },
+  description:
+    'Personal site-blog-portfolio-thing of Riley Abrahamson, internet dork trying his best.',
+}
 
 export default function RootLayout({
   children,
