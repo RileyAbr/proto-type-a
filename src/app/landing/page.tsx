@@ -4,8 +4,15 @@ import { BackgroundTriangleEdge } from '@/components/backgrounds/BackgroundTrian
 import { LandingMovingBackgroundControl } from '@/components/site-controls/MovingBackgroundControl/MovingBackgroundControl'
 import { Input } from '@/components/ui/Input/Input'
 import { Label } from '@/components/ui/Label/Label'
+import { Metadata } from 'next'
 import { ViewTransition } from 'react'
 import styles from './landing.module.css'
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Welcome to Riley Abrahamson's Website!",
+  },
+}
 
 export default function LandingPage() {
   return (

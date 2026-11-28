@@ -1,4 +1,9 @@
 import { ArticleList } from '@/components/ArticleList/ArticleList'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Bits',
+}
 
 export default async function Bits() {
   return (

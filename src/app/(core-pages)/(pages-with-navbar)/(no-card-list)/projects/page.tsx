@@ -3,9 +3,14 @@ import { DateComponent } from '@/components/Date/Date'
 import { Tags } from '@/components/Tags/Tags'
 import { Heading2, Paragraph } from '@/components/Typography/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
+import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import styles from './projects.module.css'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+}
 
 export default async function Projects() {
   const allProjectsData = await getAllProjectListItems()

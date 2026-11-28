@@ -6,9 +6,28 @@ import { MarkdownComponentLibrary } from '@/components/markdown-components/Markd
 import { Tags } from '@/components/Tags/Tags'
 import { Heading1 } from '@/components/Typography/Typography'
 import { getAllProjectsSlugs, getProject } from '@/lib/portfolioProjects'
+import { Metadata, ResolvingMetadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import Image from 'next/image'
 import styles from './project.module.css'
+
+type ProjectPageProps = {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata(
+  { params }: ProjectPageProps,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const slug = (await params).slug
+  // fetch post information
+  const project = await getProject(slug)
+
+  return {
+    title: project.title,
+    description: project.description,
+  }
+}
 
 export async function generateStaticParams() {
   const allProjectsSlugs = await getAllProjectsSlugs()
@@ -16,11 +35,7 @@ export async function generateStaticParams() {
   return allProjectsSlugs
 }
 
-export default async function Project({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function Project({ params }: ProjectPageProps) {
   const { slug } = await params
 
   const project = await getProject(slug)

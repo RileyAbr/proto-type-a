@@ -3,8 +3,13 @@ import { DateComponent } from '@/components/Date/Date'
 import { Link } from '@/components/Link'
 import { Heading2, Paragraph } from '@/components/Typography/Typography'
 import { getAllPostsListItems } from '@/lib/blogPosts'
+import { Metadata } from 'next'
 import Image from 'next/image'
 import styles from './blogs.module.css'
+
+export const metadata: Metadata = {
+  title: 'Blog',
+}
 
 export default async function Blog() {
   const allBlogPostsData = await getAllPostsListItems()

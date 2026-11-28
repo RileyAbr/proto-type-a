@@ -6,7 +6,12 @@ import { Label } from '@/components/ui/Label/Label'
 import { Select, SelectOption } from '@/components/ui/Select/Select'
 import { TextArea } from '@/components/ui/TextArea/TextArea'
 import { contactSocialLinks } from '@/lib/social-links'
+import { Metadata } from 'next'
 import styles from './contact.module.css'
+
+export const metadata: Metadata = {
+  title: 'Contact Me',
+}
 
 export default async function Contact() {
   return (
