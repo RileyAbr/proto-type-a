@@ -1,9 +1,9 @@
+import { MusicPlayer } from '@/components/MusicPlayer/MusicPlayer'
+import { MovingBackgroundControl } from '@/components/site-controls/MovingBackgroundControl/MovingBackgroundControl'
+import { MusicControl } from '@/components/site-controls/MusicControl/MusicControl'
+import { SoundEffectsControl } from '@/components/site-controls/SoundEffectsControl/SoundEffectsControl'
 import { cacheLife } from 'next/cache'
 import styles from './footer.module.css'
-import { SoundEffectsControl } from '@/components/site-controls/SoundEffectsControl/SoundEffectsControl'
-import { MusicControl } from '@/components/site-controls/MusicControl/MusicControl'
-import { MovingBackgroundControl } from '@/components/site-controls/MovingBackgroundControl/MovingBackgroundControl'
-import { MusicPlayer } from '@/components/MusicPlayer/MusicPlayer'
 
 async function getCurrentYear() {
   'use cache'
@@ -14,11 +14,14 @@ async function getCurrentYear() {
 export async function Footer() {
   return (
     <footer id="footer" className={styles['footer']}>
+      <div className={styles['footer-music-row']}>
+        <MusicPlayer />
+      </div>
+
       <div className={styles['footer-buttons-row']}>
         <SoundEffectsControl />
 
         <MusicControl />
-        <MusicPlayer />
 
         <MovingBackgroundControl />
 
