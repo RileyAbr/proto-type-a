@@ -36,8 +36,11 @@
   0% {
     transform: translateX(0%);
   }
-  25% {
+  10% {
     transform: translateX(0%);
+  }
+  90% {
+    transform: translateX(-100%);
   }
   100% {
     transform: translateX(-100%);
@@ -51,7 +54,7 @@
   padding-right: 3.5rem;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation-duration: 23000ms;
+    animation-duration: 22000ms;
     animation-iteration-count: infinite;
     animation-name: music-player-marquee-item;
     animation-timing-function: linear;
