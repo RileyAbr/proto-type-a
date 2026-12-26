@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'About',
 }
 
-export default async function Home() {
+export default async function AboutPage() {
   const aboutData = await getAboutData()
   const { description } = aboutData
 
