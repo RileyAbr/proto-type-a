@@ -2,7 +2,7 @@
   position: fixed;
   top: 11%;
   left: 3.5%;
-  z-index: 10;
+  z-index: 4;
 
   @media (width >= 48rem /* --screen-md */) {
     top: 80;
@@ -13,6 +13,11 @@
     top: 110;
     left: 13%;
   }
+}
+
+.back-button-container-placeholder {
+  top: -50%;
+  z-index: 1 !important;
 }
 
 @keyframes lazy-float {

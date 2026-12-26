@@ -39,6 +39,8 @@
   --soft-box-shadow: 2px 1px 3px 0 rgba(0, 0, 0, 0.5),
     2px 1px 2px -1px rgba(0, 0, 0, 0.5);
 
+  --site-inset-border-width: 6px;
+
   --header-min-height: 56px;
   --triangle-edge-height: 60px;
 }

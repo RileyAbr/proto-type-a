@@ -7,7 +7,7 @@ export default function SingleLargeCardLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className={`${styles['single-card-wrapper']}`}>
+    <div className={styles['single-card-wrapper']}>
       <Tilt>
         <div className={`${styles['single-card']} card-double-border`}>
           <div

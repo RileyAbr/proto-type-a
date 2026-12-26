@@ -1,4 +1,4 @@
-import { BackgroundTriangleEdge } from '@/components/backgrounds/BackgroundTriangleEdge/BackgroundTriangleEdge'
+import { HeaderBackgroundTriangleEdge } from '@/components/backgrounds/BackgroundTriangleEdge/BackgroundTriangleEdge'
 import { NavLink } from '@/components/HeaderNavbarLink'
 import { Link } from '@/components/Link'
 import { MobileHamburgerMenu } from '@/components/MobileHamburgerMenu/MobileHamburgerMenu'
@@ -17,43 +17,43 @@ export const navbarLinks = [
 
 function Header() {
   return (
-    <header id="header" className={styles['header']}>
-      <ViewTransition name={'header-triangle-edge'}>
-        <BackgroundTriangleEdge />
-      </ViewTransition>
+    <ViewTransition name="header-static" default="header-static">
+      <header id="header" className={styles['header']}>
+        <HeaderBackgroundTriangleEdge />
 
-      <nav aria-label="Main" className={styles['header-nav']}>
-        <ul className={styles['header-nav-link-list']}>
-          <li>
-            <Link
-              href="/"
-              className={`${styles['header-nav-link']} ${styles['header-nav-logo-link']} focus-visible-outline`}
-            >
-              <RileyLogo />
-            </Link>
-          </li>
-
-          {navbarLinks.map(link => (
-            <li key={link.name}>
-              <NavLink href={link.href} className={styles['header-nav-link']}>
-                {link.name}
-              </NavLink>
+        <nav aria-label="Main" className={styles['header-nav']}>
+          <ul className={styles['header-nav-link-list']}>
+            <li>
+              <Link
+                href="/"
+                className={`${styles['header-nav-link']} ${styles['header-nav-logo-link']} focus-visible-outline`}
+              >
+                <RileyLogo />
+              </Link>
             </li>
-          ))}
-        </ul>
-      </nav>
 
-      <div className={styles['header-nav-hamburger']}>
-        <Link
-          href="/"
-          className={`${styles['header-nav-link']} ${styles['header-nav-logo-link']} focus-visible-outline`}
-        >
-          <RileyLogo />
-        </Link>
+            {navbarLinks.map(link => (
+              <li key={link.name}>
+                <NavLink href={link.href} className={styles['header-nav-link']}>
+                  {link.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <MobileHamburgerMenu />
-      </div>
-    </header>
+        <div className={styles['header-nav-hamburger']}>
+          <Link
+            href="/"
+            className={`${styles['header-nav-link']} ${styles['header-nav-logo-link']} focus-visible-outline`}
+          >
+            <RileyLogo />
+          </Link>
+
+          <MobileHamburgerMenu />
+        </div>
+      </header>
+    </ViewTransition>
   )
 }
 

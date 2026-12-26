@@ -1,3 +1,4 @@
+import { FloatingBackButtonPlaceholder } from '@/components/FloatingBackButton/FloatingBackButton'
 import { WaveIcon } from '@/components/icons/WaveIcon'
 import { Link } from '@/components/Link'
 import { RileyLogo } from '@/components/RileyLogo'
@@ -66,41 +67,47 @@ const homeSocialLinkTiles: SocialLink[] = [
 
 export default function Home() {
   return (
-    <div className={styles['home']}>
-      <div className={styles['home-center']}>
-        <Tilt maxAngleX={3} maxAngleY={3}>
-          <div className={styles['home-nav-link-list']}>
-            <div className={styles['home-logo']}>
-              <RileyLogo />
+    <>
+      <FloatingBackButtonPlaceholder />
+
+      <div className={styles['home']}>
+        <div className={styles['home-center']}>
+          <Tilt maxAngleX={3} maxAngleY={3}>
+            <div className={styles['home-nav-link-list']}>
+              <div className={styles['home-logo']}>
+                <RileyLogo />
+              </div>
+
+              <nav id="home-page" className={styles['home-nav']}>
+                <div className={styles['home-page-link-wrapper']}>
+                  {homePageLinks.map(link => (
+                    <HomePageLink key={link.name} href={link.href}>
+                      {link.name}
+                    </HomePageLink>
+                  ))}
+                </div>
+
+                <div className={styles['home-social-link-wrapper']}>
+                  {homeSocialLinkTiles.map(link => (
+                    <HomeSocialLink
+                      key={link.name}
+                      href={link.href}
+                      brandColor={link.color}
+                    >
+                      <span>{link.name}</span>{' '}
+                      <div className={styles['home-social-link-icon-wrapper']}>
+                        <link.icon
+                          className={styles['home-social-link-icon']}
+                        />
+                      </div>
+                    </HomeSocialLink>
+                  ))}
+                </div>
+              </nav>
             </div>
-
-            <nav id="home-page" className={styles['home-nav']}>
-              <div className={styles['home-page-link-wrapper']}>
-                {homePageLinks.map(link => (
-                  <HomePageLink key={link.name} href={link.href}>
-                    {link.name}
-                  </HomePageLink>
-                ))}
-              </div>
-
-              <div className={styles['home-social-link-wrapper']}>
-                {homeSocialLinkTiles.map(link => (
-                  <HomeSocialLink
-                    key={link.name}
-                    href={link.href}
-                    brandColor={link.color}
-                  >
-                    <span>{link.name}</span>{' '}
-                    <div className={styles['home-social-link-icon-wrapper']}>
-                      <link.icon className={styles['home-social-link-icon']} />
-                    </div>
-                  </HomeSocialLink>
-                ))}
-              </div>
-            </nav>
-          </div>
-        </Tilt>
+          </Tilt>
+        </div>
       </div>
-    </div>
+    </>
   )
 }

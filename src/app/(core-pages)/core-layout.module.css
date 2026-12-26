@@ -11,6 +11,6 @@
 .main {
   flex: 1;
   height: 100%;
-  padding: 6px;
+  padding: var(--site-inset-border-width);
   overflow: hidden;
 }
