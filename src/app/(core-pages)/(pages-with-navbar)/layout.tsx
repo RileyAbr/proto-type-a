@@ -1,5 +1,4 @@
 import { FloatingBackButton } from '@/components/FloatingBackButton/FloatingBackButton'
-import { ViewTransition } from 'react'
 import styles from './navbar-page.module.css'
 
 export default function NavbarLayout({
@@ -8,12 +7,12 @@ export default function NavbarLayout({
   children: React.ReactNode
 }) {
   return (
-    <ViewTransition>
-      <div className={styles['navbar-page-content']}>
-        <FloatingBackButton />
+    // <ViewTransition>
+    <div className={styles['navbar-page-content']}>
+      <FloatingBackButton />
 
-        {children}
-      </div>
-    </ViewTransition>
+      {children}
+    </div>
+    // </ViewTransition>
   )
 }
