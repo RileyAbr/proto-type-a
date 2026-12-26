@@ -1,10 +1,13 @@
 import NextLink from 'next/link'
 
-function Link({ ...props }: React.ComponentProps<typeof NextLink>) {
+function Link({
+  transitionTypes,
+  ...props
+}: React.ComponentProps<typeof NextLink>) {
   const externalRegEx = /^http/
 
   if (!externalRegEx.test(props.href.toString())) {
-    return <NextLink {...props} />
+    return <NextLink transitionTypes={transitionTypes} {...props} />
   } else {
     return (
       <a

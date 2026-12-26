@@ -1,12 +1,12 @@
-@keyframes landing-triangle-edge-slide-out {
-  from {
-    transform: translateY(0%);
-  }
-  /* to {
+/* to {
     transform: translateY(
       calc(-100% + var(--header-min-height) + var(--triangle-edge-height) / 2)
     );
   } */
+@keyframes landing-triangle-edge-slide-out {
+  from {
+    transform: translateY(0%);
+  }
 }
 
 @keyframes header-triangle-pop-in {
@@ -57,13 +57,13 @@
   10% {
   }
   100% {
-    transform: translate(0%, -200%);
+    transform: translate(0%, -220%);
   }
 }
 
 @keyframes floating-back-button-spin-animation-down {
   0% {
-    transform: translate(0%, -200%);
+    transform: translate(0%, -220%);
     z-index: 1;
   }
   90% {
@@ -75,16 +75,21 @@
   }
 }
 
-::view-transition-group(floating-back-button-spin) {
+::view-transition-group(.floating-back-button-spin-up),
+::view-transition-group(.floating-back-button-spin-down) {
   animation-duration: 600ms;
 }
 
-::view-transition-old(floating-back-button-spin) {
+::view-transition-old(.floating-back-button-spin-up) {
   animation-name: floating-back-button-spin-animation-up;
-  animation-fill-mode: both;
+}
+::view-transition-new(.floating-back-button-spin-up) {
+  animation-name: floating-back-button-spin-animation-up;
 }
 
-::view-transition-new(floating-back-button-spin) {
+::view-transition-old(.floating-back-button-spin-down) {
   animation-name: floating-back-button-spin-animation-down;
-  animation-fill-mode: both;
+}
+::view-transition-new(.floating-back-button-spin-down) {
+  animation-name: floating-back-button-spin-animation-down;
 }

@@ -16,7 +16,7 @@
 }
 
 .back-button-container-placeholder {
-  top: -50%;
+  transform: translate(0%, -220%);
   z-index: 1 !important;
 }
 
@@ -111,4 +111,8 @@
   &:active {
     scale: 0.9;
   }
+}
+
+.back-button-placeholder {
+  animation-name: none;
 }

@@ -31,11 +31,19 @@ export function FloatingBackButton() {
     //   </button>
 
     //   {show && (
-    <ViewTransition name="floating-back-button-spin">
+    <ViewTransition
+      name="floating-back-button-spin"
+      share={{
+        'nav-forward': 'floating-back-button-spin-down',
+        'nav-back': 'floating-back-button-spin-up',
+        default: 'auto',
+      }}
+    >
       <div className={styles['back-button-container']}>
         <Link
           href={previousPath}
           className={`${styles['back-button']} active-click-shake focus-visible-outline`}
+          transitionTypes={['nav-back']}
         >
           <span className={styles['back-button-arrow']}>👈</span> Back
         </Link>
@@ -51,12 +59,23 @@ export function FloatingBackButton() {
  */
 export function FloatingBackButtonPlaceholder() {
   return (
-    <ViewTransition name="floating-back-button-spin">
+    <ViewTransition
+      name="floating-back-button-spin"
+      share={{
+        'nav-forward': 'floating-back-button-spin-down',
+        'nav-back': 'floating-back-button-spin-up',
+        default: 'auto',
+      }}
+    >
       <div
         className={`${styles['back-button-container']} ${styles['back-button-container-placeholder']}`}
         aria-hidden="true"
       >
-        <div className={styles['back-button']}></div>
+        <div
+          className={`${styles['back-button']} ${styles['back-button-placeholder']}`}
+        >
+          <span className={styles['back-button-arrow']}>👈</span> Back
+        </div>
       </div>
     </ViewTransition>
   )
