@@ -68,6 +68,10 @@ html {
   color: var(--color-white);
 }
 
+::view-transition {
+  pointer-events: none;
+}
+
 /* Don't default headings to bold */
 h1,
 h2,
