@@ -18,6 +18,7 @@ function HomePageLink({
     <Link
       href={href}
       className={`${styles['home-link']} card-double-border focus-visible-outline active-click-shake`}
+      transitionTypes={['nav-forward']}
     >
       <div
         className={`${styles['home-link-content']} ${styles['home-page-link-content']} card-double-border-content`}
@@ -42,6 +43,7 @@ function HomeSocialLink({
       href={href}
       style={{ '--brand-color': brandColor } as CSSProperties}
       className={`${styles['home-link']} ${styles['home-social-link']} card-double-border focus-visible-outline active-click-shake`}
+      transitionTypes={['nav-forward']}
     >
       <div
         className={`${styles['home-link-content']} ${styles['home-social-link-content']} card-double-border-content`}

@@ -27,7 +27,6 @@
     animation-duration: 600ms;
   }
 }
-
 ::view-transition-new(header-triangle-edge) {
   animation-name: header-triangle-pop-in;
   animation-timing-function: step-end;
@@ -53,31 +52,71 @@
 @keyframes floating-back-button-spin-animation-up {
   0% {
     transform: translate(0%, 0%);
-  }
-  10% {
+    rotate: 0deg;
   }
   100% {
     transform: translate(0%, -220%);
+    rotate: -920deg;
   }
 }
 
 @keyframes floating-back-button-spin-animation-down {
   0% {
     transform: translate(0%, -220%);
-    z-index: 1;
+    rotate: -400deg;
   }
-  90% {
-    z-index: 1;
+  95% {
+    rotate: 0deg;
   }
   100% {
     transform: translate(0%, 0%);
-    z-index: 1;
   }
 }
 
-::view-transition-group(.floating-back-button-spin-up),
+::view-transition-group(.floating-back-button-spin-up) {
+  /* 
+    https://easingwizard.com/
+    https://easingwizard.com/#0a4r0t3.5u75v500x1y12z
+    Overshoot - In
+    Mass: 3.5
+    Damping: 75
+    Accuracy: 2
+    */
+  animation-timing-function: linear(
+    0,
+    -0.048 16.6%,
+    -0.301 50.4%,
+    -0.311 59%,
+    -0.265 66.6%,
+    -0.118 75.8%,
+    0.141 84.4%,
+    1
+  );
+  animation-duration: 1000ms;
+  animation-fill-mode: forwards;
+}
+
 ::view-transition-group(.floating-back-button-spin-down) {
-  animation-duration: 600ms;
+  /* 
+    https://easingwizard.com/
+    https://easingwizard.com/#0a4t3.5u75v500x1y11B
+    Overshoot - Out
+    Mass: 3.5
+    Damping: 75
+    Accuracy: 2
+    */
+  animation-timing-function: linear(
+    0,
+    0.93 14.2%,
+    1.196 22%,
+    1.343 30.6%,
+    1.378 37%,
+    1.364 44.4%,
+    1.059 79%,
+    1
+  );
+  animation-duration: 1200ms;
+  animation-fill-mode: forwards;
 }
 
 ::view-transition-old(.floating-back-button-spin-up) {

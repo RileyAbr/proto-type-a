@@ -2,13 +2,11 @@
 
 import { Link } from '@/components/Link'
 import { usePathname } from 'next/navigation'
-import { useState, ViewTransition } from 'react'
+import { ViewTransition } from 'react'
 import styles from './floating-back-button.module.css'
 
 export function FloatingBackButton() {
   const pathName = usePathname()
-
-  const [show, setShow] = useState(false)
 
   const previousPath = pathName
     ? pathName.split('/').at(-2) !== undefined &&
@@ -18,26 +16,14 @@ export function FloatingBackButton() {
     : '/'
 
   return (
-    // <>
-    //   <button
-    //     style={{ position: 'absolute', top: '20vh', left: '20vw' }}
-    //     onClick={() => {
-    //       startTransition(() => {
-    //         setShow(!show)
-    //       })
-    //     }}
-    //   >
-    //     Show
-    //   </button>
-
-    //   {show && (
     <ViewTransition
       name="floating-back-button-spin"
       share={{
         'nav-forward': 'floating-back-button-spin-down',
         'nav-back': 'floating-back-button-spin-up',
-        default: 'auto',
+        default: 'none',
       }}
+      default="none"
     >
       <div className={styles['back-button-container']}>
         <Link
@@ -49,8 +35,6 @@ export function FloatingBackButton() {
         </Link>
       </div>
     </ViewTransition>
-    //   )}
-    // </>
   )
 }
 
@@ -64,12 +48,13 @@ export function FloatingBackButtonPlaceholder() {
       share={{
         'nav-forward': 'floating-back-button-spin-down',
         'nav-back': 'floating-back-button-spin-up',
-        default: 'auto',
+        default: 'none',
       }}
+      default="none"
     >
       <div
-        className={`${styles['back-button-container']} ${styles['back-button-container-placeholder']}`}
         aria-hidden="true"
+        className={`${styles['back-button-container']} ${styles['back-button-container-placeholder']}`}
       >
         <div
           className={`${styles['back-button']} ${styles['back-button-placeholder']}`}
