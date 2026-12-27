@@ -16,6 +16,7 @@ export function NavLink(props: ComponentProps<typeof Link>) {
       {...props}
       aria-current={isActive ? 'page' : undefined}
       className={clsx(props.className, 'focus-visible-outline')}
+      transitionTypes={['nav-forward']}
     />
   )
 }

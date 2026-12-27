@@ -36,6 +36,7 @@ export function MobileHamburgerMenu() {
               <Link
                 href="/"
                 className={`${styles['hamburger-nav-link']} ${styles['hamburger-nav-logo-link']} focus-visible-outline`}
+                transitionTypes={['nav-forward']}
               >
                 <RileyLogo />
               </Link>

@@ -27,6 +27,7 @@ function Header() {
               <Link
                 href="/"
                 className={`${styles['header-nav-link']} ${styles['header-nav-logo-link']} focus-visible-outline`}
+                transitionTypes={['nav-back']}
               >
                 <RileyLogo />
               </Link>
@@ -46,6 +47,7 @@ function Header() {
           <Link
             href="/"
             className={`${styles['header-nav-link']} ${styles['header-nav-logo-link']} focus-visible-outline`}
+            transitionTypes={['nav-back']}
           >
             <RileyLogo />
           </Link>

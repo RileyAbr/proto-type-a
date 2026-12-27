@@ -37,15 +37,15 @@
   }
 }
 
-::view-transition-group(header-static) {
+::view-transition-group(.header-static) {
   animation: none;
   animation-duration: 0 !important;
   z-index: 5;
 }
-::view-transition-old(header-static) {
+::view-transition-old(.header-static) {
   display: none !important;
 }
-::view-transition-new(header-static) {
+::view-transition-new(.header-static) {
   animation: none !important;
 }
 
