@@ -1,6 +1,5 @@
 import { ArticleGrid } from '@/components/ArticleGrid/ArticleGrid'
 import { DateComponent } from '@/components/Date/Date'
-import { Tags } from '@/components/Tags/Tags'
 import { Heading2, Paragraph } from '@/components/Typography/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
 import { Metadata } from 'next'
@@ -61,13 +60,13 @@ export default async function Projects() {
                   {project.teaser ? project.teaser : ''}
                 </Paragraph>
 
-                <Tags
+                {/* <Tags
                   className="card-list-tags"
                   tags={project.tech_used.map(tech => ({
                     key: tech.slug,
                     label: tech.title,
                   }))}
-                />
+                /> */}
               </div>
             </article>
           </Link>

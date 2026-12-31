@@ -19,6 +19,7 @@ const nextConfig = {
     ],
   },
   allowedDevOrigins: ['192.168.50.145'],
+  serverExternalPackages: ['@resvg/resvg-js'],
 }
 
 module.exports = nextConfig
