@@ -18,6 +18,7 @@ export async function generateImageMetadata({
 
   return [
     {
+      id: slug,
       alt: `${post.title} - Riley Abrahamson`,
       contentType: 'image/png',
     },
