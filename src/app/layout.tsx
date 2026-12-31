@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   title: baseMetaTitle,
   description: baseMetaDescription,
   openGraph: {
-    title: baseMetaDescription,
+    title: baseMetaTitle,
     description: baseMetaDescription,
     siteName: 'Riley Abrahamson',
   },
   twitter: {
-    title: baseMetaDescription,
+    title: baseMetaTitle,
     description: baseMetaDescription,
     site: '@RileyAbrahamson',
     card: 'summary_large_image',
