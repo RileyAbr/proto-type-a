@@ -92,8 +92,13 @@
     0.141 84.4%,
     1
   );
-  animation-duration: 1000ms;
+
   animation-fill-mode: forwards;
+  animation-duration: 0ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-duration: 1000ms;
+  }
 }
 
 ::view-transition-group(.floating-back-button-spin-down) {
@@ -115,8 +120,12 @@
     1.059 79%,
     1
   );
-  animation-duration: 1200ms;
   animation-fill-mode: forwards;
+  animation-duration: 0ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-duration: 1200ms;
+  }
 }
 
 ::view-transition-old(.floating-back-button-spin-up) {
