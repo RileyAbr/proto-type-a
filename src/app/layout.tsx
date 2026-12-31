@@ -27,6 +27,7 @@ const baseMetaDescription =
   'Personal site-blog-portfolio-thing of Riley Abrahamson, internet dork trying his best.'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.URL || ''),
   title: baseMetaTitle,
   description: baseMetaDescription,
   openGraph: {
