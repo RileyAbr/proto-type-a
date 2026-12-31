@@ -1,10 +1,14 @@
 import { ogSize } from '@/components/og/BaseOGImage'
-import { LogoOGImage } from '@/components/og/LogoOGImage'
+import { SidebarOGImage } from '@/components/og/SidebarOGImage'
+
+export const alt = 'OG Test - Riley Abrahamson'
 
 export const size = ogSize
 
 export const contentType = 'image/png'
 
 export default async function Image() {
-  return await LogoOGImage()
+  return await SidebarOGImage({
+    title: 'OG Test',
+  })
 }
