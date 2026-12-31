@@ -1,6 +1,7 @@
 import { BorderBackground } from '@/components/backgrounds/BorderBackground/BorderBackground'
 import { TileBackground } from '@/components/backgrounds/TileBackground/TileBackground'
 import { Metadata } from 'next'
+import { TemplateString } from 'next/dist/lib/metadata/types/metadata-types'
 import { Dosis, Titillium_Web } from 'next/font/google'
 import './globals.css'
 import './reset.css'
@@ -17,13 +18,29 @@ const titilliumWeb = Titillium_Web({
   display: 'swap',
 })
 
+const baseMetaTitle: TemplateString = {
+  template: '%s - Riley Abrahamson',
+  default: 'Riley Abrahamson',
+}
+
+const baseMetaDescription =
+  'Personal site-blog-portfolio-thing of Riley Abrahamson, internet dork trying his best.'
+
 export const metadata: Metadata = {
-  title: {
-    template: '%s - Riley Abrahamson',
-    default: 'Riley Abrahamson',
+  metadataBase: new URL(process.env.URL || ''),
+  title: baseMetaTitle,
+  description: baseMetaDescription,
+  openGraph: {
+    title: baseMetaDescription,
+    description: baseMetaDescription,
+    siteName: 'Riley Abrahamson',
   },
-  description:
-    'Personal site-blog-portfolio-thing of Riley Abrahamson, internet dork trying his best.',
+  twitter: {
+    title: baseMetaDescription,
+    description: baseMetaDescription,
+    site: '@RileyAbrahamson',
+    card: 'summary_large_image',
+  },
 }
 
 export default function RootLayout({

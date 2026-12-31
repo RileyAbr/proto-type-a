@@ -2,11 +2,25 @@ import { ogSize } from '@/components/og/BaseOGImage'
 import { SidebarOGImage } from '@/components/og/SidebarOGImage'
 import { getPost } from '@/lib/blogPosts'
 
-export const alt = 'Blog - Riley Abrahamson'
-
 export const size = ogSize
 
 export const contentType = 'image/png'
+
+export async function generateImageMetadata({
+  params,
+}: {
+  params: { slug: string }
+}) {
+  const slug = (await params).slug
+  const post = await getPost(slug)
+
+  return [
+    {
+      alt: `${post.title} - Riley Abrahamson`,
+      contentType: 'image/png',
+    },
+  ]
+}
 
 export default async function Image({
   params,

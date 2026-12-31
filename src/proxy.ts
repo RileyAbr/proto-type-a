@@ -57,6 +57,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico, sitemap.xml, robots.txt (metadata files)
      */
-    '/((?!/landing/enter|api|_next/static|_next/image|.well-known|images|favicon.ico|sitemap.xml|robots.txt).*)',
+    '/((?!/landing/enter|api|_next/static|_next/image|.well-known|images|favicon.ico|sitemap.xml|robots.txt|.*opengraph-image|.*twitter-image).*)',
   ],
 }
