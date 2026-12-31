@@ -2,8 +2,6 @@ import { ogSize } from '@/components/og/BaseOGImage'
 import { SidebarOGImage } from '@/components/og/SidebarOGImage'
 import { getPost } from '@/lib/blogPosts'
 
-export const alt = 'Blog'
-
 export const size = ogSize
 
 export const contentType = 'image/png'
@@ -18,7 +16,7 @@ export async function generateImageMetadata({
 
   return [
     {
-      id: slug,
+      id: 'base',
       alt: `${post.title} - Riley Abrahamson`,
       contentType: 'image/png',
     },
