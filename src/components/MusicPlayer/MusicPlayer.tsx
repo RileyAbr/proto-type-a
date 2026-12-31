@@ -35,11 +35,16 @@ export function MusicPlayer() {
   useEffect(() => {}, [volumeLevel])
 
   return (
-    <div className={styles['music-player-container']}>
+    <div
+      data-music-enabled={enableMusic}
+      className={styles['music-player-container']}
+    >
       <MusicNoteFilledIcon className={styles['music-player-icon']} />
 
       <div className={styles['music-player-marquee']}>
-        <p className={styles['music-player-track']}>
+        <p
+          className={`${styles['music-player-track']} ${enableMusic ? styles['music-player-track-playing'] : ''}`}
+        >
           {currentSong.name}
           <span
             className={styles['music-player-track-divider']}
@@ -50,7 +55,10 @@ export function MusicPlayer() {
           {currentSong.artist}
         </p>
 
-        <p className={styles['music-player-track']} aria-hidden="true">
+        <p
+          className={`${styles['music-player-track']} ${enableMusic ? styles['music-player-track-playing'] : ''}`}
+          aria-hidden="true"
+        >
           {currentSong.name}
           <span
             className={styles['music-player-track-divider']}
