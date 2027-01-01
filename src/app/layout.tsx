@@ -53,6 +53,10 @@ export default function RootLayout({
       lang="en"
       className={`${titilliumWeb.className} ${dosis.variable} ${titilliumWeb.variable}`}
     >
+      <head>
+        <meta name="apple-mobile-web-app-title" content="Riley A" />
+      </head>
+
       <body>
         <TileBackground />
         <BorderBackground />
