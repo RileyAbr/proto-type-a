@@ -1,0 +1,62 @@
+.article-list-card-link {
+  &:hover,
+  &:focus-visible {
+    scale: 1.03;
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+
+  &:hover,
+  &:focus {
+    & .article-list-card-title {
+      text-decoration: underline;
+    }
+  }
+}
+
+.article-list-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  height: auto;
+  padding: 0.75rem;
+
+  @media (width >= 48rem /* --screen-md */) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.article-list-card-figure {
+  flex: 1;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+
+  @media (width >= 48rem /* --screen-md */) {
+    min-height: 0px;
+    align-self: flex-start;
+  }
+
+  @media (width >= 64rem /* --screen-lg */) {
+    min-height: 200px;
+    align-self: stretch;
+  }
+}
+
+.article-list-card-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.article-list-card-meta {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}

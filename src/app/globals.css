@@ -215,28 +215,19 @@ a:focus-visible {
   border-radius: 16px;
   transform-origin: center;
 
-  @media (prefers-reduced-motion: no-preference) {
-    transition-property: translate, scale;
-    transition-duration: 75ms;
-    transition-timing-function: var(--timing-basic-cubic-bezier);
-  }
-
   &:hover,
-  &:focus {
-    translate: 0px 0px 15px;
-
-    & .card-list-item {
-      background-color: var(--color-purple);
-      color: var(--color-white);
-    }
-  }
-
   &:focus-visible {
-    outline-color: var(--color-yellow);
+    scale: 1.03;
   }
 
   &:active {
-    scale: 0.95;
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: scale;
+    transition-duration: 50ms;
+    transition-timing-function: var(--timing-basic-cubic-bezier);
   }
 }
 
@@ -284,17 +275,16 @@ a:focus-visible {
 }
 
 .card-list-item-title {
-  margin-block-end: 0;
+  margin-block-end: 0 !important;
   font-size: 3rem;
   word-break: break-word;
 
   @media (width >= 64rem /* --screen-lg */) {
-    min-height: 2lh; /* two line height */
     font-size: 3.25rem;
   }
 }
 
 .card-list-item-teaser {
   display: block;
-  margin-block-end: 0;
+  margin-block-end: 0 !important;
 }
