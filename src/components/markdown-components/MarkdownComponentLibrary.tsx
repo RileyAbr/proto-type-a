@@ -31,7 +31,7 @@ export const MarkdownComponentLibrary: MDXComponents = {
       <Link
         {...props}
         href={props.href}
-        className={clsx('text-link', props.className)}
+        className={clsx('text-link focus-visible-outline', props.className)}
       />
     )
   },
