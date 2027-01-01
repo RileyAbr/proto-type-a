@@ -44,6 +44,19 @@
 
   --header-min-height: 56px;
   --triangle-edge-height: 60px;
+
+  /* variables to check if the document currently has a scrollbar */
+  timeline-scope: --scroll;
+  animation: --scroll forwards;
+  animation-timeline: --scroll;
+  container-name: --scroll;
+}
+
+@keyframes --scroll {
+  0%,
+  to {
+    --scroll: 1;
+  }
 }
 
 * {
@@ -57,6 +70,7 @@ body {
   color: var(--color-foreground);
 
   -webkit-tap-highlight-color: transparent;
+  scroll-timeline: --scroll y; /* When the document has a scrollbar, you can access that with @container --scroll in child components */
 }
 
 html {
@@ -276,7 +290,7 @@ a:focus-visible {
 
 .card-list-item-title {
   margin-block-end: 0 !important;
-  font-size: 3rem;
+  font-size: 3rem !important;
   word-break: break-word;
 
   @media (width >= 64rem /* --screen-lg */) {

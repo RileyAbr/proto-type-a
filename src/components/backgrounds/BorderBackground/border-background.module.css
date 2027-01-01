@@ -6,3 +6,16 @@
   z-index: 10;
   pointer-events: none;
 }
+
+@container --scroll style(--scroll: 1) {
+  .site-background-border {
+    @media (width >= 64rem /* --screen-lg */) {
+      border-right-width: 1px;
+      min-height: 200px;
+
+      @supports (-moz-appearance: none) {
+        border-right-width: 7px;
+      }
+    }
+  }
+}
