@@ -1,18 +1,30 @@
 import { ArticleGrid } from '@/components/ArticleGrid/ArticleGrid'
-import { DateComponent } from '@/components/Date/Date'
-import { Heading2, Paragraph } from '@/components/Typography/Typography'
+import { ArticleGridCard } from '@/components/ArticleGridCard/ArticleGridCard'
+import {
+  Em,
+  Heading2,
+  Paragraph,
+  Strong,
+} from '@/components/Typography/Typography'
 import { getAllProjectListItems } from '@/lib/portfolioProjects'
 import { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
 import styles from './projects.module.css'
 
 export const metadata: Metadata = {
   title: 'Projects',
 }
 
+const modernSplitDate = new Date('2021-07-01')
+
 export default async function Projects() {
   const allProjectsData = await getAllProjectListItems()
+
+  const modernProjects = allProjectsData.filter(
+    project => new Date(project.date) > modernSplitDate,
+  )
+  const studentProjects = allProjectsData.filter(
+    project => new Date(project.date) < modernSplitDate,
+  )
 
   return (
     <>
@@ -21,55 +33,72 @@ export default async function Projects() {
       </h1>
 
       <ArticleGrid aria-labelledby="projects-heading">
-        {allProjectsData.map((project, i) => (
-          <Link
-            href={`projects/${project.slug}`}
+        {modernProjects.map((project, i) => (
+          <ArticleGridCard
             key={project.slug}
-            className="card-double-border card-list-item-link active-click-shake focus-visible-outline"
-          >
-            <article
-              className={`card-double-border-content ${styles['project-card']}`}
-            >
-              <figure className={styles['project-card-figure']}>
-                {project.thumbnail ? (
-                  <Image
-                    src={project.thumbnail.url}
-                    alt={project.title}
-                    width={400}
-                    height={250}
-                    className={styles['project-card-thumbnail']}
-                    loading={i <= 4 ? 'eager' : 'lazy'}
-                  />
-                ) : (
-                  <div
-                    role="presentation"
-                    className="card-list-item-thumbnail-placeholder"
-                  />
-                )}
-              </figure>
+            href={`projects/${project.slug}`}
+            title={project.title}
+            teaser={project.teaser}
+            date={project.date}
+            thumbnail={
+              project.thumbnail
+                ? {
+                    src: project.thumbnail.url,
+                    alt: project.title,
+                    loading: i <= 4 ? 'eager' : 'lazy',
+                  }
+                : undefined
+            }
+          ></ArticleGridCard>
+        ))}
 
-              <div className="card-list-item-text">
-                <div>
-                  <Heading2 className="card-list-item-title">
-                    {project.title}
-                  </Heading2>
-                  <DateComponent datetime={project.date} />
-                </div>
+        <div
+          className={`card-double-border ${styles['projects-old-disclaimer-container']}`}
+        >
+          <aside className="card-double-border-content">
+            <Heading2 className={styles['projects-old-disclaimer-heading']}>
+              <span
+                className={styles['projects-old-disclaimer-heading-decorator']}
+              >
+                🚨
+              </span>{' '}
+              HEADS UP{' '}
+              <span
+                className={styles['projects-old-disclaimer-heading-decorator']}
+              >
+                🚨
+              </span>
+            </Heading2>
 
-                <Paragraph className="card-list-item-teaser">
-                  {project.teaser ? project.teaser : ''}
-                </Paragraph>
+            <Paragraph className={styles['projects-old-disclaimer-paragraph']}>
+              Everything beyond this point are{' '}
+              <Strong>
+                <Em>old</Em>
+              </Strong>{' '}
+              student projects. Most of them aren't very great, but I believe
+              it's important to always remember where you started! Proceed at
+              your own peril! 🤪
+            </Paragraph>
+          </aside>
+        </div>
 
-                {/* <Tags
-                  className="card-list-tags"
-                  tags={project.tech_used.map(tech => ({
-                    key: tech.slug,
-                    label: tech.title,
-                  }))}
-                /> */}
-              </div>
-            </article>
-          </Link>
+        {studentProjects.map((project, i) => (
+          <ArticleGridCard
+            key={project.slug}
+            href={`projects/${project.slug}`}
+            title={project.title}
+            teaser={project.teaser}
+            date={project.date}
+            thumbnail={
+              project.thumbnail
+                ? {
+                    src: project.thumbnail.url,
+                    alt: project.title,
+                    loading: i <= 4 ? 'eager' : 'lazy',
+                  }
+                : undefined
+            }
+          ></ArticleGridCard>
         ))}
       </ArticleGrid>
     </>

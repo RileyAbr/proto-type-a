@@ -55,6 +55,7 @@ export function ArticleListCard({
             </Heading2>
             {date && <DateComponent datetime={date} />}
           </div>
+
           {teaser && (
             <Paragraph className="card-list-item-teaser">{teaser}</Paragraph>
           )}

@@ -285,7 +285,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .card-list-item-title {
@@ -294,7 +294,7 @@ a:focus-visible {
   word-break: break-word;
 
   @media (width >= 64rem /* --screen-lg */) {
-    font-size: 3.25rem;
+    font-size: 2.75rem !important;
   }
 }
 

@@ -1,15 +1,33 @@
-.project-card {
-  display: grid;
-  gap: 0.5rem;
+.projects-old-disclaimer-container {
+  margin-block-start: 2rem;
+  margin-block-end: 3rem;
+  margin-inline: auto;
+  grid-column-start: 1;
+  grid-column-end: -1;
+
+  @media (width >= 48rem /* --screen-md */) {
+    width: 90%;
+  }
 }
 
-.project-card-figure {
-  width: 100%;
+.projects-old-disclaimer-heading {
+  text-align: center;
+  font-size: 3.25rem;
+
+  @media (width >= 48rem /* --screen-md */) {
+    font-size: 3.75rem;
+  }
 }
 
-.project-card-thumbnail {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0.4rem;
+.projects-old-disclaimer-heading-decorator {
+  font-size: 1.5rem;
+
+  @media (width >= 48rem /* --screen-md */) {
+    font-size: 3.75rem;
+  }
+}
+
+.projects-old-disclaimer-paragraph {
+  max-width: 68ch;
+  margin-inline: 2rem;
 }

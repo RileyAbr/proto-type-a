@@ -1,0 +1,43 @@
+.article-grid-card-link {
+  &:hover,
+  &:focus-visible {
+    scale: 1.03;
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+
+  &:hover,
+  &:focus {
+    & .article-grid-card-title {
+      text-decoration: underline;
+    }
+  }
+}
+
+.article-grid-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  padding: 0.75rem;
+}
+
+.article-grid-card-figure {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.article-grid-card-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.article-grid-card-meta {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+}
