@@ -7,12 +7,10 @@ export default function NavbarLayout({
   children: React.ReactNode
 }) {
   return (
-    // <ViewTransition>
     <div className={styles['navbar-page-content']}>
       <FloatingBackButton />
 
       {children}
     </div>
-    // </ViewTransition>
   )
 }

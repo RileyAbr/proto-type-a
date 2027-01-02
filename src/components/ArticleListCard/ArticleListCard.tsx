@@ -24,6 +24,7 @@ export function ArticleListCard({
     <Link
       href={href}
       className={`card-double-border card-list-item-link ${styles['article-list-card-link']} active-click-shake focus-visible-outline`}
+      transitionTypes={['nav-forward']}
     >
       <article
         className={`card-double-border-content ${styles['article-list-card']}`}
